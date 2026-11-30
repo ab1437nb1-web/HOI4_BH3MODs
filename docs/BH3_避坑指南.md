@@ -233,3 +233,14 @@ HOI4 没有“读取变量并显示”的接口，但可以用 log 效果往 gam
   - BH3_ER_pool_safe_for_shop：池子至少还剩 4 枚才允许继续消耗
   - BH3_ER_pool_has_signet：池子非空
 - 抽取侧已有兜底：池子为空时发无瑕之钥，规则抽不到时放宽为任意未拥有，保证抽卡层永远有结果
+
+## 19. 自定义学说文件夹必须配 GUI 按钮
+
+- 原版 interface/countryofficercorpview.gui 顶部有注释：任何 name 为 X_doctrine_button 的 containerWindowType（放在 officer_core_view 内）会自动链接到学说文件夹 X
+- 若 mod 在 common/doctrines/folders/ 里新建了文件夹 X 却没提供 X_doctrine_button，每次打开军官团界面都会报
+  Could not find "X_doctrine_button" in window countryofficercorpview
+- 实测（2026-11-30）这会导致加载存档后直接崩溃（崩溃前最后日志正是该报错）
+- 两种修法：
+  1. 省事：把 grand doctrine 的 folder 改成原版已有文件夹（land / naval / air / special_forces），并删掉自定义文件夹定义文件
+  2. 完整：复制原版 countryofficercorpview.gui，在 officer_core_view 里仿照 land_doctrine_button 加一个 X_doctrine_button
+- 本 mod 采用方案 1：bh3_valkyrie_warfare 的 folder 由 valkyrie 改为 land，并删除 common/doctrines/folders/BH3_doctrine_folders.txt

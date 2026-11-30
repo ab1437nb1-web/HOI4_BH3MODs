@@ -78,3 +78,7 @@
 - 主学说图标暂用 `GFX_BH3_main_menu_doctrine`（旧学说入口图）；
 - mastery 每档新增 150 点为当前定调（见上），若游戏内实际积累节奏仍偏快/偏慢可再调该常数；
 - 互斥对以 `available` 互锁实现（选中一侧后另一侧不可选），与原版的"选中即锁"口径一致。
+
+
+> 2026-11-30 修正：自定义文件夹 valkyrie 缺少原版要求的 valkyrie_doctrine_button GUI 元素，导致军官团界面报错并可能崩溃。
+> 已将 bh3_valkyrie_warfare 的 folder 改为原版 land，并删除自定义文件夹定义文件，避免继续依赖缺失的 GUI 按钮。

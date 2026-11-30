@@ -1,5 +1,5 @@
 bh3_valkyrie_warfare = {
-    folder = valkyrie
+    folder = land
 
     name = BH3_grand_doctrine_valkyrie
     description = BH3_grand_doctrine_valkyrie_desc
