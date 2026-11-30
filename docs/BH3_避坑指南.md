@@ -243,4 +243,5 @@ HOI4 没有“读取变量并显示”的接口，但可以用 log 效果往 gam
 - 两种修法：
   1. 省事：把 grand doctrine 的 folder 改成原版已有文件夹（land / naval / air / special_forces），并删掉自定义文件夹定义文件
   2. 完整：复制原版 countryofficercorpview.gui，在 officer_core_view 里仿照 land_doctrine_button 加一个 X_doctrine_button
-- 本 mod 采用方案 1：bh3_valkyrie_warfare 的 folder 由 valkyrie 改为 land，并删除 common/doctrines/folders/BH3_doctrine_folders.txt
+- 2026-11-30 曾按方案 1 改过（folder 改为 land），但实测与当时的引擎崩溃无关，已回退到自定义文件夹 valkyrie 的写法。
+- 若以后要彻底消除这条 GUI 报错，应采用方案 2：补一个 valkyrie_doctrine_button 容器（需覆盖原版军官团 GUI）
