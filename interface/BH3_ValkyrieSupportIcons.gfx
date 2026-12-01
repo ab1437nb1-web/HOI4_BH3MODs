@@ -1,0 +1,42 @@
+spriteTypes = {
+	# BH3_Valkyrie_MobileSquad
+	SpriteType = {
+		name = "GFX_unit_BH3_Valkyrie_MobileSquad_icon_small"
+		texturefile = "gfx/texticons/unit_ValkyrieArmorUnit_icon_small.dds"
+		noOfFrames = 2
+	}
+	SpriteType = {
+		name = "GFX_nato_unit_BH3_Valkyrie_MobileSquad_icon_small"
+		texturefile = "gfx/texticons/nato_unit_ValkyrieArmorUnit_icon_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_unit_BH3_Valkyrie_MobileSquad_icon_medium"
+		texturefile = "gfx/interface/counters/divisions_large/unit_ValkyrieArmorUnit_icon.dds"
+		noOfFrames = 2
+	}
+	SpriteType = {
+		name = "GFX_unit_BH3_Valkyrie_MobileSquad_icon_medium_white"
+		texturefile = "gfx/interface/counters/divisions_small/onmap_ValkyrieArmorUnit_unit_icon.dds"
+		noOfFrames = 2
+	}
+	# BH3_Valkyrie_DivisionSupport
+	SpriteType = {
+		name = "GFX_unit_BH3_Valkyrie_DivisionSupport_icon_small"
+		texturefile = "gfx/texticons/unit_ValkyrieArmorUnit_icon_small.dds"
+		noOfFrames = 2
+	}
+	SpriteType = {
+		name = "GFX_nato_unit_BH3_Valkyrie_DivisionSupport_icon_small"
+		texturefile = "gfx/texticons/nato_unit_ValkyrieArmorUnit_icon_small.dds"
+	}
+	SpriteType = {
+		name = "GFX_unit_BH3_Valkyrie_DivisionSupport_icon_medium"
+		texturefile = "gfx/interface/counters/divisions_large/unit_ValkyrieArmorUnit_icon.dds"
+		noOfFrames = 2
+	}
+	SpriteType = {
+		name = "GFX_unit_BH3_Valkyrie_DivisionSupport_icon_medium_white"
+		texturefile = "gfx/interface/counters/divisions_small/onmap_ValkyrieArmorUnit_unit_icon.dds"
+		noOfFrames = 2
+	}
+}
