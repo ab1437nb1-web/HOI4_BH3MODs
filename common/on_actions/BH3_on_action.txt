@@ -331,10 +331,10 @@ on_actions = {
 			if = {
 				limit = { has_idea = BH3_SaintFreyaCollege }
 				BH3_SFC_stability_guard_check = yes
-				# 圣芙蕾雅学院：每月为崩坏研究提供 25 点突破点
+				# 圣芙蕾雅学院：每月为崩坏研究提供 0.25 突破点
 				add_breakthrough_points = {
 					specialization = BH3_Honkai_specialization
-					value = 25
+					value = 0.25
 				}
 			}
 		}
