@@ -1,6 +1,6 @@
 sub_units = {
 	# 女武神团级支援连：女武神机动小组
-	# 效果与装备需求均为师级支援连的一半（+25%，6+6）
+	# 数据与花费均为营级编制（ValkyrieArmorUnit）的一半；不提供营修正，仅作为基础战斗数据提供方
 	BH3_Valkyrie_MobileSquad = {
 		abbreviation = "VMS"
 		sprite = ValkyrieComprehensiveKiana
@@ -26,90 +26,54 @@ sub_units = {
 
 		combat_width = 0
 		need = {
-			BH3_ValkyrieArmor_classis = 6
-			ValkyrieSoldier_equipment = 6
+			BH3_ValkyrieArmor_classis = 3
+			ValkyrieSoldier_equipment = 3
 		}
-		manpower = 6
-		training_time = 120
-		max_strength = 0.1
-		max_organisation = 0
-		default_morale = 0.1
+		manpower = 3
+		training_time = 90
+		max_strength = 15
+		max_organisation = 10
+		default_morale = 0.75
 		weight = 0.1
+		recon = 1
+		initiative = 0.075
+		suppression = 5
 		supply_consumption = 0.05
 
-		defense = -0.2
-		breakthrough = -0.2
-		soft_attack = -0.2
-		hard_attack = -0.2
-
-		battalion_mult = {
-			category = category_all_infantry
-			soft_attack = 0.25
-			hard_attack = 0.25
-			defense = 0.25
-			breakthrough = 0.25
-			max_strength = 0.25
-			max_organisation = 0.25
-		}
-		battalion_mult = {
-			category = category_all_armor
-			soft_attack = 0.25
-			hard_attack = 0.25
-			defense = 0.25
-			breakthrough = 0.25
-			max_strength = 0.25
-			max_organisation = 0.25
-		}
-
-		# 全地形攻防加成 +25%
 		forest = {
-			attack = 0.25
-			defence = 0.25
+			attack = 0.05
+			movement = 0.05
 		}
 		hills = {
-			attack = 0.25
-			defence = 0.25
+			attack = 0.05
+			movement = 0.025
 		}
 		mountain = {
-			attack = 0.25
-			defence = 0.25
-		}
-		plains = {
-			attack = 0.25
-			defence = 0.25
-		}
-		desert = {
-			attack = 0.25
-			defence = 0.25
+			attack = 0.2
+			movement = 0.05
 		}
 		jungle = {
-			attack = 0.25
-			defence = 0.25
+			attack = 0.1
+			movement = 0.05
 		}
 		marsh = {
-			attack = 0.25
-			defence = 0.25
+			attack = 0.1
+			movement = 0.025
 		}
-		urban = {
-			attack = 0.25
-			defence = 0.25
+		fort = {
+			attack = 0.025
 		}
 		river = {
-			attack = 0.25
-			defence = 0.25
+			attack = 0.15
+			movement = 0.15
 		}
 		amphibious = {
 			attack = 0.25
-			defence = 0.25
-		}
-		fort = {
-			attack = 0.25
-			defence = 0.25
 		}
 	}
 
 	# 女武神师级支援连：女武神师级支援队
-	# 消耗营级编制 2 倍的人员与装备；为步兵与装甲营提供 +50% 攻防/突破/HP/组织度，并提供全地形 +50% 攻防
+	# 消耗营级编制 2 倍的人员与装备；为步兵/机动/装甲及装甲作战支援营提供 +50% 攻防/突破/HP/组织度，并提供全地形 +50% 攻防
 	BH3_Valkyrie_DivisionSupport = {
 		abbreviation = "VDS"
 		sprite = ValkyrieComprehensiveEden
@@ -145,13 +109,8 @@ sub_units = {
 		weight = 0.1
 		supply_consumption = 0.05
 
-		defense = -0.2
-		breakthrough = -0.2
-		soft_attack = -0.2
-		hard_attack = -0.2
-
 		battalion_mult = {
-			category = category_all_infantry
+			category = category_light_infantry
 			soft_attack = 0.5
 			hard_attack = 0.5
 			defense = 0.5
@@ -160,7 +119,7 @@ sub_units = {
 			max_organisation = 0.5
 		}
 		battalion_mult = {
-			category = category_all_armor
+			category = category_mobile_and_mobile_combat_sup
 			soft_attack = 0.5
 			hard_attack = 0.5
 			defense = 0.5
@@ -168,8 +127,52 @@ sub_units = {
 			max_strength = 0.5
 			max_organisation = 0.5
 		}
-
-		# 全地形攻防加成 +50%
+		battalion_mult = {
+			category = category_tanks
+			soft_attack = 0.5
+			hard_attack = 0.5
+			defense = 0.5
+			breakthrough = 0.5
+			max_strength = 0.5
+			max_organisation = 0.5
+		}
+		battalion_mult = {
+			category = category_tank_destroyers
+			soft_attack = 0.5
+			hard_attack = 0.5
+			defense = 0.5
+			breakthrough = 0.5
+			max_strength = 0.5
+			max_organisation = 0.5
+		}
+		battalion_mult = {
+			category = category_self_propelled_artillery
+			soft_attack = 0.5
+			hard_attack = 0.5
+			defense = 0.5
+			breakthrough = 0.5
+			max_strength = 0.5
+			max_organisation = 0.5
+		}
+		battalion_mult = {
+			category = category_self_propelled_anti_air
+			soft_attack = 0.5
+			hard_attack = 0.5
+			defense = 0.5
+			breakthrough = 0.5
+			max_strength = 0.5
+			max_organisation = 0.5
+		}
+		# 本 mod 女武神/律者营（category_AllValkyrieAndHerrscher）
+		battalion_mult = {
+			category = category_AllValkyrieAndHerrscher
+			soft_attack = 0.5
+			hard_attack = 0.5
+			defense = 0.5
+			breakthrough = 0.5
+			max_strength = 0.5
+			max_organisation = 0.5
+		}
 		forest = {
 			attack = 0.5
 			defence = 0.5
