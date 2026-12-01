@@ -1,0 +1,7 @@
+spriteTypes = {
+	# 圣芙蕾雅学院 idea 图标（沿用其作为 MIO 时的贴图）
+	spriteType = {
+		name = "GFX_idea_BH3_SaintFreyaCollege"
+		texturefile = "gfx/interface/military_industrial_organization/BH3_mio_SaintFreyaCollege.dds"
+	}
+}

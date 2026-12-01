@@ -3,7 +3,7 @@ sub_units = {
 	# 数据与花费均为营级编制（ValkyrieArmorUnit）的一半；不提供营修正，仅作为基础战斗数据提供方
 	BH3_Valkyrie_MobileSquad = {
 		abbreviation = "VMS"
-		sprite = ValkyrieComprehensiveKiana
+		sprite = ValkyrieArmorUnit
 		map_icon_category = infantry
 		priority = 0
 		ai_priority = 0
@@ -76,7 +76,7 @@ sub_units = {
 	# 消耗营级编制 2 倍的人员与装备；为步兵/机动/装甲及装甲作战支援营提供 +50% 攻防/突破/HP/组织度，并提供全地形 +50% 攻防
 	BH3_Valkyrie_DivisionSupport = {
 		abbreviation = "VDS"
-		sprite = ValkyrieComprehensiveEden
+		sprite = ValkyrieArmorUnit
 		map_icon_category = infantry
 		priority = 0
 		ai_priority = 0

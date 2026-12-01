@@ -1,6 +1,6 @@
 ﻿l_english:
  BH3_SaintFreyaCollege:0 "St. Freya Academy"
- BH3_SaintFreyaCollege_desc:0 "The industrial enterprise of St. Freya Academy. Grants the Valkyrie systematic training technology and boosts production of 4th-generation and next-generation Valkyrie armor as well as SS/SSS-rank Valkyrie personnel."
+ BH3_SaintFreyaCollege_desc:0 "St. Freya Academy is one of the core institutions dedicated to training Valkyries and researching the Honkai. When enabled it systematically trains Valkyrie combat personnel, supports the production of 4th-generation and next-generation Valkyrie armor and SS/SSS-rank Valkyries, and uses its wartime mobilization system to keep stability and war support high. It also provides Honkai research breakthrough points every month."
  BH3_SFC_industrial_trait:0 "Valkyrie Systematic Training"
  BH3_SFC_stability_guard:0 "Wartime Mobilization Support"
  BH3_SFC_stability_guard_desc:0 "Thanks to St. Freya Academy's mobilization system, stability and war support are kept high during wartime (lasts 1 year)."

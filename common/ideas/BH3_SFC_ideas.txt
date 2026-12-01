@@ -2,7 +2,7 @@ ideas = {
 	industrial_concern = {
 		BH3_SaintFreyaCollege = {
 			name = BH3_SaintFreyaCollege
-			picture = generic_industrial_concern_2
+			picture = BH3_SaintFreyaCollege
 			allowed = {
 				always = yes
 			}
