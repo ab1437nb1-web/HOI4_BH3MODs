@@ -322,6 +322,15 @@ on_actions = {
 
 	}
 
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = BH3_Hyperion_enabled }
+				BH3_Herrscher_air_replenish = yes
+			}
+		}
+	}
+
 	on_weekly = {
 		effect = {
 			every_country = {

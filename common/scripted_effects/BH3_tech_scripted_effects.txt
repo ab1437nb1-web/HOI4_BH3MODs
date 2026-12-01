@@ -180,22 +180,26 @@ BH3_ValkyrieArmor_research_complete = {
 					type = [bh3_herrscher_air_equipment]
 					amount = 100
 				}
-				BH3_create_leader_[bh3_completed_tech] = yes
-				division_template = {
-					name = [bh3_completed_tech_division]
-					is_locked = yes
-					regiments = {
-						Herrscher[bh3_completed_tech_subunit] = { x = 0 y = 0 }
+				if = {
+					limit = { NOT = { has_country_flag = BH3_Herrscher_[bh3_completed_tech]_unit_created } }
+					BH3_create_leader_[bh3_completed_tech] = yes
+					division_template = {
+						name = [bh3_completed_tech_division]
+						is_locked = yes
+						regiments = {
+							Herrscher[bh3_completed_tech_subunit] = { x = 0 y = 0 }
+						}
 					}
+					custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+					set_country_flag = BH3_Herrscher_[bh3_completed_tech]_unit_created
 				}
-				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
 				capital_scope = {
 					create_unit = {
 						division = "name = [bh3_completed_tech_division] division_template = [bh3_completed_tech_division]  start_experience_factor = 0.5  start_equipment_factor = 1"
 						allow_spawning_on_enemy_provs = yes
 						owner = ROOT
 						count = 1
-					}	
+					}
 				}
 			}
 		}

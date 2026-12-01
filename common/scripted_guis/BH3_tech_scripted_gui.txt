@@ -1806,18 +1806,24 @@ scripted_gui = {
 				check_variable = { BH3_researching = 0 }
 				NOT = { 
 					check_variable = { global.threat < 0.4 }
-					has_tech = Kiana_HerrscherofVoid_Research 
 					#崩坏入侵模式禁律者
 					has_global_flag = BH3_Forbid_Herrscher
+				}
+				OR = {
+					NOT = { has_tech = Kiana_HerrscherofVoid_Research }
+					NOT = { any_country_division = { division_has_battalion_in_template = HerrscherVoidKiana } }
 				}
 			}
 			BH3_tech_Kiana_HerrscherofFlamescion_btn_click_enabled = {
 				check_variable = { BH3_researching = 0 }
 				NOT = { 
 					check_variable = { global.threat < 0.4 }
-					has_tech = Kiana_HerrscherofFlamescion_Research 
 					#崩坏入侵模式禁律者
 					has_global_flag = BH3_Forbid_Herrscher
+				}
+				OR = {
+					NOT = { has_tech = Kiana_HerrscherofFlamescion_Research }
+					NOT = { any_country_division = { division_has_battalion_in_template = HerrscherFlamescionKiana } }
 				}
 			}
 			BH3_tech_Kiana_HerrscherofFinality_btn_click_enabled = {
@@ -1866,9 +1872,12 @@ scripted_gui = {
 				check_variable = { BH3_researching = 0 }
 				NOT = { 
 					check_variable = { global.threat < 0.4 }
-					has_tech = Mei_HerrscherofThunder_Research 
 					#崩坏入侵模式禁律者
 					has_global_flag = BH3_Forbid_Herrscher
+				}
+				OR = {
+					NOT = { has_tech = Mei_HerrscherofThunder_Research }
+					NOT = { any_country_division = { division_has_battalion_in_template = HerrscherThunderMei } }
 				}
 			}
 			BH3_tech_Mei_HerrscherofOrigin_btn_click_enabled = {
@@ -1917,9 +1926,12 @@ scripted_gui = {
 				check_variable = { BH3_researching = 0 }
 				NOT = { 
 					check_variable = { global.threat < 0.4 }
-					has_tech = Bronya_HerrscherofReason_Research 
 					#崩坏入侵模式禁律者
 					has_global_flag = BH3_Forbid_Herrscher
+				}
+				OR = {
+					NOT = { has_tech = Bronya_HerrscherofReason_Research }
+					NOT = { any_country_division = { division_has_battalion_in_template = HerrscherReasonBronya } }
 				}
 			}
 			BH3_tech_Bronya_HerrscherofTruth_btn_click_enabled = {
@@ -1966,9 +1978,12 @@ scripted_gui = {
 				check_variable = { BH3_researching = 0 }
 				NOT = { 
 					check_variable = { global.threat < 0.4 }
-					has_tech = Seele_HerrscherofRebirth_Research 
 					#崩坏入侵模式禁律者
 					has_global_flag = BH3_Forbid_Herrscher
+				}
+				OR = {
+					NOT = { has_tech = Seele_HerrscherofRebirth_Research }
+					NOT = { any_country_division = { division_has_battalion_in_template = HerrscherRebirthSeele } }
 				}
 			}
 		}
@@ -2022,9 +2037,12 @@ scripted_gui = {
 				check_variable = { BH3_researching = 0 }
 				NOT = { 
 					check_variable = { global.threat < 0.4 }
-					has_tech = Elysia_HerrscherofHuman_Research 
 					#崩坏入侵模式禁律者
 					has_global_flag = BH3_Forbid_Herrscher
+				}
+				OR = {
+					NOT = { has_tech = Elysia_HerrscherofHuman_Research }
+					NOT = { any_country_division = { division_has_battalion_in_template = HerrscherHumanElysia } }
 				}
 			}
 		}

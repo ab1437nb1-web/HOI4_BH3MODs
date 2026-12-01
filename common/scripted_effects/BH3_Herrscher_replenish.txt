@@ -1,0 +1,138 @@
+# 律者空战装备补货通道：场上存在对应律者单位时，每月补给 25 架；库存 >= 200 时暂停。
+# 律者单位损失后，玩家可依靠研发界面重新获取单位，再由本效果继续补货。
+BH3_Herrscher_air_replenish = {
+	if = {
+		limit = {
+			any_country_division = { division_has_battalion_in_template = HerrscherVoidKiana }
+		}
+		set_temp_variable = { BH3_herrscher_air_stock = num_equipment@HerrscherVoid_Kiana_Air_equipment }
+		if = {
+			limit = { check_variable = { BH3_herrscher_air_stock < 200 } }
+			add_equipment_to_stockpile = { type = HerrscherVoid_Kiana_Air_equipment_0 amount = 25 }
+		}
+	}
+	if = {
+		limit = {
+			any_country_division = { division_has_battalion_in_template = HerrscherFlamescionKiana }
+		}
+		set_temp_variable = { BH3_herrscher_air_stock = num_equipment@HerrscherFlamescion_Kiana_Air_equipment }
+		if = {
+			limit = { check_variable = { BH3_herrscher_air_stock < 200 } }
+			add_equipment_to_stockpile = { type = HerrscherFlamescion_Kiana_Air_equipment_0 amount = 25 }
+		}
+	}
+	if = {
+		limit = {
+			any_country_division = { division_has_battalion_in_template = HerrscherThunderMei }
+		}
+		set_temp_variable = { BH3_herrscher_air_stock = num_equipment@HerrscherThunder_Mei_Air_equipment }
+		if = {
+			limit = { check_variable = { BH3_herrscher_air_stock < 200 } }
+			add_equipment_to_stockpile = { type = HerrscherThunder_Mei_Air_equipment_0 amount = 25 }
+		}
+	}
+	if = {
+		limit = {
+			any_country_division = { division_has_battalion_in_template = HerrscherReasonBronya }
+		}
+		set_temp_variable = { BH3_herrscher_air_stock = num_equipment@HerrscherReason_Bronya_Air_equipment }
+		if = {
+			limit = { check_variable = { BH3_herrscher_air_stock < 200 } }
+			add_equipment_to_stockpile = { type = HerrscherReason_Bronya_Air_equipment_0 amount = 25 }
+		}
+	}
+	if = {
+		limit = {
+			any_country_division = { division_has_battalion_in_template = HerrscherRebirthSeele }
+		}
+		set_temp_variable = { BH3_herrscher_air_stock = num_equipment@HerrscherRebirth_Seele_Air_equipment }
+		if = {
+			limit = { check_variable = { BH3_herrscher_air_stock < 200 } }
+			add_equipment_to_stockpile = { type = HerrscherRebirth_Seele_Air_equipment_0 amount = 25 }
+		}
+	}
+	if = {
+		limit = {
+			any_country_division = { division_has_battalion_in_template = HerrscherHumanElysia }
+		}
+		set_temp_variable = { BH3_herrscher_air_stock = num_equipment@HerrscherHuman_Elysia_Air_equipment }
+		if = {
+			limit = { check_variable = { BH3_herrscher_air_stock < 200 } }
+			add_equipment_to_stockpile = { type = HerrscherHuman_Elysia_Air_equipment_0 amount = 25 }
+		}
+	}
+	if = {
+		limit = {
+			any_country_division = { division_has_battalion_in_template = HerrscherErosionElysia }
+		}
+		set_temp_variable = { BH3_herrscher_air_stock = num_equipment@HerrscherErosion_Elysia_Air_equipment }
+		if = {
+			limit = { check_variable = { BH3_herrscher_air_stock < 200 } }
+			add_equipment_to_stockpile = { type = HerrscherErosion_Elysia_Air_equipment_0 amount = 25 }
+		}
+	}
+	# 兼容旧存档：已拥有律者科技与单位模板但缺少旗标时补写，避免重新研发时重复创建将领/模板
+	if = {
+		limit = {
+			has_tech = Kiana_HerrscherofVoid_Research
+			has_template_containing_unit = HerrscherVoidKiana
+			NOT = { has_country_flag = BH3_Herrscher_Kiana_HerrscherofVoid_unit_created }
+		}
+		set_country_flag = BH3_Herrscher_Kiana_HerrscherofVoid_unit_created
+	}
+	# 兼容旧存档：已拥有律者科技与单位模板但缺少旗标时补写，避免重新研发时重复创建将领/模板
+	if = {
+		limit = {
+			has_tech = Kiana_HerrscherofFlamescion_Research
+			has_template_containing_unit = HerrscherFlamescionKiana
+			NOT = { has_country_flag = BH3_Herrscher_Kiana_HerrscherofFlamescion_unit_created }
+		}
+		set_country_flag = BH3_Herrscher_Kiana_HerrscherofFlamescion_unit_created
+	}
+	# 兼容旧存档：已拥有律者科技与单位模板但缺少旗标时补写，避免重新研发时重复创建将领/模板
+	if = {
+		limit = {
+			has_tech = Mei_HerrscherofThunder_Research
+			has_template_containing_unit = HerrscherThunderMei
+			NOT = { has_country_flag = BH3_Herrscher_Mei_HerrscherofThunder_unit_created }
+		}
+		set_country_flag = BH3_Herrscher_Mei_HerrscherofThunder_unit_created
+	}
+	# 兼容旧存档：已拥有律者科技与单位模板但缺少旗标时补写，避免重新研发时重复创建将领/模板
+	if = {
+		limit = {
+			has_tech = Bronya_HerrscherofReason_Research
+			has_template_containing_unit = HerrscherReasonBronya
+			NOT = { has_country_flag = BH3_Herrscher_Bronya_HerrscherofReason_unit_created }
+		}
+		set_country_flag = BH3_Herrscher_Bronya_HerrscherofReason_unit_created
+	}
+	# 兼容旧存档：已拥有律者科技与单位模板但缺少旗标时补写，避免重新研发时重复创建将领/模板
+	if = {
+		limit = {
+			has_tech = Seele_HerrscherofRebirth_Research
+			has_template_containing_unit = HerrscherRebirthSeele
+			NOT = { has_country_flag = BH3_Herrscher_Seele_HerrscherofRebirth_unit_created }
+		}
+		set_country_flag = BH3_Herrscher_Seele_HerrscherofRebirth_unit_created
+	}
+	# 兼容旧存档：已拥有律者科技与单位模板但缺少旗标时补写，避免重新研发时重复创建将领/模板
+	if = {
+		limit = {
+			has_tech = Elysia_HerrscherofHuman_Research
+			has_template_containing_unit = HerrscherHumanElysia
+			NOT = { has_country_flag = BH3_Herrscher_Elysia_HerrscherofHuman_unit_created }
+		}
+		set_country_flag = BH3_Herrscher_Elysia_HerrscherofHuman_unit_created
+	}
+	# 兼容旧存档：已拥有律者科技与单位模板但缺少旗标时补写，避免重新研发时重复创建将领/模板
+	if = {
+		limit = {
+			has_tech = Elysia_HerrscherofErosion_Research
+			has_template_containing_unit = HerrscherErosionElysia
+			NOT = { has_country_flag = BH3_Herrscher_Elysia_HerrscherofErosion_unit_created }
+		}
+		set_country_flag = BH3_Herrscher_Elysia_HerrscherofErosion_unit_created
+	}
+	clear_temp_variable = { BH3_herrscher_air_stock }
+}
