@@ -591,6 +591,10 @@ technologies = {
 	############################################
 	BH3_ValkyrieSoldier_Research = {
 		research_cost = 3
+		enable_subunits = {
+			BH3_Valkyrie_MobileSquad
+			BH3_Valkyrie_DivisionSupport
+		}
 			}
 
 	BH3_ValkyrieArmor_classis_0_tech_Research = {
