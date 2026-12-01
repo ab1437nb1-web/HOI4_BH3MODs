@@ -602,6 +602,7 @@ technologies = {
 		enable_equipments = {
 			BH3_ValkyrieArmor_classis_0
 			BH3_ValkyrieAir_ala_0
+			BH3_ValkyrieSupportComponent_A_0
 		}
 		enable_subunits = {
 			ValkyrieArmorUnit
@@ -673,6 +674,7 @@ technologies = {
 		enable_equipments = {
 			BH3_ValkyrieArmor_classis_1
 			BH3_ValkyrieAir_ala_1
+			BH3_ValkyrieSupportComponent_B_0
 		}
 		enable_subunits = {
 			ValkyrieArmorUnit
@@ -696,6 +698,7 @@ technologies = {
 		enable_equipments = {
 			BH3_ValkyrieArmor_classis_2
 			BH3_ValkyrieAir_ala_2
+			BH3_ValkyrieSupportComponent_C_0
 		}
 		enable_subunits = {
 			ValkyrieArmorUnit
@@ -713,6 +716,7 @@ technologies = {
 		enable_equipments = {
 			BH3_ValkyrieArmor_classis_3
 			BH3_ValkyrieAir_ala_3
+			BH3_ValkyrieSupportComponent_D_0
 		}
 		enable_subunits = {
 			ValkyrieArmorUnit

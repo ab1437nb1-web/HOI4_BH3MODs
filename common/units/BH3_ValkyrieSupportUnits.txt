@@ -73,7 +73,8 @@ sub_units = {
 	}
 
 	# 女武神师级支援连：女武神师级支援队
-	# 消耗营级编制 2 倍的人员与装备；为步兵/机动/装甲及装甲作战支援营提供 +50% 攻防/突破/HP/组织度，并提供全地形 +50% 攻防
+	# 装备为 5 种女武神支援组件（各占总 IC 的 1/5），营级调整器按装备 IC 充实度缩放：
+	# 每种组件充足 +10%，集齐 5 种 = +50%；同时提供全地形 +50% 攻防
 	BH3_Valkyrie_DivisionSupport = {
 		abbreviation = "VDS"
 		sprite = ValkyrieArmorUnit
@@ -97,9 +98,21 @@ sub_units = {
 		}
 
 		combat_width = 0
+		essential = {
+			BH3_ValkyrieSupportComponent_A
+			BH3_ValkyrieSupportComponent_B
+			BH3_ValkyrieSupportComponent_C
+			BH3_ValkyrieSupportComponent_D
+			BH3_ValkyrieSupportComponent_E
+		}
+
+		# 5 种组件各占总 IC 的 1/5：每种装备充足时提供 +10%，集齐 5 种 = +50%
 		need = {
-			BH3_ValkyrieArmor_classis = 12
-			ValkyrieSoldier_equipment = 12
+			BH3_ValkyrieSupportComponent_A = 4
+			BH3_ValkyrieSupportComponent_B = 4
+			BH3_ValkyrieSupportComponent_C = 4
+			BH3_ValkyrieSupportComponent_D = 4
+			BH3_ValkyrieSupportComponent_E = 4
 		}
 		manpower = 12
 		training_time = 120
