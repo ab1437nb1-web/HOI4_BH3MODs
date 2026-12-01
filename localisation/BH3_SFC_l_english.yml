@@ -5,6 +5,7 @@
  BH3_SFC_stability_guard:0 "Wartime Mobilization Support"
  BH3_SFC_stability_guard_desc:0 "Thanks to St. Freya Academy's mobilization system, stability and war support are kept high during wartime (lasts 1 year)."
  BH3_SaintFreyaCollege_decisions:0 "Raise construction funds for St. Freya Academy"
- BH3_SaintFreyaCollege_decisions_desc:0 "Enables the industrial enterprise St. Freya Academy and grants the technology Valkyrie Systematic Training."
+ BH3_SaintFreyaCollege_decisions_desc:0 "Unlocks the industrial enterprise St. Freya Academy in the industrial concern slot.\nAfterwards it can be enabled for 150 political power; enabling it also grants the technology Valkyrie Systematic Training."
+ BH3_SaintFreyaCollege_unlock_tt:0 "Unlocks §YSt. Freya Academy§! as an industrial enterprise (enable it in the industrial concern slot for 150 political power)."
  BH3_ValkyrieSoldier_SystematicTraining_Research:0 "Valkyrie Systematic Training"
  BH3_ValkyrieSoldier_SystematicTraining_Research_desc:0 "Allows producing all Valkyrie personnel equipment in the equipment production interface."

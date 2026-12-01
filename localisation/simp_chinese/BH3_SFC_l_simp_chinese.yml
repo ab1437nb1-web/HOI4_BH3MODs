@@ -5,6 +5,7 @@
  BH3_SFC_stability_guard:0 "战时动员保障"
  BH3_SFC_stability_guard_desc:0 "在圣芙蕾雅学院的动员体系下，战时稳定度与战争支持度维持在较高水平（持续 1 年）。"
  BH3_SaintFreyaCollege_decisions:0 "为圣芙蕾雅学院筹集建设资金"
- BH3_SaintFreyaCollege_decisions_desc:0 "启用工业企业【圣芙蕾雅学院】，并获得科技【女武神系统化培养】。"
+ BH3_SaintFreyaCollege_decisions_desc:0 "在工业企业栏解锁【圣芙蕾雅学院】。\n之后可花费 150 政治点数启用该企业，启用时获得科技【女武神系统化培养】。"
+ BH3_SaintFreyaCollege_unlock_tt:0 "在工业企业栏解锁§Y圣芙蕾雅学院§!（启用需花费 150 政治点数）。"
  BH3_ValkyrieSoldier_SystematicTraining_Research:0 "女武神系统化培养"
  BH3_ValkyrieSoldier_SystematicTraining_Research_desc:0 "允许在装备生产界面生产所有女武神作战人员。"
