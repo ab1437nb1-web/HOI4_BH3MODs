@@ -1,10 +1,31 @@
-# #自行添加无效果，要覆盖源文件，这样会导致兼容性差，暂时不改
-# script_enum_equipment_bonus_type = {
-
-# 	HerrscherVoid_Kiana_equipment
-# 	Herrscher_Kiana_equipment_0
-# 	Herrscher_Mei_equipment
-# 	Herrscher_Mei_equipment_0
-# 	Herrscher_Bronya_equipment
-# 	Herrscher_Bronya_equipment_0
-# }
+# 供 equipment_bonus 使用的本 mod 装备类型（工业企业等）
+script_enum_equipment_bonus_type = {
+	BH3_ValkyrieArmor_classis_3
+	BH3_ValkyrieArmor_classis_4
+	BH3_ValkyrieAir_ala_3
+	BH3_ValkyrieAir_ala_4
+	ValkyrieSoldier_Kiana_SS_equipment
+	ValkyrieSoldier_Kiana_SSS_equipment
+	ValkyrieSoldier_Mei_SS_equipment
+	ValkyrieSoldier_Mei_SSS_equipment
+	ValkyrieSoldier_Bronya_SS_equipment
+	ValkyrieSoldier_Bronya_SSS_equipment
+	ValkyrieSoldier_Seele_SS_equipment
+	ValkyrieSoldier_Seele_SSS_equipment
+	ValkyrieSoldier_SeeleBlack_SS_equipment
+	ValkyrieSoldier_SeeleBlack_SSS_equipment
+	ValkyrieSoldier_Fuka_SS_equipment
+	ValkyrieSoldier_Fuka_SSS_equipment
+	ValkyrieSoldier_Theresa_SS_equipment
+	ValkyrieSoldier_Theresa_SSS_equipment
+	ValkyrieSoldier_TheresaLunar_SS_equipment
+	ValkyrieSoldier_TheresaLunar_SSS_equipment
+	ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment
+	ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment
+	ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment
+	ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment
+	ValkyrieSoldier_RitaRossweisse_SS_equipment
+	ValkyrieSoldier_RitaRossweisse_SSS_equipment
+	ValkyrieSoldier_Eden_SS_equipment
+	ValkyrieSoldier_Eden_SSS_equipment
+}

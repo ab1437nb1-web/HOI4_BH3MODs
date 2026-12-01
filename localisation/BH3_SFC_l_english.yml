@@ -1,0 +1,10 @@
+﻿l_english:
+ BH3_SaintFreyaCollege:0 "St. Freya Academy"
+ BH3_SaintFreyaCollege_desc:0 "The industrial enterprise of St. Freya Academy. Grants the Valkyrie systematic training technology and boosts production of 4th-generation and next-generation Valkyrie armor as well as SS/SSS-rank Valkyrie personnel."
+ BH3_SFC_industrial_trait:0 "Valkyrie Systematic Training"
+ BH3_SFC_stability_guard:0 "Wartime Mobilization Support"
+ BH3_SFC_stability_guard_desc:0 "Thanks to St. Freya Academy's mobilization system, stability and war support are kept high during wartime (lasts 1 year)."
+ BH3_SaintFreyaCollege_decisions:0 "Raise construction funds for St. Freya Academy"
+ BH3_SaintFreyaCollege_decisions_desc:0 "Enables the industrial enterprise St. Freya Academy and grants the technology Valkyrie Systematic Training."
+ BH3_ValkyrieSoldier_SystematicTraining_Research:0 "Valkyrie Systematic Training"
+ BH3_ValkyrieSoldier_SystematicTraining_Research_desc:0 "Allows producing all Valkyrie personnel equipment in the equipment production interface."

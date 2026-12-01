@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ BH3_SaintFreyaCollege:0 "圣芙蕾雅学院"
+ BH3_SaintFreyaCollege_desc:0 "圣芙蕾雅学院作为工业企业：提供“女武神系统化培养”科技，并降低第四代、次世代女武神装甲以及 SS/SSS 级女武神作战人员的生产花费。"
+ BH3_SFC_industrial_trait:0 "女武神系统化培养"
+ BH3_SFC_stability_guard:0 "战时动员保障"
+ BH3_SFC_stability_guard_desc:0 "在圣芙蕾雅学院的动员体系下，战时稳定度与战争支持度维持在较高水平（持续 1 年）。"
+ BH3_SaintFreyaCollege_decisions:0 "为圣芙蕾雅学院筹集建设资金"
+ BH3_SaintFreyaCollege_decisions_desc:0 "启用工业企业【圣芙蕾雅学院】，并获得科技【女武神系统化培养】。"
+ BH3_ValkyrieSoldier_SystematicTraining_Research:0 "女武神系统化培养"
+ BH3_ValkyrieSoldier_SystematicTraining_Research_desc:0 "允许在装备生产界面生产所有女武神作战人员。"

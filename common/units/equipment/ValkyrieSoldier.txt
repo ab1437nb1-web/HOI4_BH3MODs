@@ -5,7 +5,7 @@ equipments = {
 	
 		is_archetype = yes
 		picture = archetype_infantry_equipment		
-		is_buildable = no
+		is_buildable = yes
 		type = infantry
 		group_by = archetype
 		
@@ -42,7 +42,7 @@ equipments = {
 		priority = 10
 		visual_level = 1
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -73,7 +73,7 @@ equipments = {
 		priority = 20
 		visual_level = 2
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -104,7 +104,7 @@ equipments = {
 		priority = 30
 		visual_level = 3
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -135,7 +135,7 @@ equipments = {
 		priority = 40
 		visual_level = 4
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -166,7 +166,7 @@ equipments = {
 		priority = 50
 		visual_level = 5
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -197,7 +197,7 @@ equipments = {
 		priority = 10
 		visual_level = 1
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -228,7 +228,7 @@ equipments = {
 		priority = 20
 		visual_level = 2
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -259,7 +259,7 @@ equipments = {
 		priority = 30
 		visual_level = 3
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -290,7 +290,7 @@ equipments = {
 		priority = 40
 		visual_level = 4
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -321,7 +321,7 @@ equipments = {
 		priority = 50
 		visual_level = 5
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -352,7 +352,7 @@ equipments = {
 		priority = 10
 		visual_level = 1
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -383,7 +383,7 @@ equipments = {
 		priority = 20
 		visual_level = 2
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -414,7 +414,7 @@ equipments = {
 		priority = 30
 		visual_level = 3
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -445,7 +445,7 @@ equipments = {
 		priority = 40
 		visual_level = 4
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -476,7 +476,7 @@ equipments = {
 		priority = 50
 		visual_level = 5
 
-		is_buildable = no
+		is_buildable = yes
 		active = no
 		can_license = no
 
@@ -507,7 +507,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -538,7 +538,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -569,7 +569,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -600,7 +600,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -632,7 +632,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -663,7 +663,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -694,7 +694,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -725,7 +725,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -756,7 +756,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -787,7 +787,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -818,7 +818,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -849,7 +849,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -880,7 +880,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -911,7 +911,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -942,7 +942,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -973,7 +973,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1004,7 +1004,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1035,7 +1035,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1066,7 +1066,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1097,7 +1097,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1128,7 +1128,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1159,7 +1159,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1190,7 +1190,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1221,7 +1221,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1252,7 +1252,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1283,7 +1283,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1314,7 +1314,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1345,7 +1345,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1376,7 +1376,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1407,7 +1407,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1438,7 +1438,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1469,7 +1469,7 @@ equipments = {
         priority = 20
         visual_level = 2
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1500,7 +1500,7 @@ equipments = {
         priority = 30
         visual_level = 3
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1531,7 +1531,7 @@ equipments = {
         priority = 40
         visual_level = 4
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 
@@ -1562,7 +1562,7 @@ equipments = {
         priority = 50
         visual_level = 5
 
-        is_buildable = no
+        is_buildable = yes
         active = no
         can_license = no
 

@@ -1,0 +1,17 @@
+# 圣芙蕾雅学院：战时稳定度/战争支持度保底
+# 当国家拥有圣芙蕾雅学院且处于战时、稳定度或战争支持度低于 50% 时，
+# 获得持续 1 年的稳定与战支加成修正（换下学院不会立刻取消该修正）。
+BH3_SFC_stability_guard_check = {
+	if = {
+		limit = {
+			has_idea = BH3_SaintFreyaCollege
+			has_war = yes
+			OR = {
+				has_stability < 0.5
+				has_war_support < 0.5
+			}
+			NOT = { has_idea = BH3_SFC_stability_guard }
+		}
+		add_timed_idea = { idea = BH3_SFC_stability_guard years = 1 }
+	}
+}

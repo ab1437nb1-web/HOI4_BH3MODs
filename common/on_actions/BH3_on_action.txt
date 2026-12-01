@@ -328,6 +328,10 @@ on_actions = {
 				limit = { has_country_flag = BH3_Hyperion_enabled }
 				BH3_Herrscher_air_replenish = yes
 			}
+			if = {
+				limit = { has_idea = BH3_SaintFreyaCollege }
+				BH3_SFC_stability_guard_check = yes
+			}
 		}
 	}
 

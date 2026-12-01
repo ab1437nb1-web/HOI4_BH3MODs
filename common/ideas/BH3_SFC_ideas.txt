@@ -1,0 +1,48 @@
+ideas = {
+	industrial_concern = {
+		BH3_SaintFreyaCollege = {
+			name = BH3_SaintFreyaCollege
+			desc = BH3_SaintFreyaCollege_desc
+			picture = generic_industrial_concern_2
+			allowed = {
+				always = yes
+			}
+			available = {
+				has_country_flag = BH3_SaintFreyaCollege_Setup
+			}
+			visible = {
+				has_country_flag = BH3_Hyperion_enabled
+			}
+			cost = 0
+			removal_cost = 0
+			traits = { BH3_SFC_industrial_trait }
+			on_add = {
+				set_technology = {
+					BH3_ValkyrieSoldier_SystematicTraining_Research = 1
+					popup = no
+				}
+			}
+			ai_will_do = {
+				base = 1
+			}
+		}
+	}
+
+	hidden_ideas = {
+		BH3_SFC_stability_guard = {
+			name = BH3_SFC_stability_guard
+			desc = BH3_SFC_stability_guard_desc
+			picture = generic_industrial_concern_3
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 1
+				war_support_factor = 1
+				stability_weekly_factor = 1
+				war_support_weekly_factor = 1
+			}
+		}
+	}
+}

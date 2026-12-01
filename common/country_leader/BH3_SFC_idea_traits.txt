@@ -1,0 +1,39 @@
+leader_traits = {
+	BH3_SFC_industrial_trait = {
+		random = no
+		equipment_bonus = {
+			BH3_ValkyrieArmor_classis_3 = { build_cost_ic = -0.2 instant = yes }
+			BH3_ValkyrieArmor_classis_4 = { build_cost_ic = -0.2 instant = yes }
+			BH3_ValkyrieAir_ala_3 = { build_cost_ic = -0.2 instant = yes }
+			BH3_ValkyrieAir_ala_4 = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Kiana_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Kiana_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Mei_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Mei_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Bronya_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Bronya_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Seele_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Seele_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_SeeleBlack_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_SeeleBlack_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Fuka_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Fuka_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Theresa_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Theresa_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_TheresaLunar_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_TheresaLunar_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_RitaRossweisse_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_RitaRossweisse_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Eden_SS_equipment = { build_cost_ic = -0.2 instant = yes }
+			ValkyrieSoldier_Eden_SSS_equipment = { build_cost_ic = -0.2 instant = yes }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
