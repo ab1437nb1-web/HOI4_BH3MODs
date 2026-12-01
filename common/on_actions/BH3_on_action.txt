@@ -346,6 +346,14 @@ on_actions = {
 
 	on_daily= {
 		effect = {
+			# 兼容旧存档：为已启用 mod 的国家补解锁女武神营级编制与支援连
+			every_country = {
+				limit = { has_country_flag = BH3_Hyperion_enabled }
+				unlock_subunit = ValkyrieArmorUnit
+				unlock_subunit = BH3_ValkyrieAirUnit
+				unlock_subunit = BH3_Valkyrie_MobileSquad
+				unlock_subunit = BH3_Valkyrie_DivisionSupport
+			}
 			if = { #休伯利安的移动
 				limit = { NOT = { check_variable = { global.BH3_Hyperion_last_tick = global.date } } }
 				set_variable = {  global.BH3_Hyperion_last_tick = global.date }

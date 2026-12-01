@@ -134,5 +134,5 @@ BH3_Herrscher_air_replenish = {
 		}
 		set_country_flag = BH3_Herrscher_Elysia_HerrscherofErosion_unit_created
 	}
-	clear_temp_variable = { BH3_herrscher_air_stock }
+	clear_variable = { BH3_herrscher_air_stock }
 }

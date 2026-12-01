@@ -37,7 +37,11 @@ BH3_decisions_group = {
 				set_technology = {
 					BH3_ValkyrieSoldier_Research = 1
 					BH3_ValkyrieArmor_classis_0_tech_Research = 1
-				}		
+				}
+				unlock_subunit = ValkyrieArmorUnit
+				unlock_subunit = BH3_ValkyrieAirUnit
+				unlock_subunit = BH3_Valkyrie_MobileSquad
+				unlock_subunit = BH3_Valkyrie_DivisionSupport		
 				create_equipment_variant = {
 					name = "远程女武神装甲"
 					type = BH3_ValkyrieArmor_classis_0
