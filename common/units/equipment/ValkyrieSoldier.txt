@@ -63,7 +63,7 @@ equipments = {
 		max_strength = 6
 		max_organisation = 4.5
 
-		build_cost_ic = 50
+		build_cost_ic = 20
 	}
 
 	ValkyrieSoldier_Kiana_A_equipment = {
@@ -94,7 +94,7 @@ equipments = {
 		max_strength = 10
 		max_organisation = 8
 
-		build_cost_ic = 300
+		build_cost_ic = 60
 	}
 
 	ValkyrieSoldier_Kiana_S_equipment = {
@@ -125,7 +125,7 @@ equipments = {
 		max_strength = 18
 		max_organisation = 16
 
-		build_cost_ic = 800
+		build_cost_ic = 120
 	}
 
 	ValkyrieSoldier_Kiana_SS_equipment = {
@@ -156,7 +156,7 @@ equipments = {
 		max_strength = 30
 		max_organisation = 22
 
-		build_cost_ic = 2000
+		build_cost_ic = 250
 	}
 
 	ValkyrieSoldier_Kiana_SSS_equipment = {
@@ -187,7 +187,7 @@ equipments = {
 		max_strength = 50
 		max_organisation = 30
 
-		build_cost_ic = 10000
+		build_cost_ic = 500
 	}
 
 	########### 芽衣 ###########
@@ -218,7 +218,7 @@ equipments = {
 		max_strength = 6
 		max_organisation = 4.5
 
-		build_cost_ic = 50
+		build_cost_ic = 20
 	}
 
 	ValkyrieSoldier_Mei_A_equipment = {
@@ -249,7 +249,7 @@ equipments = {
 		max_strength = 10
 		max_organisation = 8
 
-		build_cost_ic = 300
+		build_cost_ic = 60
 	}
 
 	ValkyrieSoldier_Mei_S_equipment = {
@@ -280,7 +280,7 @@ equipments = {
 		max_strength = 18
 		max_organisation = 16
 
-		build_cost_ic = 800
+		build_cost_ic = 120
 	}
 
 	ValkyrieSoldier_Mei_SS_equipment = {
@@ -311,7 +311,7 @@ equipments = {
 		max_strength = 30
 		max_organisation = 22
 
-		build_cost_ic = 2000
+		build_cost_ic = 250
 	}
 
 	ValkyrieSoldier_Mei_SSS_equipment = {
@@ -342,7 +342,7 @@ equipments = {
 		max_strength = 50
 		max_organisation = 30
 
-		build_cost_ic = 10000
+		build_cost_ic = 500
 	}
 
 	########### 布洛妮娅 ###########
@@ -373,7 +373,7 @@ equipments = {
 		max_strength = 6
 		max_organisation = 4.5
 
-		build_cost_ic = 50
+		build_cost_ic = 20
 	}
 
 	ValkyrieSoldier_Bronya_A_equipment = {
@@ -404,7 +404,7 @@ equipments = {
 		max_strength = 10
 		max_organisation = 8
 
-		build_cost_ic = 300
+		build_cost_ic = 60
 	}
 
 	ValkyrieSoldier_Bronya_S_equipment = {
@@ -435,7 +435,7 @@ equipments = {
 		max_strength = 18
 		max_organisation = 16
 
-		build_cost_ic = 800
+		build_cost_ic = 120
 	}
 
 	ValkyrieSoldier_Bronya_SS_equipment = {
@@ -466,7 +466,7 @@ equipments = {
 		max_strength = 30
 		max_organisation = 22
 
-		build_cost_ic = 2000
+		build_cost_ic = 250
 	}
 
 	ValkyrieSoldier_Bronya_SSS_equipment = {
@@ -497,7 +497,7 @@ equipments = {
 		max_strength = 50
 		max_organisation = 30
 
-		build_cost_ic = 10000
+		build_cost_ic = 500
 	}
 
     ########### 希儿 ###########
@@ -528,7 +528,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_Seele_S_equipment = {
@@ -559,7 +559,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_Seele_SS_equipment = {
@@ -590,7 +590,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_Seele_SSS_equipment = {
@@ -621,7 +621,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }
 
     ########### 黑希 ###########
@@ -653,7 +653,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_SeeleBlack_SS_equipment = {
@@ -684,7 +684,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_SeeleBlack_SSS_equipment = {
@@ -715,7 +715,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }
 
 	########### 符华 ###########
@@ -746,7 +746,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_Fuka_S_equipment = {
@@ -777,7 +777,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_Fuka_SS_equipment = {
@@ -808,7 +808,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_Fuka_SSS_equipment = {
@@ -839,7 +839,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }
 
     ########### 德丽莎 ###########
@@ -870,7 +870,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_Theresa_S_equipment = {
@@ -901,7 +901,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_Theresa_SS_equipment = {
@@ -932,7 +932,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_Theresa_SSS_equipment = {
@@ -963,7 +963,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }	
 
 	########### 月下 ###########
@@ -994,7 +994,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_TheresaLunar_S_equipment = {
@@ -1025,7 +1025,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_TheresaLunar_SS_equipment = {
@@ -1056,7 +1056,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_TheresaLunar_SSS_equipment = {
@@ -1087,7 +1087,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }
 
 	########### 观星 ###########
@@ -1118,7 +1118,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_TheresaStarlitAstrologos_S_equipment = {
@@ -1149,7 +1149,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment = {
@@ -1180,7 +1180,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment = {
@@ -1211,7 +1211,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }
 
     ########### 幽兰戴尔 ###########
@@ -1242,7 +1242,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_BiankaDurandalAtaegina_S_equipment = {
@@ -1273,7 +1273,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment = {
@@ -1304,7 +1304,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment = {
@@ -1335,7 +1335,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }
 
     ########### 丽塔 ###########
@@ -1366,7 +1366,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_RitaRossweisse_S_equipment = {
@@ -1397,7 +1397,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_RitaRossweisse_SS_equipment = {
@@ -1428,7 +1428,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_RitaRossweisse_SSS_equipment = {
@@ -1459,7 +1459,7 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }
 
     ########### 伊甸 ###########
@@ -1490,7 +1490,7 @@ equipments = {
         max_strength = 10
         max_organisation = 8
 
-        build_cost_ic = 300
+        build_cost_ic = 60
     }
 
     ValkyrieSoldier_Eden_S_equipment = {
@@ -1521,7 +1521,7 @@ equipments = {
         max_strength = 18
         max_organisation = 16
 
-        build_cost_ic = 800
+        build_cost_ic = 120
     }
 
     ValkyrieSoldier_Eden_SS_equipment = {
@@ -1552,7 +1552,7 @@ equipments = {
         max_strength = 30
         max_organisation = 22
 
-        build_cost_ic = 2000
+        build_cost_ic = 250
     }
 
     ValkyrieSoldier_Eden_SSS_equipment = {
@@ -1583,6 +1583,6 @@ equipments = {
         max_strength = 50
         max_organisation = 30
 
-        build_cost_ic = 10000
+        build_cost_ic = 500
     }	
 }
