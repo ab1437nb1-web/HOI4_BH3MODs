@@ -1,0 +1,43 @@
+technologies = {
+
+	BH3_ValkyrieSupportComponent_A_unlock = {
+		research_cost = 0
+		start_year = 1936
+		enable_equipments = {
+			BH3_ValkyrieSupportComponent_A_0
+		}
+	}
+
+	BH3_ValkyrieSupportComponent_B_unlock = {
+		research_cost = 0
+		start_year = 1936
+		enable_equipments = {
+			BH3_ValkyrieSupportComponent_B_0
+		}
+	}
+
+	BH3_ValkyrieSupportComponent_C_unlock = {
+		research_cost = 0
+		start_year = 1936
+		enable_equipments = {
+			BH3_ValkyrieSupportComponent_C_0
+		}
+	}
+
+	BH3_ValkyrieSupportComponent_D_unlock = {
+		research_cost = 0
+		start_year = 1936
+		enable_equipments = {
+			BH3_ValkyrieSupportComponent_D_0
+		}
+	}
+
+	BH3_ValkyrieSupportComponent_E_unlock = {
+		research_cost = 0
+		start_year = 1936
+		enable_equipments = {
+			BH3_ValkyrieSupportComponent_E_0
+		}
+	}
+
+}
