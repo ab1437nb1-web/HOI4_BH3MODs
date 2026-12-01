@@ -1,31 +1,9 @@
-# 供 equipment_bonus 使用的本 mod 装备类型（工业企业等）
-script_enum_equipment_bonus_type = {
-	BH3_ValkyrieArmor_classis_3
-	BH3_ValkyrieArmor_classis_4
-	BH3_ValkyrieAir_ala_3
-	BH3_ValkyrieAir_ala_4
-	ValkyrieSoldier_Kiana_SS_equipment
-	ValkyrieSoldier_Kiana_SSS_equipment
-	ValkyrieSoldier_Mei_SS_equipment
-	ValkyrieSoldier_Mei_SSS_equipment
-	ValkyrieSoldier_Bronya_SS_equipment
-	ValkyrieSoldier_Bronya_SSS_equipment
-	ValkyrieSoldier_Seele_SS_equipment
-	ValkyrieSoldier_Seele_SSS_equipment
-	ValkyrieSoldier_SeeleBlack_SS_equipment
-	ValkyrieSoldier_SeeleBlack_SSS_equipment
-	ValkyrieSoldier_Fuka_SS_equipment
-	ValkyrieSoldier_Fuka_SSS_equipment
-	ValkyrieSoldier_Theresa_SS_equipment
-	ValkyrieSoldier_Theresa_SSS_equipment
-	ValkyrieSoldier_TheresaLunar_SS_equipment
-	ValkyrieSoldier_TheresaLunar_SSS_equipment
-	ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment
-	ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment
-	ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment
-	ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment
-	ValkyrieSoldier_RitaRossweisse_SS_equipment
-	ValkyrieSoldier_RitaRossweisse_SSS_equipment
-	ValkyrieSoldier_Eden_SS_equipment
-	ValkyrieSoldier_Eden_SSS_equipment
-}
+# 说明：引擎只加载 common/script_enums.txt，本文件（*_script_enums.txt）不会被加载，
+# 因此下面的 equipment_bonus 装备 id 不会进入 script_enum_equipment_bonus_type，
+# startup 时会出现 “Value does not belong to designated Script EnumType” 警告。
+# 该警告为校验提示，装备加成仍会按装备 id 生效；如需消除警告需完整覆盖 script_enums.txt（会覆盖其他 mod 的扩展，暂不采用）。
+
+# 保留清单供后续维护参考：
+# BH3_ValkyrieArmor_classis_3 / _4
+# BH3_ValkyrieAir_ala_3 / _4
+# ValkyrieSoldier_*_SS_equipment / *_SSS_equipment（24 项）
