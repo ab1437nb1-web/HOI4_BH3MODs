@@ -200,44 +200,6 @@ BH3_decisions_group = {
 	    ai_will_do = { factor = 0 }
 	}
 
-	#圣芙蕾雅学院
-	BH3_SaintFreyaCollege_decisions = {
-		priority = 97
-		icon = GFX_decision_BH3_SaintFreyaCollege
-		allowed = {
-			always = yes
-		}
-		available = {
-			always = yes
-		}
-		visible = { 
-			has_country_flag = BH3_Hyperion_enabled
-			if = { 
-				limit = { has_global_flag = BHS_Started }
-				check_variable = { global.BH3_invasion_menu_enable_herrscher2_btn_frame = 2 }
-			}
-    	}
-		fire_only_once = yes
-		cost = 150
-		days_remove = 0
-		modifier = {
-		}
-		ai_will_do = {
-			factor = 0
-		}
-		complete_effect = {
-			custom_effect_tooltip = available_mio_tt
-			show_mio_tooltip = BH3_MIO_SaintFreyaCollege
-
-			mio:BH3_MIO_SaintFreyaCollege = {
-				add_mio_size = 1
-				add_mio_funds = 500
-			}
-			hidden_effect = {
-				set_country_flag = BH3_SaintFreyaCollege_Setup
-			}
-		}
-	}
 	#将舰长设置为国家领导人，仅替换图片
 	BH3_set_country_leader1_decisions = {
 		priority = 96

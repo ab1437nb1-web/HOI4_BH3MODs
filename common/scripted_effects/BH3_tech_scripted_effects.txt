@@ -176,6 +176,10 @@ BH3_ValkyrieArmor_research_complete = {
 				}
 			}
 			else = {
+				add_equipment_to_stockpile = {
+					type = [bh3_herrscher_air_equipment]
+					amount = 100
+				}
 				BH3_create_leader_[bh3_completed_tech] = yes
 				division_template = {
 					name = [bh3_completed_tech_division]
@@ -216,6 +220,7 @@ BH3_ValkyrieArmor_research_complete = {
 		bh3_ValkyrieAir_stigmata_up = "[GetBH3ValkyrieAirStigmataUp]"
 		bh3_ValkyrieAir_stigmata_mid = "[GetBH3ValkyrieAirStigmataMid]"
 		bh3_ValkyrieAir_stigmata_down = "[GetBH3ValkyrieAirStigmataDown]"
+		bh3_herrscher_air_equipment = "[GetBH3HerrscherAirEquipment]"
 
 	}
 	clear_variable = bh3_researching_tech_index

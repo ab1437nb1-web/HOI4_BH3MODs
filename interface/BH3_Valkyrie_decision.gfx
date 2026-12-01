@@ -45,10 +45,6 @@ spriteTypes = {
 		texturefile = "gfx/interface/decisions/decision_HonkaiImpactEffect.dds"
 	}
 	SpriteType = {
-		name = "GFX_decision_BH3_SaintFreyaCollege"
-		texturefile = "gfx/interface/decisions/BH3_SaintFreyaCollege.dds"
-	}
-	SpriteType = {
 		name = "GFX_decision_BH3_More_Honkai_Content"
 		texturefile = "gfx/interface/decisions/BH3_More_Honkai_Content.dds"
 	} 

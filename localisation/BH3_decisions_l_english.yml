@@ -4,8 +4,6 @@ BH3_More_Honkai_Content_descision:0 "AI country deploys valkyrie Commanders, Cab
 BH3_create_Hyperion_descision:0 "Hyperion jumps to the Bubble Universe"
 BH3_decisions_group_desc:0"Current Honkai Impact concentration:§R[?global.BH3_Threat]§!§CHW§!\nCurrent research:[GetBH3TechNameTranslation]\nResearch remain day:[?BH3_tech_days_remain]days\nTips:Honkai concentration depend on Threat,calculating every week.If the Honkai concentration Maintain above 1000HW, it provide 1 Herrscher equipment every week."
 BH3_tech_decisions:0 "Ai:Captain, our Valkyries has being ready for fight, please come to the bridge of the Hyperion."
-BH3_SaintFreyaCollege_decisions:0 "Raise construction funds for §CSt. Freya School§!."
-BH3_SaintFreyaCollege_decisions_desc:0 "Allows the use of the manufacturer §CSt. Freya School§!."
 BH3_set_country_leader1_decisions:0 "set captain(boy) as country leader"
 BH3_set_country_leader2_decisions:0 "set captain(girl) as country leader"
 

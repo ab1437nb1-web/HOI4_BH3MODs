@@ -4,9 +4,10 @@ equipments = {
 	########## 律者级空中女武神（不可设计装备）##########
 	#######################################################
 	# 生态位：位于可设计的"次时代空中女武神装甲"之上，对标原版末代战力的顶格单位。
-	# 不可设计的实现方式：不写 module_slots，且不登记到 design 蓝图 gui
-	#   （interface/equipmentdesigner/BH3_ValkyrieAir_blueprints.gui），
-	#   因此它们只出现在生产界面，不会出现在空军设计器里。
+	# 实现方式：不写 module_slots，不登记到 design 蓝图 gui，且 is_buildable = no，
+	#   因此既不会出现在空军设计器里，也不会出现在生产界面。
+	# 获取方式（2026-12-01 起）：完成对应律者研发、获得律者单位时一次性发放 100 架，
+	#   见 common/scripted_effects/BH3_tech_scripted_effects.txt（GetBH3HerrscherAirEquipment）。
 	# 数值口径（用户 2026-10-06 定）：对空攻击约 1500 / 防御约 3000 / 造价 20000 IC，
 	#   约为次时代满配设计的 2 倍、现有崩坏空中单位的 3 倍。
 	# 解锁：挂在既有律者科技上（Kiana_HerrscherofVoid_Research 等）。
@@ -50,7 +51,7 @@ equipments = {
 
 	HerrscherVoid_Kiana_Air_equipment_0 = {
 		archetype = HerrscherVoid_Kiana_Air_equipment
-		is_buildable = yes
+		is_buildable = no
 		priority = 100
 		visual_level = 0
 	}
@@ -94,7 +95,7 @@ equipments = {
 
 	HerrscherThunder_Mei_Air_equipment_0 = {
 		archetype = HerrscherThunder_Mei_Air_equipment
-		is_buildable = yes
+		is_buildable = no
 		priority = 100
 		visual_level = 0
 	}
@@ -138,7 +139,7 @@ equipments = {
 
 	HerrscherFlamescion_Kiana_Air_equipment_0 = {
 		archetype = HerrscherFlamescion_Kiana_Air_equipment
-		is_buildable = yes
+		is_buildable = no
 		priority = 100
 		visual_level = 0
 	}
@@ -180,7 +181,7 @@ equipments = {
 
 	HerrscherReason_Bronya_Air_equipment_0 = {
 		archetype = HerrscherReason_Bronya_Air_equipment
-		is_buildable = yes
+		is_buildable = no
 		priority = 100
 		visual_level = 0
 	}
@@ -223,7 +224,7 @@ equipments = {
 
 	HerrscherRebirth_Seele_Air_equipment_0 = {
 		archetype = HerrscherRebirth_Seele_Air_equipment
-		is_buildable = yes
+		is_buildable = no
 		priority = 100
 		visual_level = 0
 	}
@@ -266,7 +267,7 @@ equipments = {
 
 	HerrscherHuman_Elysia_Air_equipment_0 = {
 		archetype = HerrscherHuman_Elysia_Air_equipment
-		is_buildable = yes
+		is_buildable = no
 		priority = 100
 		visual_level = 0
 	}
@@ -308,7 +309,7 @@ equipments = {
 
 	HerrscherErosion_Elysia_Air_equipment_0 = {
 		archetype = HerrscherErosion_Elysia_Air_equipment
-		is_buildable = yes
+		is_buildable = no
 		priority = 100
 		visual_level = 0
 	}

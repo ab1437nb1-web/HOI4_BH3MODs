@@ -4,8 +4,6 @@ BH3_More_Honkai_Content_descision:0 "AI国家启用女武神将领、内阁、�
 BH3_create_Hyperion_descision:0 "休伯利安跃迁至该世界泡"
 BH3_decisions_group_desc:0"当前崩坏能浓度：§R[?global.BH3_Threat]§!§CHW§!\n当前女武神装甲研发：[GetBH3TechNameTranslation]\n研发剩余时间：[?BH3_tech_days_remain]天\n\n提示：崩坏能浓度与紧张度挂钩，每7天一次检测。完成律者研发后若崩坏能浓度持续高于1000HW，每7天获得1个律者装备。"
 BH3_tech_decisions:0 "爱酱：舰长，女武神们已经准备就绪，请前往休伯利安指挥"
-BH3_SaintFreyaCollege_decisions:0 "为§C圣芙蕾雅学校§!筹集建设资金"
-BH3_SaintFreyaCollege_decisions_desc:0 "允许使用制造商§C圣芙蕾雅学校§!"
 BH3_set_country_leader1_decisions:0 "将男舰长设置为国家领导人"
 BH3_set_country_leader2_decisions:0 "将女舰长设置为国家领导人"
 
