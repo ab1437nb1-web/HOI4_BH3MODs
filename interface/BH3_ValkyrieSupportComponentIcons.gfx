@@ -1,0 +1,22 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_BH3_ValkyrieSupportComponent_A_medium"
+		texturefile = "gfx/interface/equipment/BH3_ValkyrieSupportComponent_A.dds"
+	}
+	spriteType = {
+		name = "GFX_BH3_ValkyrieSupportComponent_B_medium"
+		texturefile = "gfx/interface/equipment/BH3_ValkyrieSupportComponent_B.dds"
+	}
+	spriteType = {
+		name = "GFX_BH3_ValkyrieSupportComponent_C_medium"
+		texturefile = "gfx/interface/equipment/BH3_ValkyrieSupportComponent_C.dds"
+	}
+	spriteType = {
+		name = "GFX_BH3_ValkyrieSupportComponent_D_medium"
+		texturefile = "gfx/interface/equipment/BH3_ValkyrieSupportComponent_D.dds"
+	}
+	spriteType = {
+		name = "GFX_BH3_ValkyrieSupportComponent_E_medium"
+		texturefile = "gfx/interface/equipment/BH3_ValkyrieSupportComponent_E.dds"
+	}
+}
