@@ -601,6 +601,7 @@ every_possible_country = {
 				OR = { 
 					TAG = PRC
 					TAG = CHI 
+					has_country_flag = BH3_SaintFreyaCollege_Setup
 					is_ai = yes
 				}
 			}

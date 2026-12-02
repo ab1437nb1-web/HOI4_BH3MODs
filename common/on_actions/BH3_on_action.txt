@@ -331,15 +331,10 @@ on_actions = {
 			if = {
 				limit = { has_idea = BH3_SaintFreyaCollege }
 				BH3_SFC_stability_guard_check = yes
-				# 圣芙蕾雅学院：每月累计 0.25 点突破点，满 4 个月发放 1 点
-				add_to_variable = { BH3_SFC_bt_months = 1 }
-				if = {
-					limit = { check_variable = { BH3_SFC_bt_months >= 4 } }
-					subtract_from_variable = { BH3_SFC_bt_months = 4 }
-					add_breakthrough_points = {
-						specialization = BH3_Honkai_specialization
-						value = 1
-					}
+				# 圣芙蕾雅学院：每月为崩坏研究提供 0.25 点突破进度（参考原版 GER_expand_kummersdorfs_capacity 写法）
+				add_breakthrough_progress = {
+					specialization = BH3_Honkai_specialization
+					value = 0.25
 				}
 			}
 		}
