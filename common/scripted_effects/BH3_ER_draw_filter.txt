@@ -2685,7 +2685,7 @@ BH3_ER_roll_offer = {
 		subtract_from_variable = { BH3_ER_draws = 1 }
 		set_variable = { BH3_ER_refresh_count = 0 }
 		set_variable = { BH3_ER_refresh_cost = 100 }
-		BH3_ER_roll_candidates = yes
+		BH3_ER_roll_faction_candidates = yes
 		set_variable = { BH3_ER_offer = 1 }
 	}
 }
@@ -2698,90 +2698,90 @@ BH3_ER_refresh_offer = {
 			# 每层第一次刷新免费
 			set_variable = { BH3_ER_refresh_count = 1 }
 			set_variable = { BH3_ER_refresh_cost = 100 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 1 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -100 }
 			set_variable = { BH3_ER_refresh_count = 2 }
 			set_variable = { BH3_ER_refresh_cost = 200 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 2 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -200 }
 			set_variable = { BH3_ER_refresh_count = 3 }
 			set_variable = { BH3_ER_refresh_cost = 400 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 3 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -400 }
 			set_variable = { BH3_ER_refresh_count = 4 }
 			set_variable = { BH3_ER_refresh_cost = 800 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 4 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -800 }
 			set_variable = { BH3_ER_refresh_count = 5 }
 			set_variable = { BH3_ER_refresh_cost = 1600 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 5 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -1600 }
 			set_variable = { BH3_ER_refresh_count = 6 }
 			set_variable = { BH3_ER_refresh_cost = 3200 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 6 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -3200 }
 			set_variable = { BH3_ER_refresh_count = 7 }
 			set_variable = { BH3_ER_refresh_cost = 6400 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 7 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -6400 }
 			set_variable = { BH3_ER_refresh_count = 8 }
 			set_variable = { BH3_ER_refresh_cost = 12800 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 8 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -12800 }
 			set_variable = { BH3_ER_refresh_count = 9 }
 			set_variable = { BH3_ER_refresh_cost = 25600 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 9 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -25600 }
 			set_variable = { BH3_ER_refresh_count = 10 }
 			set_variable = { BH3_ER_refresh_cost = 51200 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 10 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -51200 }
 			set_variable = { BH3_ER_refresh_count = 11 }
 			set_variable = { BH3_ER_refresh_cost = 102400 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else_if = {
 			limit = { check_variable = { BH3_ER_refresh_count = 11 } }
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -102400 }
 			set_variable = { BH3_ER_refresh_count = 12 }
 			set_variable = { BH3_ER_refresh_cost = 204800 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 		else = {
 			add_equipment_to_stockpile = { type = BH3_FlawlessKey_equipment amount = -204800 }
 			add_to_variable = { BH3_ER_refresh_count = 1 }
 			multiply_variable = { BH3_ER_refresh_cost = 2 }
-			BH3_ER_roll_candidates = yes
+			BH3_ER_roll_faction_candidates = yes
 		}
 	}
 }

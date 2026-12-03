@@ -2097,5 +2097,88 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 	}
+		instantTextBoxType = {
+			name = "BH3_ER_slot_1_shop_name"
+			position = { x = 560 y = 455 }
+			font = "hoi_16mbs"
+			text = "BH3_ER_slot_1_shop_name_holder"
+			maxWidth = 230
+			maxHeight = 34
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "BH3_ER_slot_2_shop_name"
+			position = { x = 790 y = 455 }
+			font = "hoi_16mbs"
+			text = "BH3_ER_slot_2_shop_name_holder"
+			maxWidth = 230
+			maxHeight = 34
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "BH3_ER_slot_3_shop_name"
+			position = { x = 1020 y = 455 }
+			font = "hoi_16mbs"
+			text = "BH3_ER_slot_3_shop_name_holder"
+			maxWidth = 230
+			maxHeight = 34
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "BH3_ER_slot_1_price"
+			position = { x = 560 y = 526 }
+			font = "hoi_16mbs"
+			text = "BH3_ER_slot_1_price_holder"
+			maxWidth = 230
+			maxHeight = 30
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "BH3_ER_slot_2_price"
+			position = { x = 790 y = 526 }
+			font = "hoi_16mbs"
+			text = "BH3_ER_slot_2_price_holder"
+			maxWidth = 230
+			maxHeight = 30
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "BH3_ER_slot_3_price"
+			position = { x = 1020 y = 526 }
+			font = "hoi_16mbs"
+			text = "BH3_ER_slot_3_price_holder"
+			maxWidth = 230
+			maxHeight = 30
+			format = center
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "BH3_ER_shop_page_btn"
+			position = { x = 560 y = 560 }
+			spriteType = "GFX_BH3_Intro_400x50_btn"
+			pdx_tooltip = "BH3_ER_shop_page_btn_tt"
+			buttonText = "BH3_ER_shop_page_text_holder"
+			buttonFont = "hoi_16mbs"
+		}
+
+		buttonType = {
+			name = "BH3_ER_shop_close_btn"
+			position = { x = 990 y = 560 }
+			spriteType = "GFX_BH3_Intro_400x50_btn"
+			pdx_tooltip = "BH3_ER_shop_close_btn_tt"
+			buttonText = "BH3_ER_shop_close_btn_text"
+			buttonFont = "hoi_16mbs"
+		}
 	# __BH3_ER_MENU_END__
 }

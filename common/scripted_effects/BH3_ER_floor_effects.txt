@@ -27,6 +27,29 @@ BH3_ER_init_run = {
 	set_variable = { BH3_ER_refresh_count = 0 }
 	set_variable = { BH3_ER_refresh_cost = 100 }
 	set_variable = { BH3_ER_c1 = 0 }
+	set_variable = { BH3_ER_shop_mode = 0 }
+	set_variable = { BH3_ER_shop_visit = 0 }
+	clr_country_flag = BH3_ER_shop_rolled_45
+	clr_country_flag = BH3_ER_shop_rolled_89
+	clr_country_flag = BH3_ER_shop_rolled_1314
+	set_variable = { BH3_ER_shop_page = 0 }
+	set_variable = { BH3_ER_shop_i1 = 0 }
+	set_variable = { BH3_ER_shop_i2 = 0 }
+	set_variable = { BH3_ER_shop_i3 = 0 }
+	set_variable = { BH3_ER_shop_i4 = 0 }
+	set_variable = { BH3_ER_shop_i5 = 0 }
+	set_variable = { BH3_ER_shop_i6 = 0 }
+	set_variable = { BH3_ER_shop_i7 = 0 }
+	set_variable = { BH3_ER_shop_i8 = 0 }
+	set_variable = { BH3_ER_shop_i9 = 0 }
+	set_variable = { BH3_ER_evt_f = 0 }
+	set_variable = { BH3_ER_evt_c1 = 0 }
+	set_variable = { BH3_ER_evt_c2 = 0 }
+	set_variable = { BH3_ER_evt_c3 = 0 }
+	set_variable = { BH3_ER_buy_id = 0 }
+	set_variable = { BH3_ER_buy_price = 100 }
+	set_variable = { BH3_ER_cand_f = 0 }
+	set_variable = { BH3_ER_cand_off = 0 }
 	set_variable = { BH3_ER_c2 = 0 }
 	set_variable = { BH3_ER_c3 = 0 }
 	set_variable = { BH3_ER_dlv_n = 0 }
@@ -236,6 +259,7 @@ BH3_ER_abandon_draw = {
 
 BH3_ER_enter_floor = {
 	set_variable = { BH3_ER_double_pending = 0 }
+	set_variable = { BH3_ER_shop_mode = 0 }
 	clr_country_flag = BH3_ER_boss_floor
 	clr_country_flag = BH3_ER_shop_floor
 	add_to_variable = { BH3_ER_draws = 1 }

@@ -65,40 +65,43 @@ scripted_gui = {
 			BH3_ER_shop45_btn_click = {
 				if = {
 					limit = {
-						check_variable = { BH3_ER_shop_45 = 0 }
 						OR = {
 							check_variable = { BH3_ER_floor = 4 }
 							check_variable = { BH3_ER_floor = 5 }
 						}
 					}
+					set_variable = { BH3_ER_shop_visit = 1 }
 					set_variable = { BH3_ER_shop_45 = 1 }
 					set_country_flag = BH3_ER_shop_open_45
+					BH3_ER_shop_open = yes
 				}
 			}
 			BH3_ER_shop89_btn_click = {
 				if = {
 					limit = {
-						check_variable = { BH3_ER_shop_89 = 0 }
 						OR = {
 							check_variable = { BH3_ER_floor = 8 }
 							check_variable = { BH3_ER_floor = 9 }
 						}
 					}
+					set_variable = { BH3_ER_shop_visit = 2 }
 					set_variable = { BH3_ER_shop_89 = 1 }
 					set_country_flag = BH3_ER_shop_open_89
+					BH3_ER_shop_open = yes
 				}
 			}
 			BH3_ER_shop1314_btn_click = {
 				if = {
 					limit = {
-						check_variable = { BH3_ER_shop_1314 = 0 }
 						OR = {
 							check_variable = { BH3_ER_floor = 13 }
 							check_variable = { BH3_ER_floor = 14 }
 						}
 					}
+					set_variable = { BH3_ER_shop_visit = 3 }
 					set_variable = { BH3_ER_shop_1314 = 1 }
 					set_country_flag = BH3_ER_shop_open_1314
+					BH3_ER_shop_open = yes
 				}
 			}
 			BH3_ER_final_btn_click = {
@@ -117,16 +120,34 @@ scripted_gui = {
 				BH3_ER_refresh_offer = yes
 			}
 			BH3_ER_slot_1_btn_click = {
-				BH3_ER_grant_c1 = yes
-				BH3_ER_core_check = yes
+				if = { limit = { check_variable = { BH3_ER_shop_mode = 1 } }
+					BH3_ER_shop_buy_c1 = yes
+				}
+				else = {
+					BH3_ER_choose_f1 = yes
+				}
 			}
 			BH3_ER_slot_2_btn_click = {
-				BH3_ER_grant_c2 = yes
-				BH3_ER_core_check = yes
+				if = { limit = { check_variable = { BH3_ER_shop_mode = 1 } }
+					BH3_ER_shop_buy_c2 = yes
+				}
+				else = {
+					BH3_ER_choose_f2 = yes
+				}
 			}
 			BH3_ER_slot_3_btn_click = {
-				BH3_ER_grant_c3 = yes
-				BH3_ER_core_check = yes
+				if = { limit = { check_variable = { BH3_ER_shop_mode = 1 } }
+					BH3_ER_shop_buy_c3 = yes
+				}
+				else = {
+					BH3_ER_choose_f3 = yes
+				}
+			}
+			BH3_ER_shop_page_btn_click = {
+				BH3_ER_shop_page_next = yes
+			}
+			BH3_ER_shop_close_btn_click = {
+				BH3_ER_shop_close = yes
 			}
 		}
 		triggers = {
@@ -143,21 +164,21 @@ scripted_gui = {
 				has_equipment = { BH3_FlawlessKey_equipment > 99 }
 			}
 			BH3_ER_shop45_btn_visible = {
-				check_variable = { BH3_ER_shop_45 = 0 }
+				check_variable = { BH3_ER_shop_mode = 0 }
 				OR = {
 					check_variable = { BH3_ER_floor = 4 }
 					check_variable = { BH3_ER_floor = 5 }
 				}
 			}
 			BH3_ER_shop89_btn_visible = {
-				check_variable = { BH3_ER_shop_89 = 0 }
+				check_variable = { BH3_ER_shop_mode = 0 }
 				OR = {
 					check_variable = { BH3_ER_floor = 8 }
 					check_variable = { BH3_ER_floor = 9 }
 				}
 			}
 			BH3_ER_shop1314_btn_visible = {
-				check_variable = { BH3_ER_shop_1314 = 0 }
+				check_variable = { BH3_ER_shop_mode = 0 }
 				OR = {
 					check_variable = { BH3_ER_floor = 13 }
 					check_variable = { BH3_ER_floor = 14 }
@@ -223,6 +244,8 @@ scripted_gui = {
 			BH3_ER_refresh_btn_visible = {
 				check_variable = { BH3_ER_offer = 1 }
 				check_variable = { BH3_ER_draw_fallback = 0 }
+			
+				check_variable = { BH3_ER_shop_mode = 0 }
 			}
 			BH3_ER_refresh_btn_enabled = {
 				OR = {
@@ -276,327 +299,1027 @@ scripted_gui = {
 			BH3_ER_draw_btn_visible = {
 				check_variable = { BH3_ER_draws > 0 }
 				check_variable = { BH3_ER_offer = 0 }
+			
+				check_variable = { BH3_ER_shop_mode = 0 }
 			}
 			BH3_ER_cancel_draw_btn_visible = {
 				check_variable = { BH3_ER_offer = 1 }
+			
+				check_variable = { BH3_ER_shop_mode = 0 }
+			}
+			BH3_ER_slot_1_price_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
+				check_variable = { BH3_ER_c1 > 100 }
+			}
+			BH3_ER_slot_1_shop_name_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
+				check_variable = { BH3_ER_c1 > 100 }
+			}
+			BH3_ER_slot_2_price_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
+				check_variable = { BH3_ER_c2 > 100 }
+			}
+			BH3_ER_slot_2_shop_name_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
+				check_variable = { BH3_ER_c2 > 100 }
+			}
+			BH3_ER_slot_3_price_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
+				check_variable = { BH3_ER_c3 > 100 }
+			}
+			BH3_ER_slot_3_shop_name_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
+				check_variable = { BH3_ER_c3 > 100 }
+			}
+			BH3_ER_shop_page_btn_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
+			}
+			BH3_ER_shop_close_btn_visible = {
+				check_variable = { BH3_ER_shop_mode = 1 }
 			}
 			BH3_ER_slot_1_icon_rv_visible = {
-				check_variable = { BH3_ER_c1 > 1200 }
-				check_variable = { BH3_ER_c1 < 1215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 1201 }
+						check_variable = { BH3_ER_c1 < 1215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 12 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_rv_visible = {
-				check_variable = { BH3_ER_c2 > 1200 }
-				check_variable = { BH3_ER_c2 < 1215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 1201 }
+						check_variable = { BH3_ER_c2 < 1215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 12 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_rv_visible = {
-				check_variable = { BH3_ER_c3 > 1200 }
-				check_variable = { BH3_ER_c3 < 1215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 1201 }
+						check_variable = { BH3_ER_c3 < 1215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 12 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_st_visible = {
-				check_variable = { BH3_ER_c1 > 1100 }
-				check_variable = { BH3_ER_c1 < 1115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 1101 }
+						check_variable = { BH3_ER_c1 < 1115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 11 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_st_visible = {
-				check_variable = { BH3_ER_c2 > 1100 }
-				check_variable = { BH3_ER_c2 < 1115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 1101 }
+						check_variable = { BH3_ER_c2 < 1115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 11 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_st_visible = {
-				check_variable = { BH3_ER_c3 > 1100 }
-				check_variable = { BH3_ER_c3 < 1115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 1101 }
+						check_variable = { BH3_ER_c3 < 1115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 11 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_db_visible = {
-				check_variable = { BH3_ER_c1 > 1000 }
-				check_variable = { BH3_ER_c1 < 1015 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 1001 }
+						check_variable = { BH3_ER_c1 < 1015 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 10 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_db_visible = {
-				check_variable = { BH3_ER_c2 > 1000 }
-				check_variable = { BH3_ER_c2 < 1015 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 1001 }
+						check_variable = { BH3_ER_c2 < 1015 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 10 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_db_visible = {
-				check_variable = { BH3_ER_c3 > 1000 }
-				check_variable = { BH3_ER_c3 < 1015 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 1001 }
+						check_variable = { BH3_ER_c3 < 1015 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 10 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_if_visible = {
-				check_variable = { BH3_ER_c1 > 900 }
-				check_variable = { BH3_ER_c1 < 915 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 901 }
+						check_variable = { BH3_ER_c1 < 915 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 9 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_if_visible = {
-				check_variable = { BH3_ER_c2 > 900 }
-				check_variable = { BH3_ER_c2 < 915 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 901 }
+						check_variable = { BH3_ER_c2 < 915 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 9 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_if_visible = {
-				check_variable = { BH3_ER_c3 > 900 }
-				check_variable = { BH3_ER_c3 < 915 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 901 }
+						check_variable = { BH3_ER_c3 < 915 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 9 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_hx_visible = {
-				check_variable = { BH3_ER_c1 > 800 }
-				check_variable = { BH3_ER_c1 < 815 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 801 }
+						check_variable = { BH3_ER_c1 < 815 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 8 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_hx_visible = {
-				check_variable = { BH3_ER_c2 > 800 }
-				check_variable = { BH3_ER_c2 < 815 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 801 }
+						check_variable = { BH3_ER_c2 < 815 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 8 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_hx_visible = {
-				check_variable = { BH3_ER_c3 > 800 }
-				check_variable = { BH3_ER_c3 < 815 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 801 }
+						check_variable = { BH3_ER_c3 < 815 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 8 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_ds_visible = {
-				check_variable = { BH3_ER_c1 > 700 }
-				check_variable = { BH3_ER_c1 < 715 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 701 }
+						check_variable = { BH3_ER_c1 < 715 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 7 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_ds_visible = {
-				check_variable = { BH3_ER_c2 > 700 }
-				check_variable = { BH3_ER_c2 < 715 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 701 }
+						check_variable = { BH3_ER_c2 < 715 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 7 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_ds_visible = {
-				check_variable = { BH3_ER_c3 > 700 }
-				check_variable = { BH3_ER_c3 < 715 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 701 }
+						check_variable = { BH3_ER_c3 < 715 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 7 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_bd_visible = {
-				check_variable = { BH3_ER_c1 > 600 }
-				check_variable = { BH3_ER_c1 < 615 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 601 }
+						check_variable = { BH3_ER_c1 < 615 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 6 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_bd_visible = {
-				check_variable = { BH3_ER_c2 > 600 }
-				check_variable = { BH3_ER_c2 < 615 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 601 }
+						check_variable = { BH3_ER_c2 < 615 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 6 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_bd_visible = {
-				check_variable = { BH3_ER_c3 > 600 }
-				check_variable = { BH3_ER_c3 < 615 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 601 }
+						check_variable = { BH3_ER_c3 < 615 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 6 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_az_visible = {
-				check_variable = { BH3_ER_c1 > 500 }
-				check_variable = { BH3_ER_c1 < 515 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 501 }
+						check_variable = { BH3_ER_c1 < 515 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 5 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_az_visible = {
-				check_variable = { BH3_ER_c2 > 500 }
-				check_variable = { BH3_ER_c2 < 515 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 501 }
+						check_variable = { BH3_ER_c2 < 515 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 5 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_az_visible = {
-				check_variable = { BH3_ER_c3 > 500 }
-				check_variable = { BH3_ER_c3 < 515 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 501 }
+						check_variable = { BH3_ER_c3 < 515 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 5 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_fs_visible = {
-				check_variable = { BH3_ER_c1 > 400 }
-				check_variable = { BH3_ER_c1 < 415 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 401 }
+						check_variable = { BH3_ER_c1 < 415 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 4 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_fs_visible = {
-				check_variable = { BH3_ER_c2 > 400 }
-				check_variable = { BH3_ER_c2 < 415 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 401 }
+						check_variable = { BH3_ER_c2 < 415 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 4 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_fs_visible = {
-				check_variable = { BH3_ER_c3 > 400 }
-				check_variable = { BH3_ER_c3 < 415 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 401 }
+						check_variable = { BH3_ER_c3 < 415 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 4 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_sts_visible = {
-				check_variable = { BH3_ER_c1 > 300 }
-				check_variable = { BH3_ER_c1 < 315 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 301 }
+						check_variable = { BH3_ER_c1 < 315 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 3 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_sts_visible = {
-				check_variable = { BH3_ER_c2 > 300 }
-				check_variable = { BH3_ER_c2 < 315 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 301 }
+						check_variable = { BH3_ER_c2 < 315 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 3 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_sts_visible = {
-				check_variable = { BH3_ER_c3 > 300 }
-				check_variable = { BH3_ER_c3 < 315 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 301 }
+						check_variable = { BH3_ER_c3 < 315 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 3 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_visible = {
 				check_variable = { BH3_ER_c1 > 100 }
 				check_variable = { BH3_ER_c1 < 115 }
 			}
 			BH3_ER_slot_1_label_dlv_visible = {
-				check_variable = { BH3_ER_c1 > 101 }
-				check_variable = { BH3_ER_c1 < 115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 101 }
+						check_variable = { BH3_ER_c1 < 115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 1 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_gold_visible = {
-				check_variable = { BH3_ER_c1 > 201 }
-				check_variable = { BH3_ER_c1 < 215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 201 }
+						check_variable = { BH3_ER_c1 < 215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 2 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_sts_visible = {
-				check_variable = { BH3_ER_c1 > 301 }
-				check_variable = { BH3_ER_c1 < 315 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 301 }
+						check_variable = { BH3_ER_c1 < 315 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 3 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_fs_visible = {
-				check_variable = { BH3_ER_c1 > 401 }
-				check_variable = { BH3_ER_c1 < 415 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 401 }
+						check_variable = { BH3_ER_c1 < 415 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 4 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_az_visible = {
-				check_variable = { BH3_ER_c1 > 501 }
-				check_variable = { BH3_ER_c1 < 515 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 501 }
+						check_variable = { BH3_ER_c1 < 515 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 5 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_bd_visible = {
-				check_variable = { BH3_ER_c1 > 601 }
-				check_variable = { BH3_ER_c1 < 615 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 601 }
+						check_variable = { BH3_ER_c1 < 615 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 6 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_ds_visible = {
-				check_variable = { BH3_ER_c1 > 701 }
-				check_variable = { BH3_ER_c1 < 715 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 701 }
+						check_variable = { BH3_ER_c1 < 715 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 7 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_hx_visible = {
-				check_variable = { BH3_ER_c1 > 801 }
-				check_variable = { BH3_ER_c1 < 815 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 801 }
+						check_variable = { BH3_ER_c1 < 815 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 8 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_if_visible = {
-				check_variable = { BH3_ER_c1 > 901 }
-				check_variable = { BH3_ER_c1 < 915 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 901 }
+						check_variable = { BH3_ER_c1 < 915 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 9 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_db_visible = {
-				check_variable = { BH3_ER_c1 > 1001 }
-				check_variable = { BH3_ER_c1 < 1015 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 1001 }
+						check_variable = { BH3_ER_c1 < 1015 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 10 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_st_visible = {
-				check_variable = { BH3_ER_c1 > 1101 }
-				check_variable = { BH3_ER_c1 < 1115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 1101 }
+						check_variable = { BH3_ER_c1 < 1115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 11 }
+					}
+				}
 			}
 			BH3_ER_slot_1_label_rv_visible = {
-				check_variable = { BH3_ER_c1 > 1201 }
-				check_variable = { BH3_ER_c1 < 1215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 1201 }
+						check_variable = { BH3_ER_c1 < 1215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 12 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_dlv_visible = {
-				check_variable = { BH3_ER_c2 > 101 }
-				check_variable = { BH3_ER_c2 < 115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 101 }
+						check_variable = { BH3_ER_c2 < 115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 1 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_gold_visible = {
-				check_variable = { BH3_ER_c2 > 201 }
-				check_variable = { BH3_ER_c2 < 215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 201 }
+						check_variable = { BH3_ER_c2 < 215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 2 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_sts_visible = {
-				check_variable = { BH3_ER_c2 > 301 }
-				check_variable = { BH3_ER_c2 < 315 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 301 }
+						check_variable = { BH3_ER_c2 < 315 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 3 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_fs_visible = {
-				check_variable = { BH3_ER_c2 > 401 }
-				check_variable = { BH3_ER_c2 < 415 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 401 }
+						check_variable = { BH3_ER_c2 < 415 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 4 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_az_visible = {
-				check_variable = { BH3_ER_c2 > 501 }
-				check_variable = { BH3_ER_c2 < 515 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 501 }
+						check_variable = { BH3_ER_c2 < 515 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 5 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_bd_visible = {
-				check_variable = { BH3_ER_c2 > 601 }
-				check_variable = { BH3_ER_c2 < 615 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 601 }
+						check_variable = { BH3_ER_c2 < 615 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 6 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_ds_visible = {
-				check_variable = { BH3_ER_c2 > 701 }
-				check_variable = { BH3_ER_c2 < 715 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 701 }
+						check_variable = { BH3_ER_c2 < 715 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 7 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_hx_visible = {
-				check_variable = { BH3_ER_c2 > 801 }
-				check_variable = { BH3_ER_c2 < 815 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 801 }
+						check_variable = { BH3_ER_c2 < 815 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 8 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_if_visible = {
-				check_variable = { BH3_ER_c2 > 901 }
-				check_variable = { BH3_ER_c2 < 915 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 901 }
+						check_variable = { BH3_ER_c2 < 915 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 9 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_db_visible = {
-				check_variable = { BH3_ER_c2 > 1001 }
-				check_variable = { BH3_ER_c2 < 1015 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 1001 }
+						check_variable = { BH3_ER_c2 < 1015 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 10 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_st_visible = {
-				check_variable = { BH3_ER_c2 > 1101 }
-				check_variable = { BH3_ER_c2 < 1115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 1101 }
+						check_variable = { BH3_ER_c2 < 1115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 11 }
+					}
+				}
 			}
 			BH3_ER_slot_2_label_rv_visible = {
-				check_variable = { BH3_ER_c2 > 1201 }
-				check_variable = { BH3_ER_c2 < 1215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 1201 }
+						check_variable = { BH3_ER_c2 < 1215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 12 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_dlv_visible = {
-				check_variable = { BH3_ER_c3 > 101 }
-				check_variable = { BH3_ER_c3 < 115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 101 }
+						check_variable = { BH3_ER_c3 < 115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 1 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_gold_visible = {
-				check_variable = { BH3_ER_c3 > 201 }
-				check_variable = { BH3_ER_c3 < 215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 201 }
+						check_variable = { BH3_ER_c3 < 215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 2 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_sts_visible = {
-				check_variable = { BH3_ER_c3 > 301 }
-				check_variable = { BH3_ER_c3 < 315 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 301 }
+						check_variable = { BH3_ER_c3 < 315 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 3 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_fs_visible = {
-				check_variable = { BH3_ER_c3 > 401 }
-				check_variable = { BH3_ER_c3 < 415 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 401 }
+						check_variable = { BH3_ER_c3 < 415 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 4 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_az_visible = {
-				check_variable = { BH3_ER_c3 > 501 }
-				check_variable = { BH3_ER_c3 < 515 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 501 }
+						check_variable = { BH3_ER_c3 < 515 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 5 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_bd_visible = {
-				check_variable = { BH3_ER_c3 > 601 }
-				check_variable = { BH3_ER_c3 < 615 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 601 }
+						check_variable = { BH3_ER_c3 < 615 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 6 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_ds_visible = {
-				check_variable = { BH3_ER_c3 > 701 }
-				check_variable = { BH3_ER_c3 < 715 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 701 }
+						check_variable = { BH3_ER_c3 < 715 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 7 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_hx_visible = {
-				check_variable = { BH3_ER_c3 > 801 }
-				check_variable = { BH3_ER_c3 < 815 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 801 }
+						check_variable = { BH3_ER_c3 < 815 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 8 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_if_visible = {
-				check_variable = { BH3_ER_c3 > 901 }
-				check_variable = { BH3_ER_c3 < 915 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 901 }
+						check_variable = { BH3_ER_c3 < 915 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 9 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_db_visible = {
-				check_variable = { BH3_ER_c3 > 1001 }
-				check_variable = { BH3_ER_c3 < 1015 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 1001 }
+						check_variable = { BH3_ER_c3 < 1015 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 10 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_st_visible = {
-				check_variable = { BH3_ER_c3 > 1101 }
-				check_variable = { BH3_ER_c3 < 1115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 1101 }
+						check_variable = { BH3_ER_c3 < 1115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 11 }
+					}
+				}
 			}
 			BH3_ER_slot_3_label_rv_visible = {
-				check_variable = { BH3_ER_c3 > 1201 }
-				check_variable = { BH3_ER_c3 < 1215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 1201 }
+						check_variable = { BH3_ER_c3 < 1215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 12 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_dlv_visible = {
-				check_variable = { BH3_ER_c1 > 100 }
-				check_variable = { BH3_ER_c1 < 115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 101 }
+						check_variable = { BH3_ER_c1 < 115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 1 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_dlv_visible = {
-				check_variable = { BH3_ER_c2 > 100 }
-				check_variable = { BH3_ER_c2 < 115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 101 }
+						check_variable = { BH3_ER_c2 < 115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 1 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_dlv_visible = {
-				check_variable = { BH3_ER_c3 > 100 }
-				check_variable = { BH3_ER_c3 < 115 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 101 }
+						check_variable = { BH3_ER_c3 < 115 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 1 }
+					}
+				}
 			}
 			BH3_ER_slot_1_icon_gold_visible = {
-				check_variable = { BH3_ER_c1 > 200 }
-				check_variable = { BH3_ER_c1 < 215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c1 > 201 }
+						check_variable = { BH3_ER_c1 < 215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c1 = 2 }
+					}
+				}
 			}
 			BH3_ER_slot_2_icon_visible = {
 				check_variable = { BH3_ER_c2 > 100 }
 				check_variable = { BH3_ER_c2 < 115 }
 			}
 			BH3_ER_slot_2_icon_gold_visible = {
-				check_variable = { BH3_ER_c2 > 200 }
-				check_variable = { BH3_ER_c2 < 215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c2 > 201 }
+						check_variable = { BH3_ER_c2 < 215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c2 = 2 }
+					}
+				}
 			}
 			BH3_ER_slot_3_icon_visible = {
 				check_variable = { BH3_ER_c3 > 100 }
 				check_variable = { BH3_ER_c3 < 115 }
 			}
 			BH3_ER_slot_3_icon_gold_visible = {
-				check_variable = { BH3_ER_c3 > 200 }
-				check_variable = { BH3_ER_c3 < 215 }
+				OR = {
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 1 }
+						check_variable = { BH3_ER_c3 > 201 }
+						check_variable = { BH3_ER_c3 < 215 }
+					}
+					AND = {
+						check_variable = { BH3_ER_shop_mode = 0 }
+						check_variable = { BH3_ER_c3 = 2 }
+					}
+				}
 			}
 			BH3_ER_slot_1_btn_visible = {
-				check_variable = { BH3_ER_offer = 1 }
+				OR = {
+					check_variable = { BH3_ER_offer = 1 }
+					check_variable = { BH3_ER_shop_mode = 1 }
+				}
 			}
 			BH3_ER_slot_1_label_visible = {
-				check_variable = { BH3_ER_offer = 1 }
+				OR = {
+					check_variable = { BH3_ER_offer = 1 }
+					check_variable = { BH3_ER_shop_mode = 1 }
+				}
 			}
 			BH3_ER_slot_2_btn_visible = {
-				check_variable = { BH3_ER_offer = 1 }
+				OR = {
+					check_variable = { BH3_ER_offer = 1 }
+					check_variable = { BH3_ER_shop_mode = 1 }
+				}
 			}
 			BH3_ER_slot_2_label_visible = {
-				check_variable = { BH3_ER_offer = 1 }
+				OR = {
+					check_variable = { BH3_ER_offer = 1 }
+					check_variable = { BH3_ER_shop_mode = 1 }
+				}
 			}
 			BH3_ER_slot_3_btn_visible = {
-				check_variable = { BH3_ER_offer = 1 }
+				OR = {
+					check_variable = { BH3_ER_offer = 1 }
+					check_variable = { BH3_ER_shop_mode = 1 }
+				}
 			}
 			BH3_ER_slot_3_label_visible = {
-				check_variable = { BH3_ER_offer = 1 }
+				OR = {
+					check_variable = { BH3_ER_offer = 1 }
+					check_variable = { BH3_ER_shop_mode = 1 }
+				}
 			}
 		}
 	}

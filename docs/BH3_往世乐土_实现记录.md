@@ -1086,3 +1086,37 @@ error.log 两条关键报错：
   - BH3_ER_abandon_draw：获得 100 无瑕之钥，清空候选与刷新计数，然后扣除 100（进入下一层的费用）并 BH3_ER_floor += 1、调用 BH3_ER_enter_floor
   - 净效果：放弃不消耗额外资源，但会跳过本层刻印选择直接前进；不再返还抽卡次数
   - 17 层（最终挑战）时只返还 100 无瑕之钥、不前进
+
+## 2026-12-04：刻印抽取改为派别三选一 + 商店购买
+
+### 抽取层
+
+- 抽取/刷新不再直接给出具体刻印，而是给出最多 3 个**派别**（仍使用 c1/c2/c3 三个槽位，值为派别序号 1~12）
+  - 派别池按未拥有刻印数量实时统计（BH3_ER_count_faction_pools，写入 BH3_ER_pool_1~12）
+  - 刷新（BH3_ER_refresh_offer）只重新随机派别，费用规则不变
+- 点击派别槽位不再直接发放刻印，而是：
+  - 关闭 offer、清空刷新状态
+  - 从该派别剩余刻印中随机取最多 3 个候选（BH3_ER_build_event_candidates，写入 BH3_ER_evt_c1~3）
+  - 触发事件 BH3_ER_choice.1
+- 事件选项：
+  - 3 个刻印选项（剩余不足 3 个时自动隐藏空位，实现“全部展示”）
+  - 放弃选项
+  - 选择或放弃后立即清空事件候选，不再可刷新具体刻印
+
+### 商店
+
+- 进入商店（4~5 / 8~9 / 13~14 层）时一次性生成最多 9 个商品（BH3_ER_shop_i1~9，从未拥有的刻印中抽取，排除核心刻印）
+- 界面复用 3 个槽位，每页 3 个；新增“翻页”按钮（BH3_ER_shop_page_btn）与“离开商店”按钮
+- 页面显示商品名称（scripted loc）与价格；点击槽位直接购买：
+  - 普通刻印 100 无瑕之钥
+  - 增幅刻印 120 无瑕之钥
+- 购买后扣除钥匙、发放刻印、该商品置空；未购买商品在重新打开商店时保留
+- 商店每个层段只生成一次商品（BH3_ER_shop_rolled_45/89/1314 旗标），关闭后可重新打开查看剩余商品
+
+### 相关文件
+
+- common/scripted_effects/BH3_ER_faction_draw.txt（新增：派别池、派别候选、事件候选、商店逻辑）
+- events/BH3_ER_choice_events.txt（新增：三选一事件）
+- common/scripted_localisation/BH3_ER_choice_loc.txt（新增：事件选项名、价格、页码、商店名称 scripted loc）
+- common/scripted_guis/BH3_tech_scripted_gui.txt、interface/BH3_tech.gui（槽位逻辑、翻页/关闭按钮、价格与名称标签）
+- common/scripted_effects/BH3_ER_draw_filter.txt（roll_offer/refresh_offer 改为派别候选）

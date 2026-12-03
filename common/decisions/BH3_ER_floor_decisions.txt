@@ -40,7 +40,7 @@ BH3_ElysianRealm_floor_group = {
 		cost = 0
 		allowed = { always = yes }
 		visible = {
-			check_variable = { BH3_ER_shop_45 = 0 }
+			check_variable = { BH3_ER_shop_mode = 0 }
 			OR = {
 				check_variable = { BH3_ER_floor = 4 }
 				check_variable = { BH3_ER_floor = 5 }
@@ -48,8 +48,10 @@ BH3_ElysianRealm_floor_group = {
 		}
 		available = { always = yes }
 		complete_effect = {
+			set_variable = { BH3_ER_shop_visit = 1 }
 			set_variable = { BH3_ER_shop_45 = 1 }
 			set_country_flag = BH3_ER_shop_open_45
+			BH3_ER_shop_open = yes
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -60,7 +62,7 @@ BH3_ElysianRealm_floor_group = {
 		cost = 0
 		allowed = { always = yes }
 		visible = {
-			check_variable = { BH3_ER_shop_89 = 0 }
+			check_variable = { BH3_ER_shop_mode = 0 }
 			OR = {
 				check_variable = { BH3_ER_floor = 8 }
 				check_variable = { BH3_ER_floor = 9 }
@@ -68,8 +70,10 @@ BH3_ElysianRealm_floor_group = {
 		}
 		available = { always = yes }
 		complete_effect = {
+			set_variable = { BH3_ER_shop_visit = 2 }
 			set_variable = { BH3_ER_shop_89 = 1 }
 			set_country_flag = BH3_ER_shop_open_89
+			BH3_ER_shop_open = yes
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -80,7 +84,7 @@ BH3_ElysianRealm_floor_group = {
 		cost = 0
 		allowed = { always = yes }
 		visible = {
-			check_variable = { BH3_ER_shop_1314 = 0 }
+			check_variable = { BH3_ER_shop_mode = 0 }
 			OR = {
 				check_variable = { BH3_ER_floor = 13 }
 				check_variable = { BH3_ER_floor = 14 }
@@ -88,8 +92,10 @@ BH3_ElysianRealm_floor_group = {
 		}
 		available = { always = yes }
 		complete_effect = {
+			set_variable = { BH3_ER_shop_visit = 3 }
 			set_variable = { BH3_ER_shop_1314 = 1 }
 			set_country_flag = BH3_ER_shop_open_1314
+			BH3_ER_shop_open = yes
 		}
 		ai_will_do = { factor = 0 }
 	}

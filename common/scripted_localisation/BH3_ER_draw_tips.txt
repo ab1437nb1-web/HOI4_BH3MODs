@@ -673,6 +673,90 @@ defined_text = {
 		localization_key = BH3_ER_tip_1214
 	}
 	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 1 }
+		}
+		localization_key = BH3_ER_faction_tip_dlv
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 2 }
+		}
+		localization_key = BH3_ER_faction_tip_gold
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 3 }
+		}
+		localization_key = BH3_ER_faction_tip_sts
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 4 }
+		}
+		localization_key = BH3_ER_faction_tip_fs
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 5 }
+		}
+		localization_key = BH3_ER_faction_tip_az
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 6 }
+		}
+		localization_key = BH3_ER_faction_tip_bd
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 7 }
+		}
+		localization_key = BH3_ER_faction_tip_ds
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 8 }
+		}
+		localization_key = BH3_ER_faction_tip_hx
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 9 }
+		}
+		localization_key = BH3_ER_faction_tip_if
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 10 }
+		}
+		localization_key = BH3_ER_faction_tip_db
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 11 }
+		}
+		localization_key = BH3_ER_faction_tip_st
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c1 = 12 }
+		}
+		localization_key = BH3_ER_faction_tip_rv
+	}
+	text = {
 		localization_key = BH3_ER_tip_empty
 	}
 }
@@ -1352,6 +1436,90 @@ defined_text = {
 		localization_key = BH3_ER_tip_1214
 	}
 	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 1 }
+		}
+		localization_key = BH3_ER_faction_tip_dlv
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 2 }
+		}
+		localization_key = BH3_ER_faction_tip_gold
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 3 }
+		}
+		localization_key = BH3_ER_faction_tip_sts
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 4 }
+		}
+		localization_key = BH3_ER_faction_tip_fs
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 5 }
+		}
+		localization_key = BH3_ER_faction_tip_az
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 6 }
+		}
+		localization_key = BH3_ER_faction_tip_bd
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 7 }
+		}
+		localization_key = BH3_ER_faction_tip_ds
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 8 }
+		}
+		localization_key = BH3_ER_faction_tip_hx
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 9 }
+		}
+		localization_key = BH3_ER_faction_tip_if
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 10 }
+		}
+		localization_key = BH3_ER_faction_tip_db
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 11 }
+		}
+		localization_key = BH3_ER_faction_tip_st
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c2 = 12 }
+		}
+		localization_key = BH3_ER_faction_tip_rv
+	}
+	text = {
 		localization_key = BH3_ER_tip_empty
 	}
 }
@@ -2029,6 +2197,90 @@ defined_text = {
 	text = {
 		trigger = { check_variable = { BH3_ER_c3 = 1214 } }
 		localization_key = BH3_ER_tip_1214
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 1 }
+		}
+		localization_key = BH3_ER_faction_tip_dlv
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 2 }
+		}
+		localization_key = BH3_ER_faction_tip_gold
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 3 }
+		}
+		localization_key = BH3_ER_faction_tip_sts
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 4 }
+		}
+		localization_key = BH3_ER_faction_tip_fs
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 5 }
+		}
+		localization_key = BH3_ER_faction_tip_az
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 6 }
+		}
+		localization_key = BH3_ER_faction_tip_bd
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 7 }
+		}
+		localization_key = BH3_ER_faction_tip_ds
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 8 }
+		}
+		localization_key = BH3_ER_faction_tip_hx
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 9 }
+		}
+		localization_key = BH3_ER_faction_tip_if
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 10 }
+		}
+		localization_key = BH3_ER_faction_tip_db
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 11 }
+		}
+		localization_key = BH3_ER_faction_tip_st
+	}
+	text = {
+		trigger = {
+			check_variable = { BH3_ER_shop_mode = 0 }
+			check_variable = { BH3_ER_c3 = 12 }
+		}
+		localization_key = BH3_ER_faction_tip_rv
 	}
 	text = {
 		localization_key = BH3_ER_tip_empty

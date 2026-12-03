@@ -1,0 +1,30 @@
+add_namespace = BH3_ER_choice
+
+# 选择派别后：从该派别剩余刻印中 3 选 1，或放弃
+country_event = {
+	id = BH3_ER_choice.1
+	title = BH3_ER_choice.1.t
+	desc = BH3_ER_choice.1.d
+	is_triggered_only = yes
+	fire_only_once = no
+
+	option = {
+		name = BH3_ER_choice_opt_1
+		trigger = { check_variable = { BH3_ER_evt_c1 > 0 } }
+		BH3_ER_grant_evt_1 = yes
+	}
+	option = {
+		name = BH3_ER_choice_opt_2
+		trigger = { check_variable = { BH3_ER_evt_c2 > 0 } }
+		BH3_ER_grant_evt_2 = yes
+	}
+	option = {
+		name = BH3_ER_choice_opt_3
+		trigger = { check_variable = { BH3_ER_evt_c3 > 0 } }
+		BH3_ER_grant_evt_3 = yes
+	}
+	option = {
+		name = BH3_ER_choice_opt_abandon
+		BH3_ER_evt_abandon = yes
+	}
+}
