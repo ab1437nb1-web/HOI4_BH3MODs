@@ -4,56 +4,11 @@ technologies = {
 BH3_ValkyrieSoldier_SystematicTraining_Research = {
 	research_cost = 3
 	enable_equipments = {
-		ValkyrieSoldier_Kiana_B_equipment
-		ValkyrieSoldier_Kiana_A_equipment
-		ValkyrieSoldier_Kiana_S_equipment
-		ValkyrieSoldier_Kiana_SS_equipment
-		ValkyrieSoldier_Kiana_SSS_equipment
-		ValkyrieSoldier_Mei_B_equipment
-		ValkyrieSoldier_Mei_A_equipment
-		ValkyrieSoldier_Mei_S_equipment
-		ValkyrieSoldier_Mei_SS_equipment
-		ValkyrieSoldier_Mei_SSS_equipment
-		ValkyrieSoldier_Bronya_B_equipment
-		ValkyrieSoldier_Bronya_A_equipment
-		ValkyrieSoldier_Bronya_S_equipment
-		ValkyrieSoldier_Bronya_SS_equipment
-		ValkyrieSoldier_Bronya_SSS_equipment
-		ValkyrieSoldier_Seele_A_equipment
-		ValkyrieSoldier_Seele_S_equipment
-		ValkyrieSoldier_Seele_SS_equipment
-		ValkyrieSoldier_Seele_SSS_equipment
-		ValkyrieSoldier_SeeleBlack_S_equipment
-		ValkyrieSoldier_SeeleBlack_SS_equipment
-		ValkyrieSoldier_SeeleBlack_SSS_equipment
-		ValkyrieSoldier_Fuka_A_equipment
-		ValkyrieSoldier_Fuka_S_equipment
-		ValkyrieSoldier_Fuka_SS_equipment
-		ValkyrieSoldier_Fuka_SSS_equipment
-		ValkyrieSoldier_Theresa_A_equipment
-		ValkyrieSoldier_Theresa_S_equipment
-		ValkyrieSoldier_Theresa_SS_equipment
-		ValkyrieSoldier_Theresa_SSS_equipment
-		ValkyrieSoldier_TheresaLunar_A_equipment
-		ValkyrieSoldier_TheresaLunar_S_equipment
-		ValkyrieSoldier_TheresaLunar_SS_equipment
-		ValkyrieSoldier_TheresaLunar_SSS_equipment
-		ValkyrieSoldier_TheresaStarlitAstrologos_A_equipment
-		ValkyrieSoldier_TheresaStarlitAstrologos_S_equipment
-		ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment
-		ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment
-		ValkyrieSoldier_BiankaDurandalAtaegina_A_equipment
-		ValkyrieSoldier_BiankaDurandalAtaegina_S_equipment
-		ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment
-		ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment
-		ValkyrieSoldier_RitaRossweisse_A_equipment
-		ValkyrieSoldier_RitaRossweisse_S_equipment
-		ValkyrieSoldier_RitaRossweisse_SS_equipment
-		ValkyrieSoldier_RitaRossweisse_SSS_equipment
-		ValkyrieSoldier_Eden_A_equipment
-		ValkyrieSoldier_Eden_S_equipment
-		ValkyrieSoldier_Eden_SS_equipment
-		ValkyrieSoldier_Eden_SSS_equipment
+		ValkyrieSoldier_B_equipment
+		ValkyrieSoldier_A_equipment
+		ValkyrieSoldier_S_equipment
+		ValkyrieSoldier_SS_equipment
+		ValkyrieSoldier_SSS_equipment
 	}
 
 	ai_will_do = {
