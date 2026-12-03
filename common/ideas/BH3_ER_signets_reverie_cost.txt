@@ -154,203 +154,23 @@ ideas = {
 					instant = yes
 					build_cost_ic = -0.05
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_A_equipment = {
+				ValkyrieSoldier_A_equipment = {
 					instant = yes
 					build_cost_ic = -0.05
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment = {
+				ValkyrieSoldier_SSS_equipment = {
 					instant = yes
 					build_cost_ic = -0.05
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment = {
+				ValkyrieSoldier_SS_equipment = {
 					instant = yes
 					build_cost_ic = -0.05
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_S_equipment = {
+				ValkyrieSoldier_S_equipment = {
 					instant = yes
 					build_cost_ic = -0.05
 				}
-				ValkyrieSoldier_Bronya_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Bronya_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Bronya_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Bronya_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Bronya_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Eden_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Eden_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Eden_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Eden_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Fuka_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Fuka_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Fuka_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Fuka_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Kiana_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Kiana_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Kiana_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Kiana_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Kiana_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Mei_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Mei_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Mei_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Mei_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Mei_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_RitaRossweisse_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_RitaRossweisse_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_RitaRossweisse_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_RitaRossweisse_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_SeeleBlack_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_SeeleBlack_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_SeeleBlack_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Seele_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Seele_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Seele_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Seele_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaLunar_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaLunar_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaLunar_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaLunar_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Theresa_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Theresa_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Theresa_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				ValkyrieSoldier_Theresa_S_equipment = {
+				ValkyrieSoldier_B_equipment = {
 					instant = yes
 					build_cost_ic = -0.05
 				}
@@ -858,203 +678,23 @@ ideas = {
 					instant = yes
 					build_cost_ic = -0.1
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_A_equipment = {
+				ValkyrieSoldier_A_equipment = {
 					instant = yes
 					build_cost_ic = -0.1
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment = {
+				ValkyrieSoldier_SSS_equipment = {
 					instant = yes
 					build_cost_ic = -0.1
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment = {
+				ValkyrieSoldier_SS_equipment = {
 					instant = yes
 					build_cost_ic = -0.1
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_S_equipment = {
+				ValkyrieSoldier_S_equipment = {
 					instant = yes
 					build_cost_ic = -0.1
 				}
-				ValkyrieSoldier_Bronya_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Bronya_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Bronya_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Bronya_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Bronya_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Eden_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Eden_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Eden_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Eden_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Fuka_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Fuka_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Fuka_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Fuka_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Kiana_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Kiana_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Kiana_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Kiana_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Kiana_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Mei_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Mei_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Mei_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Mei_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Mei_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_RitaRossweisse_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_RitaRossweisse_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_RitaRossweisse_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_RitaRossweisse_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_SeeleBlack_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_SeeleBlack_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_SeeleBlack_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Seele_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Seele_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Seele_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Seele_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaLunar_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaLunar_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaLunar_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaLunar_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Theresa_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Theresa_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Theresa_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.1
-				}
-				ValkyrieSoldier_Theresa_S_equipment = {
+				ValkyrieSoldier_B_equipment = {
 					instant = yes
 					build_cost_ic = -0.1
 				}
@@ -1562,203 +1202,23 @@ ideas = {
 					instant = yes
 					build_cost_ic = -0.15
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_A_equipment = {
+				ValkyrieSoldier_A_equipment = {
 					instant = yes
 					build_cost_ic = -0.15
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment = {
+				ValkyrieSoldier_SSS_equipment = {
 					instant = yes
 					build_cost_ic = -0.15
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment = {
+				ValkyrieSoldier_SS_equipment = {
 					instant = yes
 					build_cost_ic = -0.15
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_S_equipment = {
+				ValkyrieSoldier_S_equipment = {
 					instant = yes
 					build_cost_ic = -0.15
 				}
-				ValkyrieSoldier_Bronya_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Bronya_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Bronya_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Bronya_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Bronya_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Eden_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Eden_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Eden_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Eden_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Fuka_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Fuka_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Fuka_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Fuka_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Kiana_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Kiana_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Kiana_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Kiana_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Kiana_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Mei_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Mei_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Mei_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Mei_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Mei_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_RitaRossweisse_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_RitaRossweisse_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_RitaRossweisse_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_RitaRossweisse_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_SeeleBlack_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_SeeleBlack_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_SeeleBlack_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Seele_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Seele_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Seele_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Seele_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaLunar_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaLunar_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaLunar_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaLunar_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Theresa_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Theresa_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Theresa_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ValkyrieSoldier_Theresa_S_equipment = {
+				ValkyrieSoldier_B_equipment = {
 					instant = yes
 					build_cost_ic = -0.15
 				}
@@ -2266,203 +1726,23 @@ ideas = {
 					instant = yes
 					build_cost_ic = -0.2
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_A_equipment = {
+				ValkyrieSoldier_A_equipment = {
 					instant = yes
 					build_cost_ic = -0.2
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SSS_equipment = {
+				ValkyrieSoldier_SSS_equipment = {
 					instant = yes
 					build_cost_ic = -0.2
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_SS_equipment = {
+				ValkyrieSoldier_SS_equipment = {
 					instant = yes
 					build_cost_ic = -0.2
 				}
-				ValkyrieSoldier_BiankaDurandalAtaegina_S_equipment = {
+				ValkyrieSoldier_S_equipment = {
 					instant = yes
 					build_cost_ic = -0.2
 				}
-				ValkyrieSoldier_Bronya_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Bronya_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Bronya_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Bronya_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Bronya_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Eden_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Eden_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Eden_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Eden_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Fuka_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Fuka_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Fuka_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Fuka_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Kiana_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Kiana_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Kiana_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Kiana_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Kiana_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Mei_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Mei_B_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Mei_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Mei_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Mei_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_RitaRossweisse_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_RitaRossweisse_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_RitaRossweisse_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_RitaRossweisse_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_SeeleBlack_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_SeeleBlack_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_SeeleBlack_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Seele_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Seele_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Seele_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Seele_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaLunar_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaLunar_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaLunar_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaLunar_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_TheresaStarlitAstrologos_S_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Theresa_A_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Theresa_SSS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Theresa_SS_equipment = {
-					instant = yes
-					build_cost_ic = -0.2
-				}
-				ValkyrieSoldier_Theresa_S_equipment = {
+				ValkyrieSoldier_B_equipment = {
 					instant = yes
 					build_cost_ic = -0.2
 				}
