@@ -1,0 +1,20 @@
+# 追忆之证·沉金如梦：地区（州）定向动态修正（2026-12-06）
+# 通过 add_dynamic_modifier 在州作用域添加，scope = 指定国家，只对该国在该州作战时生效
+
+BH3_ER_sigil4_our = {
+	enable = { always = yes }
+	icon = GFX_BH3_ER_icon_small
+
+	army_attack_factor = 0.15
+	army_defence_factor = 0.15
+	breakthrough_factor = 0.10
+}
+
+BH3_ER_sigil4_enemy = {
+	enable = { always = yes }
+	icon = GFX_BH3_ER_icon_small
+
+	army_attack_factor = -0.15
+	army_defence_factor = -0.15
+	breakthrough_factor = -0.10
+}

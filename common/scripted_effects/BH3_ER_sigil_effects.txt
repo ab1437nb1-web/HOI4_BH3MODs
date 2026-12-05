@@ -7,6 +7,7 @@ BH3_ER_sigil_init = {
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_cd } } set_variable = { BH3_ER_sigil_cd = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge_cd_2 } } set_variable = { BH3_ER_sigil_charge_cd_2 = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil3_force_days } } set_variable = { BH3_ER_sigil3_force_days = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_ER_sigil4_active } } set_variable = { BH3_ER_sigil4_active = 0 } }
 	set_variable = { BH3_ER_sigil_tmp = 0 }
 }
 
@@ -15,6 +16,7 @@ BH3_ER_sigil_run_reset = {
 	set_variable = { BH3_ER_sigil_cd = 0 }
 	set_variable = { BH3_ER_sigil_charge_cd_2 = 0 }
 	set_variable = { BH3_ER_sigil3_force_days = 0 }
+	set_variable = { BH3_ER_sigil4_active = 0 }
 }
 
 BH3_ER_sigil_equip = {
@@ -51,9 +53,15 @@ BH3_ER_sigil_charge_tick = {
 		limit = { check_variable = { BH3_ER_sigil_2 = 3 } }
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
 	}
+	# 4 沉金如梦：每天 +10，政治点 >1000 时额外 +10
+	else_if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 4 } }
+		add_to_variable = { BH3_ER_sigil_charge = 10 }
+		if = { limit = { has_political_power > 999 } add_to_variable = { BH3_ER_sigil_charge = 10 } }
+	}
 	# 其余 4★：暂沿用随时间充能，待逐件改造
 	else_if = {
-		limit = { check_variable = { BH3_ER_sigil_2 > 3 } }
+		limit = { check_variable = { BH3_ER_sigil_2 > 4 } }
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
 		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
 	}
@@ -73,6 +81,17 @@ BH3_ER_sigil_daily = {
 	BH3_ER_sigil_init = yes
 	if = { limit = { check_variable = { BH3_ER_sigil_cd > 0 } } subtract_from_variable = { BH3_ER_sigil_cd = 1 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_charge_cd_2 > 0 } } subtract_from_variable = { BH3_ER_sigil_charge_cd_2 = 1 } }
+	# 4 沉金如梦：政治点 <1000 或和平 → 移除地区修正
+	if = { limit = { check_variable = { BH3_ER_sigil4_active = 1 } }
+		if = {
+			limit = { OR = { NOT = { has_war = yes } has_political_power < 1000 } }
+			every_state = {
+				remove_dynamic_modifier = { modifier = BH3_ER_sigil4_our scope = ROOT }
+				remove_dynamic_modifier = { modifier = BH3_ER_sigil4_enemy scope = THIS.owner }
+			}
+			set_variable = { BH3_ER_sigil4_active = 0 }
+		}
+	}
 	# 3 爱憎无束：强制稳定度/战争支持度 100% 的剩余天数
 	if = { limit = { check_variable = { BH3_ER_sigil3_force_days > 0 } }
 		if = { limit = { has_stability < 1 } set_stability = 100 }
@@ -96,6 +115,10 @@ BH3_ER_sigil_active_fire = {
 			check_variable = { BH3_ER_sigil_charge > 599 }
 			check_variable = { BH3_ER_sigil_cd = 0 }
 			check_variable = { BH3_ER_sigil_2 > 0 }
+			OR = {
+				NOT = { check_variable = { BH3_ER_sigil_2 = 4 } }
+				has_war = yes
+			}
 		}
 		BH3_ER_sigil_active_effect = yes
 		set_variable = { BH3_ER_sigil_charge = 0 }
@@ -115,8 +138,24 @@ BH3_ER_sigil_active_effect = {
 		set_variable = { BH3_UD_str = 0.50 }
 		BH3_UD_apply = yes
 	}
-	if = { limit = { check_variable = { BH3_ER_sigil_2 = 3 } } add_timed_idea = { idea = BH3_ER_sigil_a_3 days = 10 } }
-	if = { limit = { check_variable = { BH3_ER_sigil_2 = 4 } } add_timed_idea = { idea = BH3_ER_sigil_a_4 days = 10 } }
+	# 3 爱憎无束：强制稳定度/战争支持度 100%，持续 30 天
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 3 } }
+		set_variable = { BH3_ER_sigil3_force_days = 30 }
+		if = { limit = { has_stability < 1 } set_stability = 100 }
+		if = { limit = { has_war_support < 1 } set_war_support = 100 }
+	}
+	# 4 沉金如梦：随机敌方州 → 我方地区攻防加成 + 敌方地区攻防减成
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 4 } check_variable = { BH3_ER_sigil4_active = 0 } has_war = yes }
+		random_enemy_country = {
+			random_owned_state = {
+				add_dynamic_modifier = { modifier = BH3_ER_sigil4_our scope = ROOT }
+				add_dynamic_modifier = { modifier = BH3_ER_sigil4_enemy scope = THIS.owner }
+				set_variable = { BH3_ER_sigil4_active = 1 }
+			}
+		}
+	}
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 5 } } add_timed_idea = { idea = BH3_ER_sigil_a_5 days = 10 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 6 } } add_timed_idea = { idea = BH3_ER_sigil_a_6 days = 10 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 7 } } add_timed_idea = { idea = BH3_ER_sigil_a_7 days = 10 } }

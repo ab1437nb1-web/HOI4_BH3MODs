@@ -26,6 +26,7 @@
 | common/scripted_effects/BH3_ER_sigil_effects.txt | 初始化、装备/卸下、每日充能、主动技能释放 |
 | common/decisions/BH3_ER_sigil_decisions.txt | 装备/卸下/释放技能决议 |
 | common/decisions/categories/BH3_ER_categories.txt | BH3_ER_sigil_group 分类 |
+| common/dynamic_modifiers/BH3_ER_sigil_modifiers.txt | 追忆之证专用州定向动态修正（沉金如梦等） |
 | common/scripted_effects/BH3_ER_floor_effects.txt | BH3_ER_init_run 中调用 sigil 初始化与每局重置 |
 | common/on_actions/BH3_ER_on_actions.txt | on_daily 调用 BH3_ER_sigil_daily |
 
@@ -36,7 +37,7 @@
 | 1 | 无限之理 | 4★ | 无限 | 无 | production_lack_of_resource_penalty_factor -100%（10 天） |
 | 2 | 其将铭记 | 4★ | 救世 | 无 | 对所有敌方单位造成 50% 伤害（BH3_UD mode 4，组织/兵力各 50%） |
 | 3 | 爱憎无束 | 4★ | 戒律 | 无 | 稳定度/战争支持度低于 100% 时强制拉满 100%，持续 30 天 |
-| 4 | 沉金如梦 | 4★ | 黄金 | 无（不引入升级系统） | army_attack_factor +25%，army_defence_factor +15% |
+| 4 | 沉金如梦 | 4★ | 黄金 | 无 | 随机敌方州：我方地区攻/防/突破 +15%/+15%/+10%，敌方同州 -15%/-15%/-10%（PP<1000 或和平移除） |
 | 5 | 坠入往昔的流光 | 4★ | 螺旋 | 无（不引入升级系统） | army_attack_factor +25%，army_breakthrough_factor +20% |
 | 6 | 故友的遗赠 | 4★ | 鏖灭 | 无（不引入升级系统） | army_org_factor +25%，army_defence_factor +15% |
 | 7 | 空，如一树娑罗 | 4★ | 天慧 | 无（不引入升级系统） | army_speed_factor +20%，army_attack_factor +15% |
@@ -91,12 +92,14 @@
 | 项 | 内容 |
 |---|---|
 | 装备槽位 | 槽二 |
-| 主动 idea | BH3_ER_sigil_a_4 |
-| 主动效果 | army_attack_factor +25%，army_defence_factor +15% |
-| 持续时间 | 10 天 |
+| 充能方式 | 每天 +10；政治点 >1000 时再 +10（合计 +20/天） |
+| 主动效果 | 战争中选择一个随机敌方州（随机敌国 × 随机自有州），添加州定向动态修正：<br>· BH3_ER_sigil4_our：我方在该州 army_attack_factor +15%、army_defence_factor +15%、breakthrough_factor +10%<br>· BH3_ER_sigil4_enemy：敌方在该州 army_attack_factor -15%、army_defence_factor -15%、breakthrough_factor -10% |
+| 维持条件 | 政治点 ≥1000 且处于战争；每日检查，不满足则移除两修正 |
+| 实现变量 | BH3_ER_sigil4_active |
+| 持续时间 | 持续至政治点 <1000 或和平 |
 | 充能消耗 | 600 |
 | 冷却 | 30 天 |
-| 备注 | 原作生命流失/召唤物/时空锁定等无法直接映射，按 HOI4 国家修正近似 |
+| 备注 | 使用 add_dynamic_modifier 的州作用域 + scope=国家 tag（参考帝国雄心拓展的“带 tag 地区修正”写法）；不占用 10 天 idea |
 
 #### 5. 坠入往昔的流光（4★ · 螺旋）
 
@@ -237,3 +240,12 @@
   - 使用 BH3_ER_sigil3_force_days 记录剩余天数，每日强制维持
   - 立即在释放时拉满一次，之后每日补充
 - 移除 active idea BH3_ER_sigil_a_3
+
+### 2026-12-06 追忆之证逐件调整：4 沉金如梦
+
+- 充能：每天 +10；政治点 >1000 时每天额外 +10
+- 主动：战时在随机敌方州添加两个州定向动态修正
+  - BH3_ER_sigil4_our（scope = 我方）：地区攻/防/突破 +15%/+15%/+10%
+  - BH3_ER_sigil4_enemy（scope = 该州所有者）：地区攻/防/突破 -15%/-15%/-10%
+- 维持：每日检查，政治点 <1000 或和平则从所有州移除并置 BH3_ER_sigil4_active = 0
+- 移除 active idea BH3_ER_sigil_a_4
