@@ -126,9 +126,9 @@ BH3_ER_dm_db = {
 BH3_ER_dm_st = {
 	enable = { always = yes }
 
-	# 繁星红：自身 buff（对特定国家的攻击）
-	army_attack_factor = BH3_ER_st_redatk
-	
+	# 泛红星：自身对主要/次要国家攻击 buff
+	army_attack_against_major_factor = BH3_ER_st_redatk
+	army_attack_against_minor_factor = BH3_ER_st_redatk
 }
 
 BH3_ER_dm_rv = {

@@ -50,7 +50,13 @@ BH3_ER_st_recalc = {
 # ---------- 染色（染色 = 给全体敌国挂限时 debuff） ----------
 BH3_ER_st_paint_red = {
 	set_variable = { BH3_ER_st_red = BH3_ER_st_dur }
-	every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_red days = BH3_ER_st_dur } }
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_red days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_red days = 8 } }
+	}
 	if = { limit = { has_country_flag = BH3_ER_own_st_1104 check_variable = { BH3_ER_st_stack < 4 } } add_to_variable = { BH3_ER_st_stack = 1 } }
 	if = {
 		limit = { has_country_flag = BH3_ER_own_st_1105 check_variable = { BH3_ER_st_pp_cd = 0 } }
@@ -60,22 +66,58 @@ BH3_ER_st_paint_red = {
 	# 红+蓝
 	if = {
 		limit = { check_variable = { BH3_ER_st_blue > 0 } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1108 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_rb days = BH3_ER_st_dur } } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1112 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = BH3_ER_st_dur } } }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1108 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_rb days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_rb days = 8 } }
+	} }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1112 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 8 } }
+	} }
 		if = {
 			limit = { has_country_flag = BH3_ER_own_st_1111 }
-			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = BH3_ER_st_dur } }
+			if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 8 } }
+	}
 			add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 		}
 	}
 	# 红+黄
 	if = {
 		limit = { check_variable = { BH3_ER_st_yellow > 0 } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1109 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_ry days = BH3_ER_st_dur } } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1114 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = BH3_ER_st_dur } } }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1109 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_ry days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_ry days = 8 } }
+	} }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1114 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 8 } }
+	} }
 		if = {
 			limit = { has_country_flag = BH3_ER_own_st_1111 }
-			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = BH3_ER_st_dur } }
+			if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 8 } }
+	}
 			add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 		}
 	}
@@ -84,7 +126,13 @@ BH3_ER_st_paint_red = {
 
 BH3_ER_st_paint_blue = {
 	set_variable = { BH3_ER_st_blue = BH3_ER_st_dur }
-	every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_blue days = BH3_ER_st_dur } }
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_blue days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_blue days = 8 } }
+	}
 	if = { limit = { has_country_flag = BH3_ER_own_st_1104 check_variable = { BH3_ER_st_stack < 4 } } add_to_variable = { BH3_ER_st_stack = 1 } }
 	if = {
 		limit = { has_country_flag = BH3_ER_own_st_1105 check_variable = { BH3_ER_st_pp_cd = 0 } }
@@ -94,22 +142,58 @@ BH3_ER_st_paint_blue = {
 	# 蓝+红
 	if = {
 		limit = { check_variable = { BH3_ER_st_red > 0 } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1108 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_rb days = BH3_ER_st_dur } } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1112 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = BH3_ER_st_dur } } }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1108 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_rb days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_rb days = 8 } }
+	} }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1112 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 8 } }
+	} }
 		if = {
 			limit = { has_country_flag = BH3_ER_own_st_1111 }
-			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = BH3_ER_st_dur } }
+			if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 8 } }
+	}
 			add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 		}
 	}
 	# 蓝+黄
 	if = {
 		limit = { check_variable = { BH3_ER_st_yellow > 0 } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1110 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_by days = BH3_ER_st_dur } } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1113 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = BH3_ER_st_dur } } }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1110 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_by days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_by days = 8 } }
+	} }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1113 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 8 } }
+	} }
 		if = {
 			limit = { has_country_flag = BH3_ER_own_st_1111 }
-			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = BH3_ER_st_dur } }
+			if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 8 } }
+	}
 			add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 		}
 	}
@@ -118,7 +202,13 @@ BH3_ER_st_paint_blue = {
 
 BH3_ER_st_paint_yellow = {
 	set_variable = { BH3_ER_st_yellow = BH3_ER_st_dur }
-	every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_yellow days = BH3_ER_st_dur } }
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_yellow days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_enemy_yellow days = 8 } }
+	}
 	if = { limit = { has_country_flag = BH3_ER_own_st_1104 check_variable = { BH3_ER_st_stack < 4 } } add_to_variable = { BH3_ER_st_stack = 1 } }
 	if = {
 		limit = { has_country_flag = BH3_ER_own_st_1105 check_variable = { BH3_ER_st_pp_cd = 0 } }
@@ -128,22 +218,58 @@ BH3_ER_st_paint_yellow = {
 	# 黄+红
 	if = {
 		limit = { check_variable = { BH3_ER_st_red > 0 } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1109 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_ry days = BH3_ER_st_dur } } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1114 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = BH3_ER_st_dur } } }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1109 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_ry days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_ry days = 8 } }
+	} }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1114 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 8 } }
+	} }
 		if = {
 			limit = { has_country_flag = BH3_ER_own_st_1111 }
-			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = BH3_ER_st_dur } }
+			if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 8 } }
+	}
 			add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 		}
 	}
 	# 黄+蓝
 	if = {
 		limit = { check_variable = { BH3_ER_st_blue > 0 } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1110 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_by days = BH3_ER_st_dur } } }
-		if = { limit = { has_country_flag = BH3_ER_own_st_1113 } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = BH3_ER_st_dur } } }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1110 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_by days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_by days = 8 } }
+	} }
+		if = { limit = { has_country_flag = BH3_ER_own_st_1113 } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 8 } }
+	} }
 		if = {
 			limit = { has_country_flag = BH3_ER_own_st_1111 }
-			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = BH3_ER_st_dur } }
+			if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 8 } }
+	}
 			add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 		}
 	}
@@ -196,8 +322,20 @@ BH3_ER_st_daily = {
 		if = { limit = { check_variable = { BH3_ER_st_red > 0 } } add_to_variable = { st_colors = 1 } }
 		if = { limit = { check_variable = { BH3_ER_st_yellow > 0 } } add_to_variable = { st_colors = 1 } }
 		if = { limit = { check_variable = { BH3_ER_st_blue > 0 } } add_to_variable = { st_colors = 1 } }
-		if = { limit = { check_variable = { st_colors > 0 } } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = BH3_ER_st_dur } } }
-		if = { limit = { check_variable = { st_colors > 1 } } every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = BH3_ER_st_dur } } }
+		if = { limit = { check_variable = { st_colors > 0 } } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_mix days = 8 } }
+	} }
+		if = { limit = { check_variable = { st_colors > 1 } } if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_mark_total days = 8 } }
+	} }
 	}
 
 	BH3_ER_st_recalc = yes
