@@ -15,10 +15,21 @@ BH3_ER_sigil7_operation = {
 	operatives = 1
 
 	visible = {
-		has_country_flag = BH3_ER_sigil7_unlocked
+		has_idea = BH3_ER_sigil7_spirit
+		check_variable = { BH3_ER_sigil7_uses > 0 }
 	}
 
-	available = { always = yes }
+	available = {
+		has_idea = BH3_ER_sigil7_spirit
+		check_variable = { BH3_ER_sigil7_uses > 0 }
+	}
+
+	on_start = {
+		ROOT = {
+			subtract_from_variable = { BH3_ER_sigil7_uses = 1 }
+			if = { limit = { check_variable = { BH3_ER_sigil7_uses < 1 } } remove_ideas = BH3_ER_sigil7_spirit }
+		}
+	}
 
 	equipment = { }
 

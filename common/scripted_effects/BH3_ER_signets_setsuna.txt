@@ -6,6 +6,7 @@
 
 BH3_ER_setsuna_dodge = {
 	add_to_variable = { BH3_ER_sts_dodge = 1 }
+	BH3_ER_sigil_on_dodge = yes
 
 	if = {
 		limit = { check_variable = { BH3_ER_sts_w_on = 0 } }

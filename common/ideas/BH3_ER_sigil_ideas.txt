@@ -11,17 +11,6 @@ ideas = {
 			}
 		}
 
-		# 月见绯
-		BH3_ER_sigil_a_8 = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = BH3_ER_series_sts
-			modifier = {
-				army_speed_factor = 0.30
-				army_breakthrough_factor = 0.20
-			}
-		}
-
 		# 长天，易望难及
 		BH3_ER_sigil_a_9 = {
 			allowed = { always = no }
@@ -83,6 +72,26 @@ ideas = {
 			modifier = {
 				army_attack_factor = 0.50
 				army_defence_factor = 0.50
+			}
+		}
+
+		# 空，如一树娑罗：记录特殊行动可用次数的民族精神
+		BH3_ER_sigil7_spirit = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_bd
+			modifier = {
+				custom_modifier_tooltip = BH3_ER_sigil7_spirit_tt
+			}
+		}
+
+		# 月见绯：10 天敌方速度 -90%
+		BH3_ER_sigil8_slow = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_sts
+			modifier = {
+				army_speed_factor = -0.90
 			}
 		}
 

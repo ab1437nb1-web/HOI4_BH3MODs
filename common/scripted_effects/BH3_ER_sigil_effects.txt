@@ -6,9 +6,10 @@ BH3_ER_sigil_init = {
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge } } set_variable = { BH3_ER_sigil_charge = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_cd } } set_variable = { BH3_ER_sigil_cd = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge_cd_2 } } set_variable = { BH3_ER_sigil_charge_cd_2 = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge_cd_8 } } set_variable = { BH3_ER_sigil_charge_cd_8 = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil3_force_days } } set_variable = { BH3_ER_sigil3_force_days = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil4_active } } set_variable = { BH3_ER_sigil4_active = 0 } }
-	clr_country_flag = BH3_ER_sigil7_unlocked
+	if = { limit = { NOT = { has_variable = BH3_ER_sigil7_uses } } set_variable = { BH3_ER_sigil7_uses = 0 } }
 	set_variable = { BH3_ER_sigil_tmp = 0 }
 }
 
@@ -16,9 +17,11 @@ BH3_ER_sigil_run_reset = {
 	set_variable = { BH3_ER_sigil_charge = 0 }
 	set_variable = { BH3_ER_sigil_cd = 0 }
 	set_variable = { BH3_ER_sigil_charge_cd_2 = 0 }
+	set_variable = { BH3_ER_sigil_charge_cd_8 = 0 }
 	set_variable = { BH3_ER_sigil3_force_days = 0 }
 	set_variable = { BH3_ER_sigil4_active = 0 }
-	clr_country_flag = BH3_ER_sigil7_unlocked
+	set_variable = { BH3_ER_sigil7_uses = 0 }
+	if = { limit = { has_idea = BH3_ER_sigil7_spirit } remove_ideas = BH3_ER_sigil7_spirit }
 }
 
 BH3_ER_sigil_equip = {
@@ -116,9 +119,10 @@ BH3_ER_sigil_charge_tick = {
 			if = { limit = { agency_upgrade_number > 29 } add_to_variable = { BH3_ER_sigil_charge = 1 } }
 		}
 	}
+	# 8 月见绯：由 BH3_ER_sigil_on_dodge 在极限闪避时充能，不随时间充能
 	# 其余 4★：暂沿用随时间充能，待逐件改造
 	else_if = {
-		limit = { check_variable = { BH3_ER_sigil_2 > 7 } }
+		limit = { check_variable = { BH3_ER_sigil_2 > 8 } }
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
 		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
 	}
@@ -134,10 +138,21 @@ BH3_ER_sigil_on_ult = {
 	}
 }
 
+# 极限闪避触发钩子：仅对 8 月见绯生效；独立 18 天充能冷却
+BH3_ER_sigil_on_dodge = {
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 8 } check_variable = { BH3_ER_sigil_charge_cd_8 = 0 } }
+		add_to_variable = { BH3_ER_sigil_charge = 120 }
+		if = { limit = { check_variable = { BH3_ER_sigil_charge > 600 } } set_variable = { BH3_ER_sigil_charge = 600 } }
+		set_variable = { BH3_ER_sigil_charge_cd_8 = 18 }
+	}
+}
+
 BH3_ER_sigil_daily = {
 	BH3_ER_sigil_init = yes
 	if = { limit = { check_variable = { BH3_ER_sigil_cd > 0 } } subtract_from_variable = { BH3_ER_sigil_cd = 1 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_charge_cd_2 > 0 } } subtract_from_variable = { BH3_ER_sigil_charge_cd_2 = 1 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_charge_cd_8 > 0 } } subtract_from_variable = { BH3_ER_sigil_charge_cd_8 = 1 } }
 	# 4 沉金如梦：政治点 <1000 或和平 → 移除地区修正
 	if = { limit = { check_variable = { BH3_ER_sigil4_active = 1 } }
 		if = {
@@ -249,8 +264,24 @@ BH3_ER_sigil_active_effect = {
 		}
 	}
 	# 7 空，如一树娑罗：解锁特殊间谍行动
-	if = { limit = { check_variable = { BH3_ER_sigil_2 = 7 } } set_country_flag = BH3_ER_sigil7_unlocked }
-	if = { limit = { check_variable = { BH3_ER_sigil_2 = 8 } } add_timed_idea = { idea = BH3_ER_sigil_a_8 days = 10 } }
+	# 7 空，如一树娑罗：民族精神记录可用次数，每次释放 +1 次
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 7 } }
+		if = { limit = { NOT = { has_idea = BH3_ER_sigil7_spirit } } add_ideas = BH3_ER_sigil7_spirit }
+		add_to_variable = { BH3_ER_sigil7_uses = 1 }
+	}
+	# 8 月见绯：BH3_UD 对敌方全体 30% 伤害，并给敌方 10 天 90% 速度减成
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 8 } }
+		BH3_UD_begin = yes
+		set_variable = { BH3_UD_mode = 4 }
+		set_variable = { BH3_UD_org = 0.30 }
+		set_variable = { BH3_UD_str = 0.30 }
+		BH3_UD_apply = yes
+		every_enemy_country = {
+			add_timed_idea = { idea = BH3_ER_sigil8_slow days = 10 }
+		}
+	}
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 9 } } add_timed_idea = { idea = BH3_ER_sigil_a_9 days = 10 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 10 } } add_timed_idea = { idea = BH3_ER_sigil_a_10 days = 10 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 11 } } add_timed_idea = { idea = BH3_ER_sigil_a_11 days = 10 } }
