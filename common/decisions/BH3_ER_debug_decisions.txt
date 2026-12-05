@@ -1819,8 +1819,8 @@ BH3_ER_debug_group = {
 			if = { limit = { check_variable = { BH3_ER_st_red > 0 } } log = "BH3ST red_on" }
 			if = { limit = { check_variable = { BH3_ER_st_yellow > 0 } } log = "BH3ST yellow_on" }
 			if = { limit = { check_variable = { BH3_ER_st_blue > 0 } } log = "BH3ST blue_on" }
-			if = { limit = { check_variable = { BH3_ER_st_redatk > 0.3 } } log = "BH3ST redatk_gt30pct" }
-			else_if = { limit = { check_variable = { BH3_ER_st_redatk > 0 } } log = "BH3ST redatk_1_30pct" }
+			if = { limit = { check_variable = { BH3_ER_st_atk > 0.3 } } log = "BH3ST atk_gt30pct" }
+			else_if = { limit = { check_variable = { BH3_ER_st_atk > 0 } } log = "BH3ST atk_1_30pct" }
 			else = { log = "BH3ST redatk_0" }
 			log = "BH3ST end"
 		}

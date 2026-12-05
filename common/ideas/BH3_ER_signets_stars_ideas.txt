@@ -85,6 +85,10 @@ ideas = {
 			modifier = {
 				army_attack_against_major_factor = 0.20
 				army_attack_against_minor_factor = 0.20
+				army_defence_against_major_factor = 0.20
+				army_defence_against_minor_factor = 0.20
+				army_breakthrough_against_major_factor = 0.20
+				army_breakthrough_against_minor_factor = 0.20
 			}
 		}
 	}
