@@ -11,17 +11,6 @@ ideas = {
 			}
 		}
 
-		# 坠入往昔的流光
-		BH3_ER_sigil_a_5 = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = BH3_ER_series_hx
-			modifier = {
-				army_attack_factor = 0.25
-				army_breakthrough_factor = 0.20
-			}
-		}
-
 		# 故友的遗赠
 		BH3_ER_sigil_a_6 = {
 			allowed = { always = no }

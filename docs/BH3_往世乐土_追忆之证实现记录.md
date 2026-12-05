@@ -38,7 +38,7 @@
 | 2 | 其将铭记 | 4★ | 救世 | 无 | 对所有敌方单位造成 50% 伤害（BH3_UD mode 4，组织/兵力各 50%） |
 | 3 | 爱憎无束 | 4★ | 戒律 | 无 | 稳定度/战争支持度低于 100% 时强制拉满 100%，持续 30 天 |
 | 4 | 沉金如梦 | 4★ | 黄金 | 无 | 地图选择目标州（state_target）：我方地区攻/防/突破 +15%/+15%/+10%，敌方同州 -15%/-15%/-10%（PP<1000 或和平移除） |
-| 5 | 坠入往昔的流光 | 4★ | 螺旋 | 无（不引入升级系统） | army_attack_factor +25%，army_breakthrough_factor +20% |
+| 5 | 坠入往昔的流光 | 4★ | 螺旋 | 无 | 发放 1 张随机科技的 2 年超前研究卡（add_tech_bonus，ahead_reduction=2） |
 | 6 | 故友的遗赠 | 4★ | 鏖灭 | 无（不引入升级系统） | army_org_factor +25%，army_defence_factor +15% |
 | 7 | 空，如一树娑罗 | 4★ | 天慧 | 无（不引入升级系统） | army_speed_factor +20%，army_attack_factor +15% |
 | 8 | 月见绯 | 4★ | 刹那 | 无（不引入升级系统） | army_speed_factor +30%，army_breakthrough_factor +20% |
@@ -93,8 +93,8 @@
 |---|---|
 | 装备槽位 | 槽二 |
 | 充能方式 | 每天 +10；政治点 >1000 时再 +10（合计 +20/天） |
-| 主动效果 | 通过地图目标选择决议选择一个州（state_target / on_map_mode=map_only，参考神之键伊甸之星/犹大的誓约写法），添加州定向动态修正：<br>· BH3_ER_sigil4_our：我方在该州 army_attack_factor +15%、army_defence_factor +15%、breakthrough_factor +10%<br>· BH3_ER_sigil4_enemy：该州所有者在该州 army_attack_factor -15%、army_defence_factor -15%、breakthrough_factor -10% |
-| 使用条件 | 战争状态、政治点 ≥1000；目标州需非我方所有，且由我方控制或由交战敌方控制 |
+| 主动效果 | 通过地图目标选择决议选择一个州（state_target / on_map_mode=map_only，参考神之键伊甸之星/犹大的誓约写法），添加州定向动态修正：<br>· BH3_ER_sigil4_our：我方在该州 army_attack_factor +15%、army_defence_factor +15%、breakthrough_factor +10%<br>· BH3_ER_sigil4_enemy：该州所有者在该州 army_attack_factor -15%、army_defence_factor -15%、breakthrough_factor -10%（若该州为我方/盟友所有，则不添加此减成） |
+| 使用条件 | 战争状态、政治点 ≥1000；目标州可为：我方/盟友所有、我方控制、或交战敌方控制的州 |
 | 维持条件 | 政治点 ≥1000 且处于战争；每日检查，不满足则移除两修正 |
 | 实现变量 | BH3_ER_sigil4_active |
 | 持续时间 | 持续至政治点 <1000 或和平 |
@@ -107,12 +107,12 @@
 | 项 | 内容 |
 |---|---|
 | 装备槽位 | 槽二 |
-| 主动 idea | BH3_ER_sigil_a_5 |
-| 主动效果 | army_attack_factor +25%，army_breakthrough_factor +20% |
-| 持续时间 | 10 天 |
+| 充能方式 | 和平 +20/天，战时 +5/天 |
+| 主动效果 | 随机选择 1 个科技类别，发放 1 张“2 年超前研究卡”：add_tech_bonus = { name = BH3_ER_sigil5_card bonus = 1.0 ahead_reduction = 2 uses = 1 category = <随机类别> } |
+| 持续时间 | 即时（研究卡保留至使用） |
 | 充能消耗 | 600 |
 | 冷却 | 30 天 |
-| 备注 | 原作生命流失/召唤物/时空锁定等无法直接映射，按 HOI4 国家修正近似 |
+| 备注 | 随机类别池：工业/步兵/炮兵/轻中重坦/轻中重空/海军/驱逐/巡洋/潜艇/电子/建筑/挖掘/计算/雷达/火箭/反坦/防空/支援/后勤等 24 类 |
 
 #### 6. 故友的遗赠（4★ · 鏖灭）
 
@@ -261,3 +261,16 @@
   - 目标限制：非我方所有，且由我方控制或由交战敌方控制
   - 效果：在所选州添加 BH3_ER_sigil4_our（scope=ROOT）与 BH3_ER_sigil4_enemy（scope=该州所有者），消耗 600 充能并进入 30 天冷却
 - 不再随机选择州
+
+### 2026-12-06 追忆之证逐件调整：5 坠入往昔的流光
+
+- 充能：和平 +20/天，战时 +5/天（与无限相反）
+- 主动：随机科技类别发放 1 张 2 年超前研究卡（ahead_reduction = 2，uses = 1，bonus = 100%）
+- 移除 active idea BH3_ER_sigil_a_5
+- 研究卡名称 loc：BH3_ER_sigil5_card
+
+### 2026-12-06 追忆之证逐件调整：4 沉金如梦（可选目标扩展）
+
+- 目标州新增“我方及盟友所有”的地区，用于防御需求
+- 若目标州为我方/盟友所有，只添加我方地区攻防加成，不添加敌方减成
+- 目标限制改为：我方所有 / 盟友所有 / 我方控制 / 交战敌方控制

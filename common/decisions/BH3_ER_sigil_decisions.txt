@@ -271,8 +271,9 @@ BH3_ER_sigil_group = {
 		on_map_mode = map_only
 		target_trigger = {
 			FROM = {
-				NOT = { is_owned_by = ROOT }
 				OR = {
+					is_owned_by = ROOT
+					owner = { is_in_faction_with = ROOT }
 					is_controlled_by = ROOT
 					controller = { has_war_with = ROOT }
 				}
@@ -281,7 +282,10 @@ BH3_ER_sigil_group = {
 		complete_effect = {
 			FROM = {
 				add_dynamic_modifier = { modifier = BH3_ER_sigil4_our scope = ROOT }
-				add_dynamic_modifier = { modifier = BH3_ER_sigil4_enemy scope = THIS.owner }
+				if = {
+					limit = { NOT = { OR = { is_owned_by = ROOT owner = { is_in_faction_with = ROOT } } } }
+					add_dynamic_modifier = { modifier = BH3_ER_sigil4_enemy scope = THIS.owner }
+				}
 			}
 			set_variable = { BH3_ER_sigil4_active = 1 }
 			set_variable = { BH3_ER_sigil_charge = 0 }

@@ -759,8 +759,6 @@
  BH3_ER_sigil_equip_4_desc:0 "装备到槽二（4★ 追忆之证专用槽位）。"
  BH3_ER_sigil_equip_5:0 "装备追忆之证：坠入往昔的流光"
  BH3_ER_sigil_equip_5_desc:0 "装备到槽二（4★ 追忆之证专用槽位）。"
- BH3_ER_sigil_a_5:0 "坠入往昔的流光（主动）"
- BH3_ER_sigil_a_5_desc:0 "释放后的 10 天强化效果。"
  BH3_ER_sigil_equip_6:0 "装备追忆之证：故友的遗赠"
  BH3_ER_sigil_equip_6_desc:0 "装备到槽二（4★ 追忆之证专用槽位）。"
  BH3_ER_sigil_a_6:0 "故友的遗赠（主动）"
@@ -791,3 +789,4 @@
  BH3_ER_sigil_a_12_desc:0 "释放后的 10 天强化效果。"
  BH3_ER_sigil4_select:0 "沉金如梦：选择释放地区"
  BH3_ER_sigil4_select_desc:0 "消耗 600 充能，在地图上选择目标州：我方在该州获得攻/防/突破加成，该州所有者在该州获得攻/防/突破减成。需战时且政治点 ≥1000；政治点低于 1000 或和平后修正移除。"
+ BH3_ER_sigil5_card:0 "追忆之证·2 年超前研究卡"
