@@ -39,7 +39,7 @@
 | 3 | 爱憎无束 | 4★ | 戒律 | 无 | 稳定度/战争支持度低于 100% 时强制拉满 100%，持续 30 天 |
 | 4 | 沉金如梦 | 4★ | 黄金 | 无 | 地图选择目标州（state_target）：我方地区攻/防/突破 +15%/+15%/+10%，敌方同州 -15%/-15%/-10%（PP<1000 或和平移除） |
 | 5 | 坠入往昔的流光 | 4★ | 螺旋 | 无 | 发放 1 张随机科技的 2 年超前研究卡（add_tech_bonus，ahead_reduction=2） |
-| 6 | 故友的遗赠 | 4★ | 鏖灭 | 无（不引入升级系统） | army_org_factor +25%，army_defence_factor +15% |
+| 6 | 故友的遗赠 | 4★ | 鏖灭 | 无 | 10 天核心领土攻/防 +50%，并一次性 -25 稳定度；流亡时改为攻/防 +50% 且不扣稳定度 |
 | 7 | 空，如一树娑罗 | 4★ | 天慧 | 无（不引入升级系统） | army_speed_factor +20%，army_attack_factor +15% |
 | 8 | 月见绯 | 4★ | 刹那 | 无（不引入升级系统） | army_speed_factor +30%，army_breakthrough_factor +20% |
 | 9 | 长天，易望难及 | 4★ | 旭光 | 无（不引入升级系统） | army_attack_factor +25% |
@@ -119,12 +119,13 @@
 | 项 | 内容 |
 |---|---|
 | 装备槽位 | 槽二 |
-| 主动 idea | BH3_ER_sigil_a_6 |
-| 主动效果 | army_org_factor +25%，army_defence_factor +15% |
+| 充能方式 | 战时 +20/天；投降度 >25% 额外 +10；>50% 再额外 +10；政府流亡时额外 +20 |
+| 主动效果（常规） | 10 天 BH3_ER_sigil6_core：army_core_attack_factor +50%、army_core_defence_factor +50%；释放时一次性 add_stability -25 |
+| 主动效果（流亡） | 10 天 BH3_ER_sigil6_exile：army_attack_factor +50%、army_defence_factor +50%；不扣稳定度 |
 | 持续时间 | 10 天 |
 | 充能消耗 | 600 |
 | 冷却 | 30 天 |
-| 备注 | 原作生命流失/召唤物/时空锁定等无法直接映射，按 HOI4 国家修正近似 |
+| 备注 | 投降度使用 surrender_progress 判断；流亡使用 is_government_in_exile |
 
 #### 7. 空，如一树娑罗（4★ · 天慧）
 
@@ -274,3 +275,10 @@
 - 目标州新增“我方及盟友所有”的地区，用于防御需求
 - 若目标州为我方/盟友所有，只添加我方地区攻防加成，不添加敌方减成
 - 目标限制改为：我方所有 / 盟友所有 / 我方控制 / 交战敌方控制
+
+### 2026-12-06 追忆之证逐件调整：6 故友的遗赠
+
+- 充能：战时 +20/天；surrender_progress >25% +10；>50% +10；is_government_in_exile +20
+- 主动（常规）：add_timed_idea BH3_ER_sigil6_core（核心领土攻/防 +50%，10 天）+ add_stability -25
+- 主动（流亡）：add_timed_idea BH3_ER_sigil6_exile（攻/防 +50%，10 天），不扣稳定度
+- 移除 active idea BH3_ER_sigil_a_6

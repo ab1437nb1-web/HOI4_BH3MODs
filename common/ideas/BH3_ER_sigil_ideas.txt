@@ -11,17 +11,6 @@ ideas = {
 			}
 		}
 
-		# 故友的遗赠
-		BH3_ER_sigil_a_6 = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = BH3_ER_series_az
-			modifier = {
-				army_org_factor = 0.25
-				army_defence_factor = 0.15
-			}
-		}
-
 		# 空，如一树娑罗
 		BH3_ER_sigil_a_7 = {
 			allowed = { always = no }
@@ -83,6 +72,28 @@ ideas = {
 			picture = BH3_ER_series_rv
 			modifier = {
 				army_attack_factor = 0.20
+			}
+		}
+
+		# 故友的遗赠：10 天核心领土攻防 +50%
+		BH3_ER_sigil6_core = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_az
+			modifier = {
+				army_core_attack_factor = 0.50
+				army_core_defence_factor = 0.50
+			}
+		}
+
+		# 故友的遗赠（流亡）：10 天攻防 +50%
+		BH3_ER_sigil6_exile = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_az
+			modifier = {
+				army_attack_factor = 0.50
+				army_defence_factor = 0.50
 			}
 		}
 

@@ -65,9 +65,20 @@ BH3_ER_sigil_charge_tick = {
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 5 } }
 		else = { add_to_variable = { BH3_ER_sigil_charge = 20 } }
 	}
+	# 6 故友的遗赠：战时 +20；投降度 >25%/+10，>50%/+10；流亡 +20
+	else_if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 6 } }
+		if = {
+			limit = { has_war = yes }
+			add_to_variable = { BH3_ER_sigil_charge = 20 }
+			if = { limit = { surrender_progress > 0.25 } add_to_variable = { BH3_ER_sigil_charge = 10 } }
+			if = { limit = { surrender_progress > 0.5 } add_to_variable = { BH3_ER_sigil_charge = 10 } }
+			if = { limit = { is_government_in_exile = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
+		}
+	}
 	# 其余 4★：暂沿用随时间充能，待逐件改造
 	else_if = {
-		limit = { check_variable = { BH3_ER_sigil_2 > 5 } }
+		limit = { check_variable = { BH3_ER_sigil_2 > 6 } }
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
 		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
 	}
@@ -185,7 +196,18 @@ BH3_ER_sigil_active_effect = {
 			10 = { add_tech_bonus = { name = BH3_ER_sigil5_card bonus = 1.0 ahead_reduction = 2 uses = 1 category = logistics_tech } }
 		}
 	}
-	if = { limit = { check_variable = { BH3_ER_sigil_2 = 6 } } add_timed_idea = { idea = BH3_ER_sigil_a_6 days = 10 } }
+	# 6 故友的遗赠：核心领土攻防 +50% 10 天并 -25 稳定度；流亡时改为攻防 +50% 且不扣稳定度
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 6 } }
+		if = {
+			limit = { is_government_in_exile = yes }
+			add_timed_idea = { idea = BH3_ER_sigil6_exile days = 10 }
+		}
+		else = {
+			add_timed_idea = { idea = BH3_ER_sigil6_core days = 10 }
+			add_stability = -25
+		}
+	}
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 7 } } add_timed_idea = { idea = BH3_ER_sigil_a_7 days = 10 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 8 } } add_timed_idea = { idea = BH3_ER_sigil_a_8 days = 10 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_2 = 9 } } add_timed_idea = { idea = BH3_ER_sigil_a_9 days = 10 } }
