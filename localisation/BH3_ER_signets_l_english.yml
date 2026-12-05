@@ -1425,8 +1425,6 @@ With 1/2/3 VIP stacks, trigger a 5-day production windfall every 15/10/5 days.
  BH3_ER_sigil_a_1_desc:0 "For 10 days: production lack-of-resource penalty -100%."
  BH3_ER_sigil_equip_2:0 "Equip Sigil: It Shall Be Remembered"
  BH3_ER_sigil_equip_2_desc:0 "Equip into slot II (4-star/5-star slot)."
- BH3_ER_sigil_a_2:0 "It Shall Be Remembered (Active)"
- BH3_ER_sigil_a_2_desc:0 "10-day buff granted by this sigil active skill."
  BH3_ER_sigil_equip_3:0 "Equip Sigil: Unbound Love and Hate"
  BH3_ER_sigil_equip_3_desc:0 "Equip into slot II (4-star/5-star slot)."
  BH3_ER_sigil_a_3:0 "Unbound Love and Hate (Active)"

@@ -2,6 +2,7 @@
 # 窗口剩余天数存在 BH3_ER_dlv_window，由 on_daily 递减；核心II解锁后置 BH3_ER_dlv_permanent
 BH3_ER_dlv_ult = {
 	add_to_variable = { BH3_ER_dlv_ult_count = 1 }
+	BH3_ER_sigil_on_ult = yes
 	if = {
 		limit = { has_country_flag = BH3_ER_own_dlv_110 }
 		set_variable = { BH3_ER_dlv_window = 9 }

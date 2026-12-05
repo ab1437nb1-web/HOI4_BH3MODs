@@ -1,23 +1,13 @@
 ideas = {
 	country = {
 
-		# 无限之理
+		# 无限之理：生产资源惩罚 -100%（10 天）
 		BH3_ER_sigil_a_1 = {
 			allowed = { always = no }
 			removal_cost = -1
 			picture = BH3_ER_series_if
 			modifier = {
 				production_lack_of_resource_penalty_factor = -1.0
-			}
-		}
-
-		# 其将铭记
-		BH3_ER_sigil_a_2 = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = BH3_ER_series_dlv
-			modifier = {
-				army_breakthrough_factor = 0.30
 			}
 		}
 

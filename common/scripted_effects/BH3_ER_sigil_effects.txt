@@ -1,27 +1,26 @@
-# 追忆之证（4★ 批次）：槽位规则 槽1=其他 / 槽2=4★(5★)，充能与主动技能（2026-12-06）
+# 追忆之证（4★ 批次）：槽1=其他 / 槽2=4★(5★)，充能与主动技能（2026-12-06）
 
 BH3_ER_sigil_init = {
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_1 } } set_variable = { BH3_ER_sigil_1 = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_2 } } set_variable = { BH3_ER_sigil_2 = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge } } set_variable = { BH3_ER_sigil_charge = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_cd } } set_variable = { BH3_ER_sigil_cd = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge_cd_2 } } set_variable = { BH3_ER_sigil_charge_cd_2 = 0 } }
 	set_variable = { BH3_ER_sigil_tmp = 0 }
 }
 
-# 每局开始重置充能与冷却，不重置已装备的追忆之证
 BH3_ER_sigil_run_reset = {
 	set_variable = { BH3_ER_sigil_charge = 0 }
 	set_variable = { BH3_ER_sigil_cd = 0 }
+	set_variable = { BH3_ER_sigil_charge_cd_2 = 0 }
 }
 
-# 4★/5★ 追忆之证：装备到槽 2
 BH3_ER_sigil_equip = {
 	BH3_ER_sigil_init = yes
 	if = { limit = { check_variable = { BH3_ER_sigil_2 > 0 } } set_variable = { BH3_ER_sigil_2 = 0 } }
 	set_variable = { BH3_ER_sigil_2 = BH3_ER_sigil_tmp }
 }
 
-# 1★/2★/3★ 追忆之证：装备到槽 1（后续批次使用）
 BH3_ER_sigil_equip_slot1 = {
 	BH3_ER_sigil_init = yes
 	if = { limit = { check_variable = { BH3_ER_sigil_1 > 0 } } set_variable = { BH3_ER_sigil_1 = 0 } }
@@ -44,17 +43,29 @@ BH3_ER_sigil_charge_tick = {
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
 		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
 	}
-	# 其他 4★：暂沿用随时间充能，待逐件改造
+	# 2 其将铭记：由 BH3_ER_sigil_on_ult 在必杀技触发时充能，不随时间充能
+	# 其余 4★：暂沿用随时间充能，待逐件改造
 	else_if = {
-		limit = { check_variable = { BH3_ER_sigil_2 > 1 } }
+		limit = { check_variable = { BH3_ER_sigil_2 > 2 } }
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
 		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
+	}
+}
+
+# 必杀技触发钩子：仅对 2 其将铭记生效；独立 30 天充能冷却，不受刹那雨四光重置必杀技决议冷却影响
+BH3_ER_sigil_on_ult = {
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 2 } check_variable = { BH3_ER_sigil_charge_cd_2 = 0 } }
+		add_to_variable = { BH3_ER_sigil_charge = 200 }
+		if = { limit = { check_variable = { BH3_ER_sigil_charge > 600 } } set_variable = { BH3_ER_sigil_charge = 600 } }
+		set_variable = { BH3_ER_sigil_charge_cd_2 = 30 }
 	}
 }
 
 BH3_ER_sigil_daily = {
 	BH3_ER_sigil_init = yes
 	if = { limit = { check_variable = { BH3_ER_sigil_cd > 0 } } subtract_from_variable = { BH3_ER_sigil_cd = 1 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_charge_cd_2 > 0 } } subtract_from_variable = { BH3_ER_sigil_charge_cd_2 = 1 } }
 	if = {
 		limit = {
 			check_variable = { BH3_ER_sigil_2 > 0 }
@@ -65,6 +76,7 @@ BH3_ER_sigil_daily = {
 	}
 }
 
+# 主动技能：按槽二 ID 分派
 BH3_ER_sigil_active_fire = {
 	if = {
 		limit = {
@@ -72,19 +84,32 @@ BH3_ER_sigil_active_fire = {
 			check_variable = { BH3_ER_sigil_cd = 0 }
 			check_variable = { BH3_ER_sigil_2 > 0 }
 		}
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 1 } } add_timed_idea = { idea = BH3_ER_sigil_a_1 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 2 } } add_timed_idea = { idea = BH3_ER_sigil_a_2 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 3 } } add_timed_idea = { idea = BH3_ER_sigil_a_3 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 4 } } add_timed_idea = { idea = BH3_ER_sigil_a_4 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 5 } } add_timed_idea = { idea = BH3_ER_sigil_a_5 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 6 } } add_timed_idea = { idea = BH3_ER_sigil_a_6 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 7 } } add_timed_idea = { idea = BH3_ER_sigil_a_7 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 8 } } add_timed_idea = { idea = BH3_ER_sigil_a_8 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 9 } } add_timed_idea = { idea = BH3_ER_sigil_a_9 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 10 } } add_timed_idea = { idea = BH3_ER_sigil_a_10 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 11 } } add_timed_idea = { idea = BH3_ER_sigil_a_11 days = 10 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_2 = 12 } } add_timed_idea = { idea = BH3_ER_sigil_a_12 days = 10 } }
+		BH3_ER_sigil_active_effect = yes
 		set_variable = { BH3_ER_sigil_charge = 0 }
 		set_variable = { BH3_ER_sigil_cd = 30 }
 	}
+}
+
+BH3_ER_sigil_active_effect = {
+	# 1 无限之理：10 天生产资源惩罚 -100%
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 1 } } add_timed_idea = { idea = BH3_ER_sigil_a_1 days = 10 } }
+	# 2 其将铭记：对所有敌方单位造成 50% 伤害（BH3_UD mode 4 = 陆+海）
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 2 } }
+		BH3_UD_begin = yes
+		set_variable = { BH3_UD_mode = 4 }
+		set_variable = { BH3_UD_org = 0.50 }
+		set_variable = { BH3_UD_str = 0.50 }
+		BH3_UD_apply = yes
+	}
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 3 } } add_timed_idea = { idea = BH3_ER_sigil_a_3 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 4 } } add_timed_idea = { idea = BH3_ER_sigil_a_4 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 5 } } add_timed_idea = { idea = BH3_ER_sigil_a_5 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 6 } } add_timed_idea = { idea = BH3_ER_sigil_a_6 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 7 } } add_timed_idea = { idea = BH3_ER_sigil_a_7 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 8 } } add_timed_idea = { idea = BH3_ER_sigil_a_8 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 9 } } add_timed_idea = { idea = BH3_ER_sigil_a_9 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 10 } } add_timed_idea = { idea = BH3_ER_sigil_a_10 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 11 } } add_timed_idea = { idea = BH3_ER_sigil_a_11 days = 10 } }
+	if = { limit = { check_variable = { BH3_ER_sigil_2 = 12 } } add_timed_idea = { idea = BH3_ER_sigil_a_12 days = 10 } }
 }

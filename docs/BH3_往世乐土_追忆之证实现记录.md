@@ -34,7 +34,7 @@
 | ID | 名称 | 稀有度 | 系列 | 被动 | 主动技能（600 充能，10 天） |
 |---|---|---|---|---|---|
 | 1 | 无限之理 | 4★ | 无限 | 无 | production_lack_of_resource_penalty_factor -100%（10 天） |
-| 2 | 其将铭记 | 4★ | 救世 | 无（不引入升级系统） | army_breakthrough_factor +30% |
+| 2 | 其将铭记 | 4★ | 救世 | 无 | 对所有敌方单位造成 50% 伤害（BH3_UD mode 4，组织/兵力各 50%） |
 | 3 | 爱憎无束 | 4★ | 戒律 | 无（不引入升级系统） | army_attack_factor +30% |
 | 4 | 沉金如梦 | 4★ | 黄金 | 无（不引入升级系统） | army_attack_factor +25%，army_defence_factor +15% |
 | 5 | 坠入往昔的流光 | 4★ | 螺旋 | 无（不引入升级系统） | army_attack_factor +25%，army_breakthrough_factor +20% |
@@ -66,12 +66,12 @@
 | 项 | 内容 |
 |---|---|
 | 装备槽位 | 槽二 |
-| 主动 idea | BH3_ER_sigil_a_2 |
-| 主动效果 | army_breakthrough_factor +30% |
-| 持续时间 | 10 天 |
+| 充能方式 | 触发必杀技（BH3_ER_dlv_ult）时 +200 充能；独立 30 天充能冷却（BH3_ER_sigil_charge_cd_2），不受刹那「雨四光」刷新必杀技决议冷却影响 |
+| 主动效果 | 调用 BH3_UD：mode 4（所有敌方陆/海单位），org_damage 50%、str_damage 50% |
+| 持续时间 | 即时（无 10 天 idea） |
 | 充能消耗 | 600 |
-| 冷却 | 30 天 |
-| 备注 | 原作生命流失/召唤物/时空锁定等无法直接映射，按 HOI4 国家修正近似 |
+| 冷却 | 30 天（BH3_ER_sigil_cd） |
+| 备注 | 「对所有敌方单位造成 50% 伤害」按 BH3_UD 可用范围取陆+海；不覆盖空军 |
 
 #### 3. 爱憎无束（4★ · 戒律）
 
@@ -221,3 +221,10 @@
 - 充能：延续随时间充能的设计（战时 +20/天，和平 +5/天）
 - 主动效果由 army_defence_factor +20% / army_org_factor +10% 改为 **production_lack_of_resource_penalty_factor -100%（10 天）**
 - idea：BH3_ER_sigil_a_1
+
+### 2026-12-06 追忆之证逐件调整：2 其将铭记
+
+- 充能：触发必杀技（BH3_ER_dlv_ult）时 +200；独立 30 天充能冷却 BH3_ER_sigil_charge_cd_2，不受刹那「雨四光」清必杀技决议冷却影响
+- 主动效果：调用 BH3_UD，mode 4（陆+海），org_damage 50% / str_damage 50%，对所有敌方单位造成 50% 伤害
+- 移除原 active idea BH3_ER_sigil_a_2（不再按 10 天 idea 处理）
+- 必杀技钩子：BH3_ER_sigil_on_ult，在 BH3_ER_dlv_ult 末尾调用
