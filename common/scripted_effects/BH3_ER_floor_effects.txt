@@ -126,6 +126,7 @@ BH3_ER_init_run = {
 	set_variable = { BH3_ER_hx_line = 0 }
 	set_variable = { BH3_ER_hx_start = 0 }
 	set_variable = { BH3_ER_if_stacks = 0 }
+	clr_country_flag = BH3_ER_if_aid_on
 	set_variable = { BH3_ER_if_prog = 0 }
 	set_variable = { BH3_ER_if_tick = 0 }
 	set_variable = { BH3_ER_if_mday = 0 }

@@ -103,4 +103,34 @@ BH3_ER_signet_group = {
 		ai_will_do = { factor = 0 }
 	}
 
+
+	# 无限：启动/停止资源援助
+	BH3_ER_if_aid_start = {
+		icon = GFX_BH3_ER_icon_small
+		cost = 0
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BH3_ElysianRealm_unlocked
+			NOT = { has_country_flag = BH3_ER_if_aid_on }
+			OR = {
+				has_country_flag = BH3_ER_own_if_906
+				has_country_flag = BH3_ER_own_if_911
+			}
+		}
+		available = { always = yes }
+		complete_effect = { set_country_flag = BH3_ER_if_aid_on }
+		ai_will_do = { factor = 0 }
+	}
+	BH3_ER_if_aid_stop = {
+		icon = GFX_BH3_ER_icon_small
+		cost = 0
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BH3_ElysianRealm_unlocked
+			has_country_flag = BH3_ER_if_aid_on
+		}
+		available = { always = yes }
+		complete_effect = { clr_country_flag = BH3_ER_if_aid_on }
+		ai_will_do = { factor = 0 }
+	}
 }

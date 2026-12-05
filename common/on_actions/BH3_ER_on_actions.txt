@@ -20,7 +20,6 @@ on_actions = {
 				BH3_ER_az_daily = yes
 				BH3_ER_bd_daily = yes
 				BH3_ER_ds_daily = yes
-				BH3_ER_hx_daily = yes
 				BH3_ER_if_daily = yes
 				BH3_ER_db_daily = yes
 				BH3_ER_st_daily = yes
@@ -34,6 +33,22 @@ on_actions = {
 					NOT = { has_variable = BH3_ER_floor }
 				}
 				BH3_ER_init_run = yes
+			}
+			# 兼容旧存档：补挂繁星动态修正
+			every_country = {
+				limit = { has_country_flag = BH3_ElysianRealm_unlocked NOT = { has_dynamic_modifier = BH3_ER_dm_st } }
+				add_dynamic_modifier = { modifier = BH3_ER_dm_st }
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			every_country = {
+				limit = { has_country_flag = BH3_ElysianRealm_unlocked }
+				BH3_ER_hx_monthly = yes
+				BH3_ER_if_monthly = yes
+				BH3_ER_st_recalc = yes
 			}
 		}
 	}

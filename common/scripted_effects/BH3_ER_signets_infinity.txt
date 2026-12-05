@@ -87,11 +87,6 @@ BH3_ER_if_assim = {
 
 # 核心II：意识同步（转移进度满 100）
 BH3_ER_if_sync_fire = {
-	# 噬界者的影袭：从 7 种资源中随机注入 4 次
-	BH3_ER_if_gift = yes
-	BH3_ER_if_gift = yes
-	BH3_ER_if_gift = yes
-	BH3_ER_if_gift = yes
 
 	set_temp_variable = { if_days = 12 }
 	if = { limit = { has_country_flag = BH3_ER_own_if_912 } set_temp_variable = { if_days = 18 } }
@@ -112,17 +107,6 @@ BH3_ER_if_daily = {
 		if = { limit = { check_variable = { BH3_ER_if_stacks < 5 } } add_to_variable = { BH3_ER_if_stacks = 1 } }
 	}
 
-	# 906 黯瞳的「T」：每 5 天一次资源注入
-	if = {
-		limit = { has_country_flag = BH3_ER_own_if_906 }
-		add_to_variable = { BH3_ER_if_gift = 1 }
-		if = {
-			limit = { check_variable = { BH3_ER_if_gift > 4 } }
-			set_variable = { BH3_ER_if_gift = 0 }
-			BH3_ER_if_gift = yes
-			BH3_ER_if_gift = yes
-		}
-	}
 
 	# 核心I：层满 5 刷新同化
 	if = {
@@ -130,17 +114,22 @@ BH3_ER_if_daily = {
 		BH3_ER_if_assim = yes
 	}
 
-	# core II 911: monthly settlement (once per 30 days, aligned with other monthly checks)
-	if = {
-		limit = { has_country_flag = BH3_ER_own_if_911 }
-		add_to_variable = { BH3_ER_if_mday = 1 }
-		if = {
-			limit = { check_variable = { BH3_ER_if_mday > 29 } }
-			set_variable = { BH3_ER_if_mday = 0 }
-			BH3_ER_if_sync_fire = yes
-		}
-	}
 
+	BH3_ER_if_recalc = yes
+}
+# 每月：无限资源援助（决议开关）与 911 月度结算
+BH3_ER_if_monthly = {
+	if = {
+		limit = {
+			has_country_flag = BH3_ER_if_aid_on
+			OR = {
+				has_country_flag = BH3_ER_own_if_906
+				has_country_flag = BH3_ER_own_if_911
+			}
+		}
+		BH3_ER_if_gift = yes
+	}
+	if = { limit = { has_country_flag = BH3_ER_own_if_911 } BH3_ER_if_sync_fire = yes }
 	BH3_ER_if_recalc = yes
 }
 

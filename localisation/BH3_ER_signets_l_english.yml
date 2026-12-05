@@ -326,11 +326,11 @@
  BH3_ER_signet_514:0 "Homeland, Old Country, Old Friends, Old Acquaintance"
  BH3_ER_signet_514_desc:0 "充能 > 1500 时 maj/min +50%/+25%"
  BH3_ER_signet_601:0 "Proverb of Fate"
- BH3_ER_signet_601_desc:0 "转轮追加：工厂产出 +20%（10 天）"
+ BH3_ER_signet_601_desc:0 "转轮追加：工厂产出 +20%（35 天）"
  BH3_ER_signet_602:0 "Proverb of the Heavenly Eye"
- BH3_ER_signet_602_desc:0 "转轮对敌：防空/防海 -20%（10 天）"
+ BH3_ER_signet_602_desc:0 "转轮对敌：防空/防海 -20%（35 天）"
  BH3_ER_signet_603:0 "Proverb of the Heavenly Ear"
- BH3_ER_signet_603_desc:0 "转轮我方：防空/防海 +15%（10 天）"
+ BH3_ER_signet_603_desc:0 "转轮我方：防空/防海 +15%（35 天）"
  BH3_ER_signet_604:0 "Proverb of the Other Mind"
  BH3_ER_signet_604_desc:0 "转轮回复 50 政治点"
  BH3_ER_signet_605:0 "Proverb of the Divine Feet"
@@ -340,11 +340,11 @@
  BH3_ER_signet_607:0 "True Word of Bodhi"
  BH3_ER_signet_607_desc:0 "连击 150 → 因果转轮（科研/空/海 10 天）"
  BH3_ER_signet_608:0 "True Word of Impermanence"
- BH3_ER_signet_608_desc:0 "转轮追加：解密 +30%（10 天）"
+ BH3_ER_signet_608_desc:0 "转轮追加：解密 +30%（35 天）"
  BH3_ER_signet_609:0 "True Word of No-Self"
  BH3_ER_signet_609_desc:0 "对敌暴露延长至 13 天"
  BH3_ER_signet_610:0 "True Word of Silence"
- BH3_ER_signet_610_desc:0 "转轮追加：空攻/海伤 +25%（10 天）"
+ BH3_ER_signet_610_desc:0 "转轮追加：空攻/海伤 +25%（35 天）"
  BH3_ER_signet_611:0 "Secret Word of Bodhi"
  BH3_ER_signet_611_desc:0 "连击 60/100/150 → 开眼：敌防空/防海 -15%（3 天）"
  BH3_ER_signet_612:0 "Secret Word of Impermanence"
@@ -800,15 +800,15 @@ lost > 30 时 atk 随 lost 线性提升（每点 +0.3%，上限 +30%）
 
 §GProgress§!: [?BH3_ER_cnt_az|0]/14，§GNormals§!: [?BH3_ER_norm_az|0]/6"
 
-转轮追加：工厂产出 +20%（10 天）
+转轮追加：工厂产出 +20%（35 天）
 
 §GProgress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
 
-转轮对敌：防空/防海 -20%（10 天）
+转轮对敌：防空/防海 -20%（35 天）
 
 §GProgress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
 
-转轮我方：防空/防海 +15%（10 天）
+转轮我方：防空/防海 +15%（35 天）
 
 §GProgress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
 
@@ -828,7 +828,7 @@ lost > 30 时 atk 随 lost 线性提升（每点 +0.3%，上限 +30%）
 
 §GProgress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
 
-转轮追加：解密 +30%（10 天）
+转轮追加：解密 +30%（35 天）
 
 §GProgress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
 
@@ -836,7 +836,7 @@ lost > 30 时 atk 随 lost 线性提升（每点 +0.3%，上限 +30%）
 
 §GProgress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
 
-转轮追加：空攻/海伤 +25%（10 天）
+转轮追加：空攻/海伤 +25%（35 天）
 
 §GProgress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
 
@@ -1261,16 +1261,16 @@ With 1/2/3 VIP stacks, trigger a 5-day production windfall every 15/10/5 days.
  BH3_ER_tip_512:0 "§YNo Death, No Life, No Extinction, No Existence§!\n§TDecimation§!\n\n充能 > 1500 时 def +20%\n\n§GSeries progress§!: [?BH3_ER_cnt_az|0]/14，§GNormals§!: [?BH3_ER_norm_az|0]/6"
  BH3_ER_tip_513:0 "§YBurn Body, Bone, Heart, Soul§!\n§TDecimation§!\n\n充能 > 1500 时 atk +20%\n\n§GSeries progress§!: [?BH3_ER_cnt_az|0]/14，§GNormals§!: [?BH3_ER_norm_az|0]/6"
  BH3_ER_tip_514:0 "§YHomeland, Old Country, Old Friends, Old Acquaintance§!\n§TDecimation§!\n\n充能 > 1500 时 maj/min +50%/+25%\n\n§GSeries progress§!: [?BH3_ER_cnt_az|0]/14，§GNormals§!: [?BH3_ER_norm_az|0]/6"
- BH3_ER_tip_601:0 "§YProverb of Fate§!\n§TBodhi§!\n\n转轮追加：工厂产出 +20%（10 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
- BH3_ER_tip_602:0 "§YProverb of the Heavenly Eye§!\n§TBodhi§!\n\n转轮对敌：防空/防海 -20%（10 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
- BH3_ER_tip_603:0 "§YProverb of the Heavenly Ear§!\n§TBodhi§!\n\n转轮我方：防空/防海 +15%（10 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
+ BH3_ER_tip_601:0 "§YProverb of Fate§!\n§TBodhi§!\n\n转轮追加：工厂产出 +20%（35 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
+ BH3_ER_tip_602:0 "§YProverb of the Heavenly Eye§!\n§TBodhi§!\n\n转轮对敌：防空/防海 -20%（35 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
+ BH3_ER_tip_603:0 "§YProverb of the Heavenly Ear§!\n§TBodhi§!\n\n转轮我方：防空/防海 +15%（35 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_604:0 "§YProverb of the Other Mind§!\n§TBodhi§!\n\n转轮回复 50 政治点\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_605:0 "§YProverb of the Divine Feet§!\n§TBodhi§!\n\n连击下限 60；常驻海伤 +15%、防空 +10%\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_606:0 "§YProverb of Exhaustion§!\n§TBodhi§!\n\n连击获取 +25/天；常驻空攻 +15%、防空 +10%\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_607:0 "§YTrue Word of Bodhi§!\n§TBodhi§!\n\n连击 150 → 因果转轮（科研/空/海 10 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
- BH3_ER_tip_608:0 "§YTrue Word of Impermanence§!\n§TBodhi§!\n\n转轮追加：解密 +30%（10 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
+ BH3_ER_tip_608:0 "§YTrue Word of Impermanence§!\n§TBodhi§!\n\n转轮追加：解密 +30%（35 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_609:0 "§YTrue Word of No-Self§!\n§TBodhi§!\n\n对敌暴露延长至 13 天\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
- BH3_ER_tip_610:0 "§YTrue Word of Silence§!\n§TBodhi§!\n\n转轮追加：空攻/海伤 +25%（10 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
+ BH3_ER_tip_610:0 "§YTrue Word of Silence§!\n§TBodhi§!\n\n转轮追加：空攻/海伤 +25%（35 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_611:0 "§YSecret Word of Bodhi§!\n§TBodhi§!\n\n连击 60/100/150 → 开眼：敌防空/防海 -15%（3 天）\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_612:0 "§YSecret Word of Impermanence§!\n§TBodhi§!\n\n开眼追加一次 debuff\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
  BH3_ER_tip_613:0 "§YSecret Word of No-Self§!\n§TBodhi§!\n\n开眼 debuff 延长至 6 天\n\n§GSeries progress§!: [?BH3_ER_cnt_bd|0]/14，§GNormals§!: [?BH3_ER_norm_bd|0]/6"
@@ -1408,3 +1408,7 @@ With 1/2/3 VIP stacks, trigger a 5-day production windfall every 15/10/5 days.
  BH3_ER_refresh_tip_102400:0 "Refresh candidates (costs §Y102400§! Flawless Keys)\nReroll the three candidates (always different series).\nCost doubles each time; resets after picking a signet."
  BH3_ER_cancel_draw_btn_text:0 "Abandon draw (+100 keys, next layer)"
  BH3_ER_cancel_draw_btn_tt:0 "Abandon this draw: gain 100 Flawless Keys and advance directly to the next layer (skipping the signet pick)."
+ BH3_ER_if_aid_start:0 "Activate Infinity Resource Aid"
+ BH3_ER_if_aid_start_desc:0 "Receive one resource injection per month (requires Infinity signet 906 or 911)."
+ BH3_ER_if_aid_stop:0 "Stop Infinity Resource Aid"
+ BH3_ER_if_aid_stop_desc:0 "Stop the monthly resource injection."

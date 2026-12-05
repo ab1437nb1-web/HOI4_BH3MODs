@@ -71,46 +71,48 @@ BH3_ER_hx_recalc = {
 
 # 核心I：惊奇魔术（幕满 6）
 BH3_ER_hx_magic_fire = {
-	add_timed_idea = { idea = BH3_ER_hx_magic days = 10 }
-	if = { limit = { has_country_flag = BH3_ER_own_hx_808 } add_timed_idea = { idea = BH3_ER_hx_extra days = 10 } }
+	add_timed_idea = { idea = BH3_ER_hx_magic days = 35 }
+	if = { limit = { has_country_flag = BH3_ER_own_hx_808 } add_timed_idea = { idea = BH3_ER_hx_extra days = 35 } }
 	if = {
 		limit = { has_country_flag = BH3_ER_own_hx_809 }
 		add_political_power = -5
 		add_timed_idea = { idea = BH3_ER_hx_pen days = 6 }
-	}
-	if = {
-		limit = { has_country_flag = BH3_ER_own_hx_810 check_variable = { BH3_ER_hx_stacks < 10 } }
-		add_to_variable = { BH3_ER_hx_stacks = 1 }
 	}
 	BH3_ER_hx_recalc = yes
 }
 
 # 核心II：特型武装（幕满 6）
 BH3_ER_hx_arm_fire = {
-	add_timed_idea = { idea = BH3_ER_hx_arm days = 6 }
-	if = { limit = { has_country_flag = BH3_ER_own_hx_812 } add_timed_idea = { idea = BH3_ER_hx_arm_strong days = 6 } }
-	if = { limit = { has_country_flag = BH3_ER_own_hx_813 } add_timed_idea = { idea = BH3_ER_hx_gfield days = 6 } }
-	if = { limit = { has_country_flag = BH3_ER_own_hx_814 } add_timed_idea = { idea = BH3_ER_hx_legend days = 6 } }
+	add_timed_idea = { idea = BH3_ER_hx_arm days = 35 }
+	if = { limit = { has_country_flag = BH3_ER_own_hx_812 } add_timed_idea = { idea = BH3_ER_hx_arm_strong days = 35 } }
+	if = { limit = { has_country_flag = BH3_ER_own_hx_813 } add_timed_idea = { idea = BH3_ER_hx_gfield days = 35 } }
+	if = { limit = { has_country_flag = BH3_ER_own_hx_814 } add_timed_idea = { idea = BH3_ER_hx_legend days = 35 } }
 	BH3_ER_hx_recalc = yes
 }
 
 # 每日推进一幕
-BH3_ER_hx_daily = {
+BH3_ER_hx_monthly = {
+	# 每月推进一幕；幕满 6 后不再回退（各幕加成永久维持）
 	add_to_variable = { BH3_ER_hx_act = 1 }
 	if = { limit = { check_variable = { BH3_ER_hx_act > 6 } } set_variable = { BH3_ER_hx_act = 6 } }
 
 	if = {
-		limit = { has_country_flag = BH3_ER_own_hx_807 check_variable = { BH3_ER_hx_act > 5 } }
-		BH3_ER_hx_magic_fire = yes
-		set_variable = { BH3_ER_hx_act = 0 }
+		limit = {
+			check_variable = { BH3_ER_hx_act > 5 }
+			OR = {
+				has_country_flag = BH3_ER_own_hx_807
+				has_country_flag = BH3_ER_own_hx_811
+			}
+		}
+		if = { limit = { has_country_flag = BH3_ER_own_hx_807 } BH3_ER_hx_magic_fire = yes }
+		if = { limit = { has_country_flag = BH3_ER_own_hx_811 } BH3_ER_hx_arm_fire = yes }
+		# 最终幕：每次触发 +1 层
+		if = {
+			limit = { has_country_flag = BH3_ER_own_hx_810 check_variable = { BH3_ER_hx_stacks < 10 } }
+			add_to_variable = { BH3_ER_hx_stacks = 1 }
+		}
+		BH3_ER_hx_recalc = yes
 	}
-	if = {
-		limit = { has_country_flag = BH3_ER_own_hx_811 check_variable = { BH3_ER_hx_act > 5 } }
-		BH3_ER_hx_arm_fire = yes
-		set_variable = { BH3_ER_hx_act = 0 }
-	}
-
-	BH3_ER_hx_recalc = yes
 }
 
 # ---------- 授予 ----------

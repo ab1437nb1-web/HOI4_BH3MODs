@@ -1397,7 +1397,7 @@ BH3_ER_debug_group = {
 		available = { always = yes }
 		complete_effect = {
 			set_variable = { BH3_ER_hx_act = 6 }
-			BH3_ER_hx_daily = yes
+			BH3_ER_hx_monthly = yes
 		}
 		ai_will_do = { factor = 0 }
 	}
