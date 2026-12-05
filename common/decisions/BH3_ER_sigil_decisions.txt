@@ -1,30 +1,14 @@
-# 追忆之证（4★ 批次）：2 槽位、充能主动技能（2026-12-06）
+# 追忆之证（4★ 批次）：槽1=其他 / 槽2=4★(5★)（2026-12-06）
 
 BH3_ER_sigil_group = {
 
-	# 切换装备槽位
-
-	BH3_ER_sigil_swap = {
-		icon = GFX_BH3_ER_icon_small
-		cost = 0
-		allowed = { always = yes }
-		visible = { has_country_flag = BH3_ElysianRealm_unlocked }
-		available = { always = yes }
-		complete_effect = {
-			if = { limit = { check_variable = { BH3_ER_sigil_swap = 1 } } set_variable = { BH3_ER_sigil_swap = 2 } }
-			else = { set_variable = { BH3_ER_sigil_swap = 1 } }
-		}
-		ai_will_do = { factor = 0 }
-	}
-
-	# 无限之理
+	# 无限之理（4★，槽二）
 	BH3_ER_sigil_equip_1 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 1 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 1 } }
 		}
 		available = { always = yes }
@@ -35,14 +19,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 其将铭记
+	# 其将铭记（4★，槽二）
 	BH3_ER_sigil_equip_2 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 2 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 2 } }
 		}
 		available = { always = yes }
@@ -53,14 +36,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 爱憎无束
+	# 爱憎无束（4★，槽二）
 	BH3_ER_sigil_equip_3 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 3 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 3 } }
 		}
 		available = { always = yes }
@@ -71,14 +53,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 沉金如梦
+	# 沉金如梦（4★，槽二）
 	BH3_ER_sigil_equip_4 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 4 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 4 } }
 		}
 		available = { always = yes }
@@ -89,14 +70,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 坠入往昔的流光
+	# 坠入往昔的流光（4★，槽二）
 	BH3_ER_sigil_equip_5 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 5 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 5 } }
 		}
 		available = { always = yes }
@@ -107,14 +87,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 故友的遗赠
+	# 故友的遗赠（4★，槽二）
 	BH3_ER_sigil_equip_6 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 6 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 6 } }
 		}
 		available = { always = yes }
@@ -125,14 +104,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 空，如一树娑罗
+	# 空，如一树娑罗（4★，槽二）
 	BH3_ER_sigil_equip_7 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 7 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 7 } }
 		}
 		available = { always = yes }
@@ -143,14 +121,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 月见绯
+	# 月见绯（4★，槽二）
 	BH3_ER_sigil_equip_8 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 8 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 8 } }
 		}
 		available = { always = yes }
@@ -161,14 +138,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 长天，易望难及
+	# 长天，易望难及（4★，槽二）
 	BH3_ER_sigil_equip_9 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 9 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 9 } }
 		}
 		available = { always = yes }
@@ -179,14 +155,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 孤月难明的空
+	# 孤月难明的空（4★，槽二）
 	BH3_ER_sigil_equip_10 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 10 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 10 } }
 		}
 		available = { always = yes }
@@ -197,14 +172,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 「故乡」
+	# 「故乡」（4★，槽二）
 	BH3_ER_sigil_equip_11 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 11 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 11 } }
 		}
 		available = { always = yes }
@@ -215,14 +189,13 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 一梦方醒
+	# 一梦方醒（4★，槽二）
 	BH3_ER_sigil_equip_12 = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
 		allowed = { always = yes }
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
-			NOT = { check_variable = { BH3_ER_sigil_1 = 12 } }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 12 } }
 		}
 		available = { always = yes }
@@ -259,7 +232,7 @@ BH3_ER_sigil_group = {
 		ai_will_do = { factor = 0 }
 	}
 
-	# 释放追忆之证技能（600 充能）
+	# 释放 4★ 追忆之证技能（600 充能）
 	BH3_ER_sigil_active = {
 		icon = GFX_BH3_ER_icon_small
 		cost = 0
@@ -267,12 +240,9 @@ BH3_ER_sigil_group = {
 		visible = {
 			has_country_flag = BH3_ElysianRealm_unlocked
 			check_variable = { BH3_ER_floor > 0 }
+			check_variable = { BH3_ER_sigil_2 > 0 }
 			check_variable = { BH3_ER_sigil_charge > 599 }
 			check_variable = { BH3_ER_sigil_cd = 0 }
-			OR = {
-				check_variable = { BH3_ER_sigil_1 > 0 }
-				check_variable = { BH3_ER_sigil_2 > 0 }
-			}
 		}
 		available = { always = yes }
 		complete_effect = { BH3_ER_sigil_active_fire = yes }

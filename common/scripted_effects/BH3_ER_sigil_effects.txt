@@ -1,9 +1,8 @@
-# 追忆之证（4★ 批次）：2 槽位、充能与主动技能（2026-12-06）
+# 追忆之证（4★ 批次）：槽位规则 槽1=其他 / 槽2=4★(5★)，充能与主动技能（2026-12-06）
 
 BH3_ER_sigil_init = {
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_1 } } set_variable = { BH3_ER_sigil_1 = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_2 } } set_variable = { BH3_ER_sigil_2 = 0 } }
-	if = { limit = { NOT = { has_variable = BH3_ER_sigil_swap } } set_variable = { BH3_ER_sigil_swap = 1 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge } } set_variable = { BH3_ER_sigil_charge = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_cd } } set_variable = { BH3_ER_sigil_cd = 0 } }
 	set_variable = { BH3_ER_sigil_tmp = 0 }
@@ -15,69 +14,26 @@ BH3_ER_sigil_run_reset = {
 	set_variable = { BH3_ER_sigil_cd = 0 }
 }
 
+# 4★/5★ 追忆之证：装备到槽 2
 BH3_ER_sigil_equip = {
 	BH3_ER_sigil_init = yes
-	if = { limit = { check_variable = { BH3_ER_sigil_swap = 1 } }
-		if = { limit = { check_variable = { BH3_ER_sigil_1 > 0 } }
-			set_variable = { BH3_ER_sigil_old = BH3_ER_sigil_1 }
-			BH3_ER_sigil_remove_old = yes
-		}
-		set_variable = { BH3_ER_sigil_1 = BH3_ER_sigil_tmp }
-	}
-	else = {
-		if = { limit = { check_variable = { BH3_ER_sigil_2 > 0 } }
-			set_variable = { BH3_ER_sigil_old = BH3_ER_sigil_2 }
-			BH3_ER_sigil_remove_old = yes
-		}
-		set_variable = { BH3_ER_sigil_2 = BH3_ER_sigil_tmp }
-	}
-	BH3_ER_sigil_add_passive = yes
+	if = { limit = { check_variable = { BH3_ER_sigil_2 > 0 } } set_variable = { BH3_ER_sigil_2 = 0 } }
+	set_variable = { BH3_ER_sigil_2 = BH3_ER_sigil_tmp }
 }
 
-BH3_ER_sigil_remove_old = {
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 1 } } remove_ideas = BH3_ER_sigil_p_1 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 2 } } remove_ideas = BH3_ER_sigil_p_2 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 3 } } remove_ideas = BH3_ER_sigil_p_3 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 4 } } remove_ideas = BH3_ER_sigil_p_4 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 5 } } remove_ideas = BH3_ER_sigil_p_5 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 6 } } remove_ideas = BH3_ER_sigil_p_6 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 7 } } remove_ideas = BH3_ER_sigil_p_7 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 8 } } remove_ideas = BH3_ER_sigil_p_8 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 9 } } remove_ideas = BH3_ER_sigil_p_9 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 10 } } remove_ideas = BH3_ER_sigil_p_10 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 11 } } remove_ideas = BH3_ER_sigil_p_11 }
-	if = { limit = { check_variable = { BH3_ER_sigil_old = 12 } } remove_ideas = BH3_ER_sigil_p_12 }
-}
-
-BH3_ER_sigil_add_passive = {
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 1 } } add_ideas = BH3_ER_sigil_p_1 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 2 } } add_ideas = BH3_ER_sigil_p_2 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 3 } } add_ideas = BH3_ER_sigil_p_3 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 4 } } add_ideas = BH3_ER_sigil_p_4 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 5 } } add_ideas = BH3_ER_sigil_p_5 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 6 } } add_ideas = BH3_ER_sigil_p_6 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 7 } } add_ideas = BH3_ER_sigil_p_7 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 8 } } add_ideas = BH3_ER_sigil_p_8 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 9 } } add_ideas = BH3_ER_sigil_p_9 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 10 } } add_ideas = BH3_ER_sigil_p_10 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 11 } } add_ideas = BH3_ER_sigil_p_11 }
-	if = { limit = { check_variable = { BH3_ER_sigil_tmp = 12 } } add_ideas = BH3_ER_sigil_p_12 }
+# 1★/2★/3★ 追忆之证：装备到槽 1（后续批次使用）
+BH3_ER_sigil_equip_slot1 = {
+	BH3_ER_sigil_init = yes
+	if = { limit = { check_variable = { BH3_ER_sigil_1 > 0 } } set_variable = { BH3_ER_sigil_1 = 0 } }
+	set_variable = { BH3_ER_sigil_1 = BH3_ER_sigil_tmp }
 }
 
 BH3_ER_sigil_unequip_1 = {
-	if = { limit = { check_variable = { BH3_ER_sigil_1 > 0 } }
-		set_variable = { BH3_ER_sigil_old = BH3_ER_sigil_1 }
-		BH3_ER_sigil_remove_old = yes
-		set_variable = { BH3_ER_sigil_1 = 0 }
-	}
+	if = { limit = { check_variable = { BH3_ER_sigil_1 > 0 } } set_variable = { BH3_ER_sigil_1 = 0 } }
 }
 
 BH3_ER_sigil_unequip_2 = {
-	if = { limit = { check_variable = { BH3_ER_sigil_2 > 0 } }
-		set_variable = { BH3_ER_sigil_old = BH3_ER_sigil_2 }
-		BH3_ER_sigil_remove_old = yes
-		set_variable = { BH3_ER_sigil_2 = 0 }
-	}
+	if = { limit = { check_variable = { BH3_ER_sigil_2 > 0 } } set_variable = { BH3_ER_sigil_2 = 0 } }
 }
 
 BH3_ER_sigil_daily = {
@@ -85,10 +41,7 @@ BH3_ER_sigil_daily = {
 	if = { limit = { check_variable = { BH3_ER_sigil_cd > 0 } } subtract_from_variable = { BH3_ER_sigil_cd = 1 } }
 	if = {
 		limit = {
-			OR = {
-				AND = { check_variable = { BH3_ER_sigil_1 > 0 } check_variable = { BH3_ER_sigil_1 < 99 } }
-				AND = { check_variable = { BH3_ER_sigil_2 > 0 } check_variable = { BH3_ER_sigil_2 < 99 } }
-			}
+			check_variable = { BH3_ER_sigil_2 > 0 }
 			check_variable = { BH3_ER_floor > 0 }
 		}
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
@@ -98,39 +51,25 @@ BH3_ER_sigil_daily = {
 }
 
 BH3_ER_sigil_active_fire = {
-	if = { limit = { check_variable = { BH3_ER_sigil_charge > 599 } check_variable = { BH3_ER_sigil_cd = 0 } }
-		set_variable = { BH3_ER_sigil_fired = 0 }
-		if = { limit = { check_variable = { BH3_ER_sigil_fired = 0 } check_variable = { BH3_ER_sigil_1 > 0 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 1 } } add_timed_idea = { idea = BH3_ER_sigil_a_1 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 2 } } add_timed_idea = { idea = BH3_ER_sigil_a_2 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 3 } } add_timed_idea = { idea = BH3_ER_sigil_a_3 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 4 } } add_timed_idea = { idea = BH3_ER_sigil_a_4 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 5 } } add_timed_idea = { idea = BH3_ER_sigil_a_5 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 6 } } add_timed_idea = { idea = BH3_ER_sigil_a_6 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 7 } } add_timed_idea = { idea = BH3_ER_sigil_a_7 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 8 } } add_timed_idea = { idea = BH3_ER_sigil_a_8 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 9 } } add_timed_idea = { idea = BH3_ER_sigil_a_9 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 10 } } add_timed_idea = { idea = BH3_ER_sigil_a_10 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 11 } } add_timed_idea = { idea = BH3_ER_sigil_a_11 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_1 = 12 } } add_timed_idea = { idea = BH3_ER_sigil_a_12 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
+	if = {
+		limit = {
+			check_variable = { BH3_ER_sigil_charge > 599 }
+			check_variable = { BH3_ER_sigil_cd = 0 }
+			check_variable = { BH3_ER_sigil_2 > 0 }
 		}
-		if = { limit = { check_variable = { BH3_ER_sigil_fired = 0 } check_variable = { BH3_ER_sigil_2 > 0 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 1 } } add_timed_idea = { idea = BH3_ER_sigil_a_1 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 2 } } add_timed_idea = { idea = BH3_ER_sigil_a_2 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 3 } } add_timed_idea = { idea = BH3_ER_sigil_a_3 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 4 } } add_timed_idea = { idea = BH3_ER_sigil_a_4 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 5 } } add_timed_idea = { idea = BH3_ER_sigil_a_5 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 6 } } add_timed_idea = { idea = BH3_ER_sigil_a_6 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 7 } } add_timed_idea = { idea = BH3_ER_sigil_a_7 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 8 } } add_timed_idea = { idea = BH3_ER_sigil_a_8 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 9 } } add_timed_idea = { idea = BH3_ER_sigil_a_9 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 10 } } add_timed_idea = { idea = BH3_ER_sigil_a_10 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 11 } } add_timed_idea = { idea = BH3_ER_sigil_a_11 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-			if = { limit = { check_variable = { BH3_ER_sigil_2 = 12 } } add_timed_idea = { idea = BH3_ER_sigil_a_12 days = 10 } set_variable = { BH3_ER_sigil_fired = 1 } }
-		}
-		if = { limit = { check_variable = { BH3_ER_sigil_fired = 1 } }
-			set_variable = { BH3_ER_sigil_charge = 0 }
-			set_variable = { BH3_ER_sigil_cd = 30 }
-		}
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 1 } } add_timed_idea = { idea = BH3_ER_sigil_a_1 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 2 } } add_timed_idea = { idea = BH3_ER_sigil_a_2 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 3 } } add_timed_idea = { idea = BH3_ER_sigil_a_3 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 4 } } add_timed_idea = { idea = BH3_ER_sigil_a_4 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 5 } } add_timed_idea = { idea = BH3_ER_sigil_a_5 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 6 } } add_timed_idea = { idea = BH3_ER_sigil_a_6 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 7 } } add_timed_idea = { idea = BH3_ER_sigil_a_7 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 8 } } add_timed_idea = { idea = BH3_ER_sigil_a_8 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 9 } } add_timed_idea = { idea = BH3_ER_sigil_a_9 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 10 } } add_timed_idea = { idea = BH3_ER_sigil_a_10 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 11 } } add_timed_idea = { idea = BH3_ER_sigil_a_11 days = 10 } }
+		if = { limit = { check_variable = { BH3_ER_sigil_2 = 12 } } add_timed_idea = { idea = BH3_ER_sigil_a_12 days = 10 } }
+		set_variable = { BH3_ER_sigil_charge = 0 }
+		set_variable = { BH3_ER_sigil_cd = 30 }
 	}
 }
