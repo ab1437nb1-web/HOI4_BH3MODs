@@ -27,6 +27,8 @@ BH3_ER_init_run = {
 	set_variable = { BH3_ER_refresh_count = 0 }
 	set_variable = { BH3_ER_refresh_cost = 100 }
 	set_variable = { BH3_ER_c1 = 0 }
+	BH3_ER_sigil_init = yes
+	BH3_ER_sigil_run_reset = yes
 	set_variable = { BH3_ER_shop_mode = 0 }
 	set_variable = { BH3_ER_shop_visit = 0 }
 	clr_country_flag = BH3_ER_shop_rolled_45

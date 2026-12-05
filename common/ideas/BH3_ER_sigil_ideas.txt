@@ -1,0 +1,249 @@
+ideas = {
+	country = {
+
+		# 无限之理
+		BH3_ER_sigil_p_1 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_if
+			modifier = {
+				army_defence_factor = 0.03
+				army_org_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_1 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_if
+			modifier = {
+				army_defence_factor = 0.20
+				army_org_factor = 0.10
+			}
+		}
+
+		# 其将铭记
+		BH3_ER_sigil_p_2 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_dlv
+			modifier = {
+				army_breakthrough_factor = 0.03
+			}
+		}
+
+		BH3_ER_sigil_a_2 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_dlv
+			modifier = {
+				army_breakthrough_factor = 0.30
+			}
+		}
+
+		# 爱憎无束
+		BH3_ER_sigil_p_3 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_ds
+			modifier = {
+				army_attack_factor = 0.03
+			}
+		}
+
+		BH3_ER_sigil_a_3 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_ds
+			modifier = {
+				army_attack_factor = 0.30
+			}
+		}
+
+		# 沉金如梦
+		BH3_ER_sigil_p_4 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_gold
+			modifier = {
+				army_attack_factor = 0.02
+				army_defence_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_4 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_gold
+			modifier = {
+				army_attack_factor = 0.25
+				army_defence_factor = 0.15
+			}
+		}
+
+		# 坠入往昔的流光
+		BH3_ER_sigil_p_5 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_hx
+			modifier = {
+				army_attack_factor = 0.02
+				army_breakthrough_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_5 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_hx
+			modifier = {
+				army_attack_factor = 0.25
+				army_breakthrough_factor = 0.20
+			}
+		}
+
+		# 故友的遗赠
+		BH3_ER_sigil_p_6 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_az
+			modifier = {
+				army_org_factor = 0.03
+				army_defence_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_6 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_az
+			modifier = {
+				army_org_factor = 0.25
+				army_defence_factor = 0.15
+			}
+		}
+
+		# 空，如一树娑罗
+		BH3_ER_sigil_p_7 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_bd
+			modifier = {
+				army_speed_factor = 0.03
+				army_attack_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_7 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_bd
+			modifier = {
+				army_speed_factor = 0.20
+				army_attack_factor = 0.15
+			}
+		}
+
+		# 月见绯
+		BH3_ER_sigil_p_8 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_sts
+			modifier = {
+				army_speed_factor = 0.03
+				army_breakthrough_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_8 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_sts
+			modifier = {
+				army_speed_factor = 0.30
+				army_breakthrough_factor = 0.20
+			}
+		}
+
+		# 长天，易望难及
+		BH3_ER_sigil_p_9 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_db
+			modifier = {
+				army_attack_factor = 0.03
+			}
+		}
+
+		BH3_ER_sigil_a_9 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_db
+			modifier = {
+				army_attack_factor = 0.25
+			}
+		}
+
+		# 孤月难明的空
+		BH3_ER_sigil_p_10 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_st
+			modifier = {
+				army_attack_factor = 0.02
+				army_defence_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_10 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_st
+			modifier = {
+				army_attack_factor = 0.20
+				army_defence_factor = 0.10
+			}
+		}
+
+		# 「故乡」
+		BH3_ER_sigil_p_11 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_fs
+			modifier = {
+				army_defence_factor = 0.03
+				army_attack_factor = 0.02
+			}
+		}
+
+		BH3_ER_sigil_a_11 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_fs
+			modifier = {
+				army_defence_factor = 0.30
+				army_attack_factor = 0.20
+			}
+		}
+
+		# 一梦方醒
+		BH3_ER_sigil_p_12 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_rv
+			modifier = {
+				political_power_gain = 0.05
+			}
+		}
+
+		BH3_ER_sigil_a_12 = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = BH3_ER_series_rv
+			modifier = {
+				army_attack_factor = 0.20
+			}
+		}
+
+	}
+}
