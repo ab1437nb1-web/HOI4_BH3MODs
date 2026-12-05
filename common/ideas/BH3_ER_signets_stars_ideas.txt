@@ -1,94 +1,95 @@
 ideas = {
 	country = {
 
-		# ---- 敌方颜料（红/黄/蓝）----
-		BH3_ER_st_enemy_red = {
+		# ---- 敌方被染色后：与我方作战时的攻/防/突破减成 ----
+		# targeted_modifier 的 target 为全局 event target（我方），敌人无论在哪都只在对我国作战时吃减成
+
+		BH3_ER_st_dbr = {
 			allowed = { always = yes }
 			picture = ENG_generic_1
-			modifier = {
-				army_defence_factor = -0.10
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				defense_bonus_against = -0.10
 			}
 		}
 
-		BH3_ER_st_enemy_yellow = {
+		BH3_ER_st_dbb = {
+			allowed = { always = yes }
+			picture = ENG_generic_1
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				breakthrough_bonus_against = -0.10
+			}
+		}
+
+		BH3_ER_st_dby = {
+			allowed = { always = yes }
+			picture = ENG_generic_1
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				attack_bonus_against = -0.10
+			}
+		}
+
+		BH3_ER_st_dbrb = {
 			allowed = { always = yes }
 			picture = ENG_generic_2
-			modifier = {
-				air_defence_factor = -0.10
-				air_agility_factor = -0.05
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				defense_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
 			}
 		}
 
-		BH3_ER_st_enemy_blue = {
+		BH3_ER_st_dbry = {
+			allowed = { always = yes }
+			picture = ENG_generic_2
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.15
+			}
+		}
+
+		BH3_ER_st_dbyb = {
+			allowed = { always = yes }
+			picture = ENG_generic_2
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				attack_bonus_against = -0.15
+				breakthrough_bonus_against = -0.15
+			}
+		}
+
+		BH3_ER_st_dbmix = {
 			allowed = { always = yes }
 			picture = ENG_generic_3
-			modifier = {
-				naval_defense_factor = -0.10
-				navy_visibility = 0.10
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				attack_bonus_against = -0.10
+				defense_bonus_against = -0.10
+				breakthrough_bonus_against = -0.10
 			}
 		}
 
-		# ---- 混色 debuff（两色组合）----
-		BH3_ER_st_mark_rb = {
-			allowed = { always = yes }
-			picture = ENG_generic_1
-			modifier = {
-				army_defence_factor = -0.15
-				naval_defense_factor = -0.15
-			}
-		}
-
-		BH3_ER_st_mark_ry = {
-			allowed = { always = yes }
-			picture = ENG_generic_2
-			modifier = {
-				army_defence_factor = -0.15
-				air_defence_factor = -0.15
-			}
-		}
-
-		BH3_ER_st_mark_by = {
+		BH3_ER_st_dbtotal = {
 			allowed = { always = yes }
 			picture = ENG_generic_3
-			modifier = {
-				naval_defense_factor = -0.15
-				air_defence_factor = -0.15
+			targeted_modifier = {
+				tag = event_target:BH3_ER_st_self
+				attack_bonus_against = -0.20
+				defense_bonus_against = -0.20
+				breakthrough_bonus_against = -0.20
 			}
 		}
 
-		# 核心II 色相调和 / 核心I 颜色数
-		BH3_ER_st_mark_mix = {
-			allowed = { always = yes }
-			picture = ENG_generic_1
-			modifier = {
-				army_defence_factor = -0.10
-				air_defence_factor = -0.10
-				naval_defense_factor = -0.10
-			}
-		}
-
-		# 三色齐备 / 1112~1114 的额外压制
-		BH3_ER_st_mark_total = {
-			allowed = { always = yes }
-			picture = ENG_generic_2
-			modifier = {
-				army_defence_factor = -0.20
-				air_defence_factor = -0.20
-				naval_defense_factor = -0.20
-			}
-		}
-
-		# ---- 自身窗口（对特定国家的攻击）----
+		# ---- 自身窗口（1111 用）----
 		BH3_ER_st_window = {
 			allowed = { always = yes }
 			picture = ENG_generic_3
 			modifier = {
 				army_attack_against_major_factor = 0.20
 				army_attack_against_minor_factor = 0.20
-				army_defence_against_major_factor = 0.20
-				army_defence_against_minor_factor = 0.20
-				army_breakthrough_against_major_factor = 0.20
-				army_breakthrough_against_minor_factor = 0.20
 			}
 		}
 	}

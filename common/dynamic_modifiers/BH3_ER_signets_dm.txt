@@ -126,13 +126,9 @@ BH3_ER_dm_db = {
 BH3_ER_dm_st = {
 	enable = { always = yes }
 
-	# 繁星：染色期间自身对主要/次要国家攻/防/突破
+	# 繁星：自身对主要/次要国家攻击
 	army_attack_against_major_factor = BH3_ER_st_atk
 	army_attack_against_minor_factor = BH3_ER_st_atk
-	army_defence_against_major_factor = BH3_ER_st_def
-	army_defence_against_minor_factor = BH3_ER_st_def
-	army_breakthrough_against_major_factor = BH3_ER_st_bth
-	army_breakthrough_against_minor_factor = BH3_ER_st_bth
 }
 
 BH3_ER_dm_rv = {

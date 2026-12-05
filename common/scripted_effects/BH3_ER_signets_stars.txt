@@ -1,21 +1,13 @@
-# 往事乐土·繁星：染色 + 自身对主要/次要国家攻/防/突破加成（2026-12-06 第二版）
-# 设计：染色不再给敌方挂 debuff，而是按当前颜色给自己的 "against major/minor" 攻/防/突破
+# 往事乐土·繁星：染色 → 敌方对我方攻/防/突破减成（2026-12-06 第三版）
+# 设计：敌人被染色后获得 timed idea，其中 targeted_modifier 以“我方”为 target，
+#       效果为敌方在与我国作战时攻击/防御/突破降低；我方自身仅保留攻击加成。
 # 变量：
 #   BH3_ER_st_red/yellow/blue  染色剩余天数（0~13）
 #   BH3_ER_st_stack 1104 层数（0~4） / BH3_ER_st_dur 当前染色持续时间
-#   BH3_ER_st_atk / _def / _bth  输出给 DM（对主要/次要国家攻击/防御/突破）
+#   BH3_ER_st_atk  自身对主要/次要国家攻击（DM）
 
 BH3_ER_st_recalc = {
 	set_variable = { BH3_ER_st_atk = 0 }
-	set_variable = { BH3_ER_st_def = 0 }
-	set_variable = { BH3_ER_st_bth = 0 }
-
-	# 1101 红色：红染期间对主要/次要国家攻击 +10%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1101 check_variable = { BH3_ER_st_red > 0 } } add_to_variable = { BH3_ER_st_atk = 0.10 } }
-	# 1102 蓝色：蓝染期间对主要/次要国家突破 +10%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1102 check_variable = { BH3_ER_st_blue > 0 } } add_to_variable = { BH3_ER_st_bth = 0.10 } }
-	# 1103 黄色：黄染期间对主要/次要国家防御 +10%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1103 check_variable = { BH3_ER_st_yellow > 0 } } add_to_variable = { BH3_ER_st_def = 0.10 } }
 	# 1104 黑色：每次染色攻击 +3%，上限 +12%
 	if = {
 		limit = { has_country_flag = BH3_ER_own_st_1104 check_variable = { BH3_ER_st_stack > 0 } }
@@ -24,7 +16,7 @@ BH3_ER_st_recalc = {
 		clamp_variable = { var = st_t min = 0 max = 0.12 }
 		add_to_variable = { BH3_ER_st_atk = st_t }
 	}
-	# 1107 核心 I：每有 1 种颜色 → 攻 +5%、防/突破各 +2.5%
+	# 1107 核心 I：每有 1 种颜色 → 自身攻击 +5%
 	if = {
 		limit = { has_country_flag = BH3_ER_own_st_1107 }
 		set_temp_variable = { st_colors = 0 }
@@ -34,34 +26,14 @@ BH3_ER_st_recalc = {
 		set_temp_variable = { st_t = st_colors }
 		multiply_variable = { st_t = 0.05 }
 		add_to_variable = { BH3_ER_st_atk = st_t }
-		set_temp_variable = { st_t = st_colors }
-		multiply_variable = { st_t = 0.025 }
-		add_to_variable = { BH3_ER_st_def = st_t }
-		add_to_variable = { BH3_ER_st_bth = st_t }
 	}
-	# 1108 红+蓝：突破 +15%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1108 check_variable = { BH3_ER_st_red > 0 } check_variable = { BH3_ER_st_blue > 0 } } add_to_variable = { BH3_ER_st_bth = 0.15 } }
-	# 1109 红+黄：攻击 +10%、防御 +10%
-	if = {
-		limit = { has_country_flag = BH3_ER_own_st_1109 check_variable = { BH3_ER_st_red > 0 } check_variable = { BH3_ER_st_yellow > 0 } }
-		add_to_variable = { BH3_ER_st_atk = 0.10 }
-		add_to_variable = { BH3_ER_st_def = 0.10 }
-	}
-	# 1110 蓝+黄：防御 +15%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1110 check_variable = { BH3_ER_st_blue > 0 } check_variable = { BH3_ER_st_yellow > 0 } } add_to_variable = { BH3_ER_st_def = 0.15 } }
-	# 1112 红+蓝：突破再 +20%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1112 check_variable = { BH3_ER_st_red > 0 } check_variable = { BH3_ER_st_blue > 0 } } add_to_variable = { BH3_ER_st_bth = 0.20 } }
-	# 1113 蓝+黄：防御再 +20%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1113 check_variable = { BH3_ER_st_blue > 0 } check_variable = { BH3_ER_st_yellow > 0 } } add_to_variable = { BH3_ER_st_def = 0.20 } }
-	# 1114 红+黄：攻击再 +20%
-	if = { limit = { has_country_flag = BH3_ER_own_st_1114 check_variable = { BH3_ER_st_red > 0 } check_variable = { BH3_ER_st_yellow > 0 } } add_to_variable = { BH3_ER_st_atk = 0.20 } }
-
+	# 1109 红+黄：自身攻击 +5%
+	if = { limit = { has_country_flag = BH3_ER_own_st_1109 check_variable = { BH3_ER_st_red > 0 } check_variable = { BH3_ER_st_yellow > 0 } } add_to_variable = { BH3_ER_st_atk = 0.05 } }
 	clamp_variable = { var = BH3_ER_st_atk min = 0 max = 1.5 }
-	clamp_variable = { var = BH3_ER_st_def min = 0 max = 1.5 }
-	clamp_variable = { var = BH3_ER_st_bth min = 0 max = 1.5 }
 }
 
 BH3_ER_st_paint_red = {
+	save_global_event_target_as = BH3_ER_st_self
 	set_variable = { BH3_ER_st_red = BH3_ER_st_dur }
 	if = { limit = { has_country_flag = BH3_ER_own_st_1104 check_variable = { BH3_ER_st_stack < 4 } } add_to_variable = { BH3_ER_st_stack = 1 } }
 	if = {
@@ -69,7 +41,14 @@ BH3_ER_st_paint_red = {
 		add_political_power = 12
 		set_variable = { BH3_ER_st_pp_cd = 5 }
 	}
-	# 1111 核心 II：染色时已有其他颜色 → 5 天攻/防/突破 +20%
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbr days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbr days = 8 } }
+	}
+	# 1111 核心 II：染色时已有其他颜色 → 敌方攻/防/突破 -10%（5 天），我方攻击 +20%
 	if = {
 		limit = {
 			has_country_flag = BH3_ER_own_st_1111
@@ -78,12 +57,14 @@ BH3_ER_st_paint_red = {
 				check_variable = { BH3_ER_st_blue > 0 }
 			}
 		}
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbmix days = 5 } }
 		add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 	}
 	BH3_ER_st_recalc = yes
 }
 
 BH3_ER_st_paint_blue = {
+	save_global_event_target_as = BH3_ER_st_self
 	set_variable = { BH3_ER_st_blue = BH3_ER_st_dur }
 	if = { limit = { has_country_flag = BH3_ER_own_st_1104 check_variable = { BH3_ER_st_stack < 4 } } add_to_variable = { BH3_ER_st_stack = 1 } }
 	if = {
@@ -91,7 +72,14 @@ BH3_ER_st_paint_blue = {
 		add_political_power = 12
 		set_variable = { BH3_ER_st_pp_cd = 5 }
 	}
-	# 1111 核心 II：染色时已有其他颜色 → 5 天攻/防/突破 +20%
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbb days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbb days = 8 } }
+	}
+	# 1111 核心 II：染色时已有其他颜色 → 敌方攻/防/突破 -10%（5 天），我方攻击 +20%
 	if = {
 		limit = {
 			has_country_flag = BH3_ER_own_st_1111
@@ -100,12 +88,14 @@ BH3_ER_st_paint_blue = {
 				check_variable = { BH3_ER_st_yellow > 0 }
 			}
 		}
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbmix days = 5 } }
 		add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 	}
 	BH3_ER_st_recalc = yes
 }
 
 BH3_ER_st_paint_yellow = {
+	save_global_event_target_as = BH3_ER_st_self
 	set_variable = { BH3_ER_st_yellow = BH3_ER_st_dur }
 	if = { limit = { has_country_flag = BH3_ER_own_st_1104 check_variable = { BH3_ER_st_stack < 4 } } add_to_variable = { BH3_ER_st_stack = 1 } }
 	if = {
@@ -113,7 +103,14 @@ BH3_ER_st_paint_yellow = {
 		add_political_power = 12
 		set_variable = { BH3_ER_st_pp_cd = 5 }
 	}
-	# 1111 核心 II：染色时已有其他颜色 → 5 天攻/防/突破 +20%
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1106 }
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dby days = 13 } }
+	}
+	else = {
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dby days = 8 } }
+	}
+	# 1111 核心 II：染色时已有其他颜色 → 敌方攻/防/突破 -10%（5 天），我方攻击 +20%
 	if = {
 		limit = {
 			has_country_flag = BH3_ER_own_st_1111
@@ -122,12 +119,14 @@ BH3_ER_st_paint_yellow = {
 				check_variable = { BH3_ER_st_blue > 0 }
 			}
 		}
+		every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbmix days = 5 } }
 		add_timed_idea = { idea = BH3_ER_st_window days = 5 }
 	}
 	BH3_ER_st_recalc = yes
 }
 
 BH3_ER_st_daily = {
+	save_global_event_target_as = BH3_ER_st_self
 	set_variable = { BH3_ER_st_dur = 8 }
 	if = { limit = { has_country_flag = BH3_ER_own_st_1106 } add_to_variable = { BH3_ER_st_dur = 5 } }
 
@@ -151,6 +150,84 @@ BH3_ER_st_daily = {
 		limit = { has_country_flag = BH3_ER_own_st_1103 }
 		add_to_variable = { BH3_ER_st_p3 = 1 }
 		if = { limit = { check_variable = { BH3_ER_st_p3 > 4 } } set_variable = { BH3_ER_st_p3 = 0 } BH3_ER_st_paint_yellow = yes }
+	}
+
+	# 1107 核心 I：颜色数追加 debuff
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1107 }
+		set_temp_variable = { st_colors = 0 }
+		if = { limit = { check_variable = { BH3_ER_st_red > 0 } } add_to_variable = { st_colors = 1 } }
+		if = { limit = { check_variable = { BH3_ER_st_yellow > 0 } } add_to_variable = { st_colors = 1 } }
+		if = { limit = { check_variable = { BH3_ER_st_blue > 0 } } add_to_variable = { st_colors = 1 } }
+		if = { limit = { check_variable = { st_colors > 0 } }
+			if = {
+				limit = { has_country_flag = BH3_ER_own_st_1106 }
+				every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbmix days = 13 } }
+			}
+			else = {
+				every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbmix days = 8 } }
+			}
+		}
+		if = { limit = { check_variable = { st_colors > 1 } }
+			if = {
+				limit = { has_country_flag = BH3_ER_own_st_1106 }
+				every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbtotal days = 13 } }
+			}
+			else = {
+				every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbtotal days = 8 } }
+			}
+		}
+	}
+	# 1108 红+蓝：敌方防御/突破 -15%
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1108 check_variable = { BH3_ER_st_red > 0 } check_variable = { BH3_ER_st_blue > 0 } }
+		if = {
+			limit = { has_country_flag = BH3_ER_own_st_1106 }
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbrb days = 13 } }
+		}
+		else = {
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbrb days = 8 } }
+		}
+	}
+	# 1109 红+黄：敌方攻击/防御 -15%
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1109 check_variable = { BH3_ER_st_red > 0 } check_variable = { BH3_ER_st_yellow > 0 } }
+		if = {
+			limit = { has_country_flag = BH3_ER_own_st_1106 }
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbry days = 13 } }
+		}
+		else = {
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbry days = 8 } }
+		}
+	}
+	# 1110 蓝+黄：敌方攻击/突破 -15%
+	if = {
+		limit = { has_country_flag = BH3_ER_own_st_1110 check_variable = { BH3_ER_st_blue > 0 } check_variable = { BH3_ER_st_yellow > 0 } }
+		if = {
+			limit = { has_country_flag = BH3_ER_own_st_1106 }
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbyb days = 13 } }
+		}
+		else = {
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbyb days = 8 } }
+		}
+	}
+	# 1112/1113/1114：对应组合再 -20%（三防）
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = BH3_ER_own_st_1112
+				has_country_flag = BH3_ER_own_st_1113
+				has_country_flag = BH3_ER_own_st_1114
+			}
+			check_variable = { st_colors > 1 }
+		}
+		if = {
+			limit = { has_country_flag = BH3_ER_own_st_1106 }
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbtotal days = 13 } }
+		}
+		else = {
+			every_enemy_country = { add_timed_idea = { idea = BH3_ER_st_dbtotal days = 8 } }
+		}
 	}
 
 	BH3_ER_st_recalc = yes

@@ -159,8 +159,6 @@ BH3_ER_init_run = {
 	set_variable = { BH3_ER_st_p2 = 0 }
 	set_variable = { BH3_ER_st_p3 = 0 }
 	set_variable = { BH3_ER_st_atk = 0 }
-	set_variable = { BH3_ER_st_def = 0 }
-	set_variable = { BH3_ER_st_bth = 0 }
 	set_variable = { BH3_ER_rv_coin = 0 }
 	set_variable = { BH3_ER_rv_boost = 1.0 }
 	set_variable = { BH3_ER_rv_stack = 0 }
