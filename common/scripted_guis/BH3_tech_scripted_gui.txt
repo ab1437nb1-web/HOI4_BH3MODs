@@ -341,7 +341,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 1201 }
+						check_variable = { BH3_ER_c1 > 1200 }
 						check_variable = { BH3_ER_c1 < 1215 }
 					}
 					AND = {
@@ -354,7 +354,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 1201 }
+						check_variable = { BH3_ER_c2 > 1200 }
 						check_variable = { BH3_ER_c2 < 1215 }
 					}
 					AND = {
@@ -367,7 +367,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 1201 }
+						check_variable = { BH3_ER_c3 > 1200 }
 						check_variable = { BH3_ER_c3 < 1215 }
 					}
 					AND = {
@@ -380,7 +380,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 1101 }
+						check_variable = { BH3_ER_c1 > 1100 }
 						check_variable = { BH3_ER_c1 < 1115 }
 					}
 					AND = {
@@ -393,7 +393,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 1101 }
+						check_variable = { BH3_ER_c2 > 1100 }
 						check_variable = { BH3_ER_c2 < 1115 }
 					}
 					AND = {
@@ -406,7 +406,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 1101 }
+						check_variable = { BH3_ER_c3 > 1100 }
 						check_variable = { BH3_ER_c3 < 1115 }
 					}
 					AND = {
@@ -419,7 +419,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 1001 }
+						check_variable = { BH3_ER_c1 > 1000 }
 						check_variable = { BH3_ER_c1 < 1015 }
 					}
 					AND = {
@@ -432,7 +432,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 1001 }
+						check_variable = { BH3_ER_c2 > 1000 }
 						check_variable = { BH3_ER_c2 < 1015 }
 					}
 					AND = {
@@ -445,7 +445,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 1001 }
+						check_variable = { BH3_ER_c3 > 1000 }
 						check_variable = { BH3_ER_c3 < 1015 }
 					}
 					AND = {
@@ -458,7 +458,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 901 }
+						check_variable = { BH3_ER_c1 > 900 }
 						check_variable = { BH3_ER_c1 < 915 }
 					}
 					AND = {
@@ -471,7 +471,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 901 }
+						check_variable = { BH3_ER_c2 > 900 }
 						check_variable = { BH3_ER_c2 < 915 }
 					}
 					AND = {
@@ -484,7 +484,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 901 }
+						check_variable = { BH3_ER_c3 > 900 }
 						check_variable = { BH3_ER_c3 < 915 }
 					}
 					AND = {
@@ -497,7 +497,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 801 }
+						check_variable = { BH3_ER_c1 > 800 }
 						check_variable = { BH3_ER_c1 < 815 }
 					}
 					AND = {
@@ -510,7 +510,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 801 }
+						check_variable = { BH3_ER_c2 > 800 }
 						check_variable = { BH3_ER_c2 < 815 }
 					}
 					AND = {
@@ -523,7 +523,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 801 }
+						check_variable = { BH3_ER_c3 > 800 }
 						check_variable = { BH3_ER_c3 < 815 }
 					}
 					AND = {
@@ -536,7 +536,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 701 }
+						check_variable = { BH3_ER_c1 > 700 }
 						check_variable = { BH3_ER_c1 < 715 }
 					}
 					AND = {
@@ -549,7 +549,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 701 }
+						check_variable = { BH3_ER_c2 > 700 }
 						check_variable = { BH3_ER_c2 < 715 }
 					}
 					AND = {
@@ -562,7 +562,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 701 }
+						check_variable = { BH3_ER_c3 > 700 }
 						check_variable = { BH3_ER_c3 < 715 }
 					}
 					AND = {
@@ -575,7 +575,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 601 }
+						check_variable = { BH3_ER_c1 > 600 }
 						check_variable = { BH3_ER_c1 < 615 }
 					}
 					AND = {
@@ -588,7 +588,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 601 }
+						check_variable = { BH3_ER_c2 > 600 }
 						check_variable = { BH3_ER_c2 < 615 }
 					}
 					AND = {
@@ -601,7 +601,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 601 }
+						check_variable = { BH3_ER_c3 > 600 }
 						check_variable = { BH3_ER_c3 < 615 }
 					}
 					AND = {
@@ -614,7 +614,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 501 }
+						check_variable = { BH3_ER_c1 > 500 }
 						check_variable = { BH3_ER_c1 < 515 }
 					}
 					AND = {
@@ -627,7 +627,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 501 }
+						check_variable = { BH3_ER_c2 > 500 }
 						check_variable = { BH3_ER_c2 < 515 }
 					}
 					AND = {
@@ -640,7 +640,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 501 }
+						check_variable = { BH3_ER_c3 > 500 }
 						check_variable = { BH3_ER_c3 < 515 }
 					}
 					AND = {
@@ -653,7 +653,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 401 }
+						check_variable = { BH3_ER_c1 > 400 }
 						check_variable = { BH3_ER_c1 < 415 }
 					}
 					AND = {
@@ -666,7 +666,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 401 }
+						check_variable = { BH3_ER_c2 > 400 }
 						check_variable = { BH3_ER_c2 < 415 }
 					}
 					AND = {
@@ -679,7 +679,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 401 }
+						check_variable = { BH3_ER_c3 > 400 }
 						check_variable = { BH3_ER_c3 < 415 }
 					}
 					AND = {
@@ -692,7 +692,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 301 }
+						check_variable = { BH3_ER_c1 > 300 }
 						check_variable = { BH3_ER_c1 < 315 }
 					}
 					AND = {
@@ -705,7 +705,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 301 }
+						check_variable = { BH3_ER_c2 > 300 }
 						check_variable = { BH3_ER_c2 < 315 }
 					}
 					AND = {
@@ -718,7 +718,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 301 }
+						check_variable = { BH3_ER_c3 > 300 }
 						check_variable = { BH3_ER_c3 < 315 }
 					}
 					AND = {
@@ -735,7 +735,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 101 }
+						check_variable = { BH3_ER_c1 > 100 }
 						check_variable = { BH3_ER_c1 < 115 }
 					}
 					AND = {
@@ -748,7 +748,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 201 }
+						check_variable = { BH3_ER_c1 > 200 }
 						check_variable = { BH3_ER_c1 < 215 }
 					}
 					AND = {
@@ -761,7 +761,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 301 }
+						check_variable = { BH3_ER_c1 > 300 }
 						check_variable = { BH3_ER_c1 < 315 }
 					}
 					AND = {
@@ -774,7 +774,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 401 }
+						check_variable = { BH3_ER_c1 > 400 }
 						check_variable = { BH3_ER_c1 < 415 }
 					}
 					AND = {
@@ -787,7 +787,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 501 }
+						check_variable = { BH3_ER_c1 > 500 }
 						check_variable = { BH3_ER_c1 < 515 }
 					}
 					AND = {
@@ -800,7 +800,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 601 }
+						check_variable = { BH3_ER_c1 > 600 }
 						check_variable = { BH3_ER_c1 < 615 }
 					}
 					AND = {
@@ -813,7 +813,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 701 }
+						check_variable = { BH3_ER_c1 > 700 }
 						check_variable = { BH3_ER_c1 < 715 }
 					}
 					AND = {
@@ -826,7 +826,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 801 }
+						check_variable = { BH3_ER_c1 > 800 }
 						check_variable = { BH3_ER_c1 < 815 }
 					}
 					AND = {
@@ -839,7 +839,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 901 }
+						check_variable = { BH3_ER_c1 > 900 }
 						check_variable = { BH3_ER_c1 < 915 }
 					}
 					AND = {
@@ -852,7 +852,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 1001 }
+						check_variable = { BH3_ER_c1 > 1000 }
 						check_variable = { BH3_ER_c1 < 1015 }
 					}
 					AND = {
@@ -865,7 +865,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 1101 }
+						check_variable = { BH3_ER_c1 > 1100 }
 						check_variable = { BH3_ER_c1 < 1115 }
 					}
 					AND = {
@@ -878,7 +878,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 1201 }
+						check_variable = { BH3_ER_c1 > 1200 }
 						check_variable = { BH3_ER_c1 < 1215 }
 					}
 					AND = {
@@ -891,7 +891,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 101 }
+						check_variable = { BH3_ER_c2 > 100 }
 						check_variable = { BH3_ER_c2 < 115 }
 					}
 					AND = {
@@ -904,7 +904,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 201 }
+						check_variable = { BH3_ER_c2 > 200 }
 						check_variable = { BH3_ER_c2 < 215 }
 					}
 					AND = {
@@ -917,7 +917,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 301 }
+						check_variable = { BH3_ER_c2 > 300 }
 						check_variable = { BH3_ER_c2 < 315 }
 					}
 					AND = {
@@ -930,7 +930,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 401 }
+						check_variable = { BH3_ER_c2 > 400 }
 						check_variable = { BH3_ER_c2 < 415 }
 					}
 					AND = {
@@ -943,7 +943,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 501 }
+						check_variable = { BH3_ER_c2 > 500 }
 						check_variable = { BH3_ER_c2 < 515 }
 					}
 					AND = {
@@ -956,7 +956,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 601 }
+						check_variable = { BH3_ER_c2 > 600 }
 						check_variable = { BH3_ER_c2 < 615 }
 					}
 					AND = {
@@ -969,7 +969,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 701 }
+						check_variable = { BH3_ER_c2 > 700 }
 						check_variable = { BH3_ER_c2 < 715 }
 					}
 					AND = {
@@ -982,7 +982,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 801 }
+						check_variable = { BH3_ER_c2 > 800 }
 						check_variable = { BH3_ER_c2 < 815 }
 					}
 					AND = {
@@ -995,7 +995,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 901 }
+						check_variable = { BH3_ER_c2 > 900 }
 						check_variable = { BH3_ER_c2 < 915 }
 					}
 					AND = {
@@ -1008,7 +1008,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 1001 }
+						check_variable = { BH3_ER_c2 > 1000 }
 						check_variable = { BH3_ER_c2 < 1015 }
 					}
 					AND = {
@@ -1021,7 +1021,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 1101 }
+						check_variable = { BH3_ER_c2 > 1100 }
 						check_variable = { BH3_ER_c2 < 1115 }
 					}
 					AND = {
@@ -1034,7 +1034,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 1201 }
+						check_variable = { BH3_ER_c2 > 1200 }
 						check_variable = { BH3_ER_c2 < 1215 }
 					}
 					AND = {
@@ -1047,7 +1047,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 101 }
+						check_variable = { BH3_ER_c3 > 100 }
 						check_variable = { BH3_ER_c3 < 115 }
 					}
 					AND = {
@@ -1060,7 +1060,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 201 }
+						check_variable = { BH3_ER_c3 > 200 }
 						check_variable = { BH3_ER_c3 < 215 }
 					}
 					AND = {
@@ -1073,7 +1073,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 301 }
+						check_variable = { BH3_ER_c3 > 300 }
 						check_variable = { BH3_ER_c3 < 315 }
 					}
 					AND = {
@@ -1086,7 +1086,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 401 }
+						check_variable = { BH3_ER_c3 > 400 }
 						check_variable = { BH3_ER_c3 < 415 }
 					}
 					AND = {
@@ -1099,7 +1099,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 501 }
+						check_variable = { BH3_ER_c3 > 500 }
 						check_variable = { BH3_ER_c3 < 515 }
 					}
 					AND = {
@@ -1112,7 +1112,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 601 }
+						check_variable = { BH3_ER_c3 > 600 }
 						check_variable = { BH3_ER_c3 < 615 }
 					}
 					AND = {
@@ -1125,7 +1125,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 701 }
+						check_variable = { BH3_ER_c3 > 700 }
 						check_variable = { BH3_ER_c3 < 715 }
 					}
 					AND = {
@@ -1138,7 +1138,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 801 }
+						check_variable = { BH3_ER_c3 > 800 }
 						check_variable = { BH3_ER_c3 < 815 }
 					}
 					AND = {
@@ -1151,7 +1151,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 901 }
+						check_variable = { BH3_ER_c3 > 900 }
 						check_variable = { BH3_ER_c3 < 915 }
 					}
 					AND = {
@@ -1164,7 +1164,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 1001 }
+						check_variable = { BH3_ER_c3 > 1000 }
 						check_variable = { BH3_ER_c3 < 1015 }
 					}
 					AND = {
@@ -1177,7 +1177,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 1101 }
+						check_variable = { BH3_ER_c3 > 1100 }
 						check_variable = { BH3_ER_c3 < 1115 }
 					}
 					AND = {
@@ -1190,7 +1190,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 1201 }
+						check_variable = { BH3_ER_c3 > 1200 }
 						check_variable = { BH3_ER_c3 < 1215 }
 					}
 					AND = {
@@ -1203,7 +1203,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 101 }
+						check_variable = { BH3_ER_c1 > 100 }
 						check_variable = { BH3_ER_c1 < 115 }
 					}
 					AND = {
@@ -1216,7 +1216,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 101 }
+						check_variable = { BH3_ER_c2 > 100 }
 						check_variable = { BH3_ER_c2 < 115 }
 					}
 					AND = {
@@ -1229,7 +1229,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 101 }
+						check_variable = { BH3_ER_c3 > 100 }
 						check_variable = { BH3_ER_c3 < 115 }
 					}
 					AND = {
@@ -1242,7 +1242,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c1 > 201 }
+						check_variable = { BH3_ER_c1 > 200 }
 						check_variable = { BH3_ER_c1 < 215 }
 					}
 					AND = {
@@ -1259,7 +1259,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c2 > 201 }
+						check_variable = { BH3_ER_c2 > 200 }
 						check_variable = { BH3_ER_c2 < 215 }
 					}
 					AND = {
@@ -1276,7 +1276,7 @@ scripted_gui = {
 				OR = {
 					AND = {
 						check_variable = { BH3_ER_shop_mode = 1 }
-						check_variable = { BH3_ER_c3 > 201 }
+						check_variable = { BH3_ER_c3 > 200 }
 						check_variable = { BH3_ER_c3 < 215 }
 					}
 					AND = {
