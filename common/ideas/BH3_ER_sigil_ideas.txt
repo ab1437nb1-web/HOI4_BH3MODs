@@ -11,16 +11,6 @@ ideas = {
 			}
 		}
 
-		# 爱憎无束
-		BH3_ER_sigil_a_3 = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = BH3_ER_series_ds
-			modifier = {
-				army_attack_factor = 0.30
-			}
-		}
-
 		# 沉金如梦
 		BH3_ER_sigil_a_4 = {
 			allowed = { always = no }

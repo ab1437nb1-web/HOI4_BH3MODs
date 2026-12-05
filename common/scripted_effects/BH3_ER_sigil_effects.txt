@@ -6,6 +6,7 @@ BH3_ER_sigil_init = {
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge } } set_variable = { BH3_ER_sigil_charge = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_cd } } set_variable = { BH3_ER_sigil_cd = 0 } }
 	if = { limit = { NOT = { has_variable = BH3_ER_sigil_charge_cd_2 } } set_variable = { BH3_ER_sigil_charge_cd_2 = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_ER_sigil3_force_days } } set_variable = { BH3_ER_sigil3_force_days = 0 } }
 	set_variable = { BH3_ER_sigil_tmp = 0 }
 }
 
@@ -13,6 +14,7 @@ BH3_ER_sigil_run_reset = {
 	set_variable = { BH3_ER_sigil_charge = 0 }
 	set_variable = { BH3_ER_sigil_cd = 0 }
 	set_variable = { BH3_ER_sigil_charge_cd_2 = 0 }
+	set_variable = { BH3_ER_sigil3_force_days = 0 }
 }
 
 BH3_ER_sigil_equip = {
@@ -44,9 +46,14 @@ BH3_ER_sigil_charge_tick = {
 		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
 	}
 	# 2 其将铭记：由 BH3_ER_sigil_on_ult 在必杀技触发时充能，不随时间充能
+	# 3 爱憎无束：仅在战时随时间充能（+20/天）
+	else_if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 3 } }
+		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
+	}
 	# 其余 4★：暂沿用随时间充能，待逐件改造
 	else_if = {
-		limit = { check_variable = { BH3_ER_sigil_2 > 2 } }
+		limit = { check_variable = { BH3_ER_sigil_2 > 3 } }
 		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
 		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
 	}
@@ -66,6 +73,12 @@ BH3_ER_sigil_daily = {
 	BH3_ER_sigil_init = yes
 	if = { limit = { check_variable = { BH3_ER_sigil_cd > 0 } } subtract_from_variable = { BH3_ER_sigil_cd = 1 } }
 	if = { limit = { check_variable = { BH3_ER_sigil_charge_cd_2 > 0 } } subtract_from_variable = { BH3_ER_sigil_charge_cd_2 = 1 } }
+	# 3 爱憎无束：强制稳定度/战争支持度 100% 的剩余天数
+	if = { limit = { check_variable = { BH3_ER_sigil3_force_days > 0 } }
+		if = { limit = { has_stability < 1 } set_stability = 100 }
+		if = { limit = { has_war_support < 1 } set_war_support = 100 }
+		subtract_from_variable = { BH3_ER_sigil3_force_days = 1 }
+	}
 	if = {
 		limit = {
 			check_variable = { BH3_ER_sigil_2 > 0 }
