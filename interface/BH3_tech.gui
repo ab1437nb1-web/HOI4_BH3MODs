@@ -2096,8 +2096,8 @@ guiTypes = {
 			format = center
 			alwaystransparent = yes
 		}
-	}
-		instantTextBoxType = {
+	
+	instantTextBoxType = {
 			name = "BH3_ER_slot_1_shop_name"
 			position = { x = 560 y = 455 }
 			font = "hoi_16mbs"
@@ -2180,5 +2180,7 @@ guiTypes = {
 			buttonText = "BH3_ER_shop_close_btn_text"
 			buttonFont = "hoi_16mbs"
 		}
+}
+	
 	# __BH3_ER_MENU_END__
 }
