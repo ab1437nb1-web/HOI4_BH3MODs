@@ -33,7 +33,7 @@
 
 | ID | 名称 | 稀有度 | 系列 | 被动 | 主动技能（600 充能，10 天） |
 |---|---|---|---|---|---|
-| 1 | 无限之理 | 4★ | 无限 | 无（不引入升级系统） | army_defence_factor +20%，army_org_factor +10% |
+| 1 | 无限之理 | 4★ | 无限 | 无 | production_lack_of_resource_penalty_factor -100%（10 天） |
 | 2 | 其将铭记 | 4★ | 救世 | 无（不引入升级系统） | army_breakthrough_factor +30% |
 | 3 | 爱憎无束 | 4★ | 戒律 | 无（不引入升级系统） | army_attack_factor +30% |
 | 4 | 沉金如梦 | 4★ | 黄金 | 无（不引入升级系统） | army_attack_factor +25%，army_defence_factor +15% |
@@ -54,11 +54,12 @@
 |---|---|
 | 装备槽位 | 槽二 |
 | 主动 idea | BH3_ER_sigil_a_1 |
-| 主动效果 | army_defence_factor +20%，army_org_factor +10% |
+| 主动效果 | production_lack_of_resource_penalty_factor -100% |
 | 持续时间 | 10 天 |
 | 充能消耗 | 600 |
 | 冷却 | 30 天 |
-| 备注 | 原作生命流失/召唤物/时空锁定等无法直接映射，按 HOI4 国家修正近似 |
+| 充能方式 | 随时间充能：战时 +20/天，和平 +5/天 |
+| 备注 | 无限系列为资源体系，故主动改为“生产资源惩罚 -100%”，契合其刻印的资源相关效果 |
 
 #### 2. 其将铭记（4★ · 救世）
 
@@ -214,3 +215,9 @@
 - 4★ 主动技能使用国家级 10 天 modifier，无法还原原作的“生命流失/召唤物/时空锁定/全场伤害”等战斗内效果
 - 2 槽装备通过决议面板操作，尚未接入 ER 主界面的独立追忆之证 UI
 - 充能来源目前统一为每日累积（战时 20/和平 5），原作每个 4★ 的差异化充能方式尚未实现
+
+### 2026-12-06 追忆之证逐件调整：1 无限之理
+
+- 充能：延续随时间充能的设计（战时 +20/天，和平 +5/天）
+- 主动效果由 army_defence_factor +20% / army_org_factor +10% 改为 **production_lack_of_resource_penalty_factor -100%（10 天）**
+- idea：BH3_ER_sigil_a_1

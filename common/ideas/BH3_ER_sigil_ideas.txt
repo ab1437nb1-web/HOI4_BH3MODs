@@ -7,8 +7,7 @@ ideas = {
 			removal_cost = -1
 			picture = BH3_ER_series_if
 			modifier = {
-				army_defence_factor = 0.20
-				army_org_factor = 0.10
+				production_lack_of_resource_penalty_factor = -1.0
 			}
 		}
 

@@ -36,6 +36,22 @@ BH3_ER_sigil_unequip_2 = {
 	if = { limit = { check_variable = { BH3_ER_sigil_2 > 0 } } set_variable = { BH3_ER_sigil_2 = 0 } }
 }
 
+# 每个 4★ 的充能方式各不相同：按槽二追忆之证 ID 分派
+BH3_ER_sigil_charge_tick = {
+	# 1 无限之理：随时间充能（战时 +20/天，和平 +5/天）
+	if = {
+		limit = { check_variable = { BH3_ER_sigil_2 = 1 } }
+		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
+		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
+	}
+	# 其他 4★：暂沿用随时间充能，待逐件改造
+	else_if = {
+		limit = { check_variable = { BH3_ER_sigil_2 > 1 } }
+		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
+		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
+	}
+}
+
 BH3_ER_sigil_daily = {
 	BH3_ER_sigil_init = yes
 	if = { limit = { check_variable = { BH3_ER_sigil_cd > 0 } } subtract_from_variable = { BH3_ER_sigil_cd = 1 } }
@@ -44,8 +60,7 @@ BH3_ER_sigil_daily = {
 			check_variable = { BH3_ER_sigil_2 > 0 }
 			check_variable = { BH3_ER_floor > 0 }
 		}
-		if = { limit = { has_war = yes } add_to_variable = { BH3_ER_sigil_charge = 20 } }
-		else = { add_to_variable = { BH3_ER_sigil_charge = 5 } }
+		BH3_ER_sigil_charge_tick = yes
 		if = { limit = { check_variable = { BH3_ER_sigil_charge > 600 } } set_variable = { BH3_ER_sigil_charge = 600 } }
 	}
 }
