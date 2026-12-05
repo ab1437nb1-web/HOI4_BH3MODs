@@ -27,6 +27,7 @@
 | common/decisions/BH3_ER_sigil_decisions.txt | 装备/卸下/释放技能决议 |
 | common/decisions/categories/BH3_ER_categories.txt | BH3_ER_sigil_group 分类 |
 | common/dynamic_modifiers/BH3_ER_sigil_modifiers.txt | 追忆之证专用州定向动态修正（沉金如梦等） |
+| common/operations/BH3_ER_sigil_operations.txt | 追忆之证特殊间谍行动（空，如一树娑罗） |
 | common/scripted_effects/BH3_ER_floor_effects.txt | BH3_ER_init_run 中调用 sigil 初始化与每局重置 |
 | common/on_actions/BH3_ER_on_actions.txt | on_daily 调用 BH3_ER_sigil_daily |
 
@@ -40,7 +41,7 @@
 | 4 | 沉金如梦 | 4★ | 黄金 | 无 | 地图选择目标州（state_target）：我方地区攻/防/突破 +15%/+15%/+10%，敌方同州 -15%/-15%/-10%（PP<1000 或和平移除） |
 | 5 | 坠入往昔的流光 | 4★ | 螺旋 | 无 | 发放 1 张随机科技的 2 年超前研究卡（add_tech_bonus，ahead_reduction=2） |
 | 6 | 故友的遗赠 | 4★ | 鏖灭 | 无 | 10 天核心领土攻/防 +50%，并一次性 -25 稳定度；流亡时改为攻/防 +50% 且不扣稳定度 |
-| 7 | 空，如一树娑罗 | 4★ | 天慧 | 无（不引入升级系统） | army_speed_factor +20%，army_attack_factor +15% |
+| 7 | 空，如一树娑罗 | 4★ | 天慧 | 无 | 解锁特殊间谍行动「废墟回响」：目标每州 -1 基建/-1 民工/-1 军工，需目标情报网 >50% |
 | 8 | 月见绯 | 4★ | 刹那 | 无（不引入升级系统） | army_speed_factor +30%，army_breakthrough_factor +20% |
 | 9 | 长天，易望难及 | 4★ | 旭光 | 无（不引入升级系统） | army_attack_factor +25% |
 | 10 | 孤月难明的空 | 4★ | 繁星 | 无（不引入升级系统） | army_attack_factor +20%，army_defence_factor +10% |
@@ -132,12 +133,14 @@
 | 项 | 内容 |
 |---|---|
 | 装备槽位 | 槽二 |
-| 主动 idea | BH3_ER_sigil_a_7 |
-| 主动效果 | army_speed_factor +20%，army_attack_factor +15% |
-| 持续时间 | 10 天 |
+| 充能方式 | 需已建立情报机构；每天 +10，每完成 1 级情报机构升级额外 +1（满级 +40/天） |
+| 主动效果 | 解锁特殊间谍行动「废墟回响」（BH3_ER_sigil7_operation）：释放后设置 BH3_ER_sigil7_unlocked |
+| 间谍行动条件 | 目标情报网强度 >50%（network_strength = 50） |
+| 间谍行动效果 | 目标国家每个州移除 1 级基建、1 个民用工厂、1 个军用工厂 |
+| 持续时间 | 解锁持续到本局结束（每局重置） |
 | 充能消耗 | 600 |
 | 冷却 | 30 天 |
-| 备注 | 原作生命流失/召唤物/时空锁定等无法直接映射，按 HOI4 国家修正近似 |
+| 备注 | 行动消耗 1 名特工，60 天；成功移除建筑；大成功重复一次移除 |
 
 #### 8. 月见绯（4★ · 刹那）
 
@@ -282,3 +285,13 @@
 - 主动（常规）：add_timed_idea BH3_ER_sigil6_core（核心领土攻/防 +50%，10 天）+ add_stability -25
 - 主动（流亡）：add_timed_idea BH3_ER_sigil6_exile（攻/防 +50%，10 天），不扣稳定度
 - 移除 active idea BH3_ER_sigil_a_6
+
+### 2026-12-06 追忆之证逐件调整：7 空，如一树娑罗
+
+- 充能：has_intelligence_agency 时才充能；基础 +10/天；agency_upgrade_number 每 1 级 +1，最多 +30（满级合计 +40/天）
+- 主动：释放后设置 BH3_ER_sigil7_unlocked，解锁特殊间谍行动 BH3_ER_sigil7_operation
+- 行动：network_strength = 50；outcome_execute 对 FROM（目标国）every_owned_state 执行 remove_building：
+  - infrastructure -1
+  - industrial_complex（民工）-1
+  - arms_factory（军工）-1
+- 移除 active idea BH3_ER_sigil_a_7；新增 common/operations/BH3_ER_sigil_operations.txt 与对应本地化

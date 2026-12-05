@@ -11,17 +11,6 @@ ideas = {
 			}
 		}
 
-		# 空，如一树娑罗
-		BH3_ER_sigil_a_7 = {
-			allowed = { always = no }
-			removal_cost = -1
-			picture = BH3_ER_series_bd
-			modifier = {
-				army_speed_factor = 0.20
-				army_attack_factor = 0.15
-			}
-		}
-
 		# 月见绯
 		BH3_ER_sigil_a_8 = {
 			allowed = { always = no }

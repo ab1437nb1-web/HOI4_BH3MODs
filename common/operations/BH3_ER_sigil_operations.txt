@@ -1,0 +1,83 @@
+### 追忆之证·空，如一树娑罗：特殊间谍行动（2026-12-06）
+### 解锁条件：装备槽二为 7 号并释放主动技能（BH3_ER_sigil7_unlocked）
+### 可用条件：目标情报网强度 > 50%
+### 效果：目标国家每个州移除 1 级基建、1 个民工、1 个军工
+
+BH3_ER_sigil7_operation = {
+	icon = GFX_operations_targeted_sabotage
+	map_icon = GFX_operations_targeted_sabotage_map
+	name = BH3_ER_sigil7_operation
+	desc = BH3_ER_sigil7_operation_desc
+	priority = 20
+
+	days = 60
+	network_strength = 50
+	operatives = 1
+
+	visible = {
+		has_country_flag = BH3_ER_sigil7_unlocked
+	}
+
+	available = { always = yes }
+
+	equipment = { }
+
+	risk_chance = 0.15
+	experience = 2
+
+	outcome_execute = {
+		FROM = {
+			every_owned_state = {
+				remove_building = { type = infrastructure level = 1 }
+				remove_building = { type = industrial_complex level = 1 }
+				remove_building = { type = arms_factory level = 1 }
+			}
+		}
+	}
+
+	outcome_extra_execute = {
+		FROM = {
+			every_owned_state = {
+				remove_building = { type = infrastructure level = 1 }
+				remove_building = { type = industrial_complex level = 1 }
+				remove_building = { type = arms_factory level = 1 }
+			}
+		}
+	}
+
+	outcome_potential = {
+		custom_effect_tooltip = BH3_ER_sigil7_operation_tt
+	}
+
+	phases = { # infiltration
+		infiltration_border = { base = 25 }
+		infiltration_submarine = { base = 25 }
+		infiltration_paradrop = {
+			base = 25
+			modifier = {
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+				factor = 0
+			}
+		}
+		infiltration_diplomatic = {
+			base = 25
+			modifier = {
+				factor = 20
+				ROOT = { has_war = no }
+				FROM = { has_war = no }
+			}
+		}
+	}
+	phases = { # exfiltration
+		exfiltration_air_pickup = {
+			base = 15
+			modifier = {
+				ROOT = { has_equipment = { transport_plane_equipment < 1 } }
+				factor = 0
+			}
+		}
+		exfiltration_border = { base = 30 }
+		exfiltration_go_to_ground = { base = 30 }
+		exfiltration_submarine_pickup = { base = 25 }
+	}
+}
