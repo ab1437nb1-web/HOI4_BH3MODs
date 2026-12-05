@@ -1461,3 +1461,5 @@ With 1/2/3 VIP stacks, trigger a 5-day production windfall every 15/10/5 days.
  BH3_ER_sigil_equip_12_desc:0 "Equip into slot II (4-star/5-star slot)."
  BH3_ER_sigil_a_12:0 "Awakening from a Dream (Active)"
  BH3_ER_sigil_a_12_desc:0 "10-day buff granted by this sigil active skill."
+ BH3_ER_sigil4_select:0 "Golden Dream: Select Target State"
+ BH3_ER_sigil4_select_desc:0 "Spend 600 charge and pick a state on the map: gain regional attack/defence/breakthrough bonuses there, while the state owner suffers regional penalties. Requires war and 1000+ political power; removed if PP drops below 1000 or peace returns."

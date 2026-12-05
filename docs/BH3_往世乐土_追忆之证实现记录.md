@@ -37,7 +37,7 @@
 | 1 | 无限之理 | 4★ | 无限 | 无 | production_lack_of_resource_penalty_factor -100%（10 天） |
 | 2 | 其将铭记 | 4★ | 救世 | 无 | 对所有敌方单位造成 50% 伤害（BH3_UD mode 4，组织/兵力各 50%） |
 | 3 | 爱憎无束 | 4★ | 戒律 | 无 | 稳定度/战争支持度低于 100% 时强制拉满 100%，持续 30 天 |
-| 4 | 沉金如梦 | 4★ | 黄金 | 无 | 随机敌方州：我方地区攻/防/突破 +15%/+15%/+10%，敌方同州 -15%/-15%/-10%（PP<1000 或和平移除） |
+| 4 | 沉金如梦 | 4★ | 黄金 | 无 | 地图选择目标州（state_target）：我方地区攻/防/突破 +15%/+15%/+10%，敌方同州 -15%/-15%/-10%（PP<1000 或和平移除） |
 | 5 | 坠入往昔的流光 | 4★ | 螺旋 | 无（不引入升级系统） | army_attack_factor +25%，army_breakthrough_factor +20% |
 | 6 | 故友的遗赠 | 4★ | 鏖灭 | 无（不引入升级系统） | army_org_factor +25%，army_defence_factor +15% |
 | 7 | 空，如一树娑罗 | 4★ | 天慧 | 无（不引入升级系统） | army_speed_factor +20%，army_attack_factor +15% |
@@ -93,7 +93,8 @@
 |---|---|
 | 装备槽位 | 槽二 |
 | 充能方式 | 每天 +10；政治点 >1000 时再 +10（合计 +20/天） |
-| 主动效果 | 战争中选择一个随机敌方州（随机敌国 × 随机自有州），添加州定向动态修正：<br>· BH3_ER_sigil4_our：我方在该州 army_attack_factor +15%、army_defence_factor +15%、breakthrough_factor +10%<br>· BH3_ER_sigil4_enemy：敌方在该州 army_attack_factor -15%、army_defence_factor -15%、breakthrough_factor -10% |
+| 主动效果 | 通过地图目标选择决议选择一个州（state_target / on_map_mode=map_only，参考神之键伊甸之星/犹大的誓约写法），添加州定向动态修正：<br>· BH3_ER_sigil4_our：我方在该州 army_attack_factor +15%、army_defence_factor +15%、breakthrough_factor +10%<br>· BH3_ER_sigil4_enemy：该州所有者在该州 army_attack_factor -15%、army_defence_factor -15%、breakthrough_factor -10% |
+| 使用条件 | 战争状态、政治点 ≥1000；目标州需非我方所有，且由我方控制或由交战敌方控制 |
 | 维持条件 | 政治点 ≥1000 且处于战争；每日检查，不满足则移除两修正 |
 | 实现变量 | BH3_ER_sigil4_active |
 | 持续时间 | 持续至政治点 <1000 或和平 |
@@ -249,3 +250,14 @@
   - BH3_ER_sigil4_enemy（scope = 该州所有者）：地区攻/防/突破 -15%/-15%/-10%
 - 维持：每日检查，政治点 <1000 或和平则从所有州移除并置 BH3_ER_sigil4_active = 0
 - 移除 active idea BH3_ER_sigil_a_4
+
+### 2026-12-06 追忆之证逐件调整：4 沉金如梦（改地图选点）
+
+- 改为与神之键【伊甸之星】/【犹大的誓约】相同的交互：决议带 state_target = yes 与 on_map_mode = map_only，点击后在地图上选择目标州
+- 通用“释放追忆之证技能”决议对 4 号隐藏，避免随机释放
+- 新增 BH3_ER_sigil4_select 决议：
+  - 可见：乐土局内、槽二为 4、充能 ≥600、冷却 0
+  - 可用：战时、政治点 ≥1000
+  - 目标限制：非我方所有，且由我方控制或由交战敌方控制
+  - 效果：在所选州添加 BH3_ER_sigil4_our（scope=ROOT）与 BH3_ER_sigil4_enemy（scope=该州所有者），消耗 600 充能并进入 30 天冷却
+- 不再随机选择州

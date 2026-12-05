@@ -243,9 +243,50 @@ BH3_ER_sigil_group = {
 			check_variable = { BH3_ER_sigil_2 > 0 }
 			check_variable = { BH3_ER_sigil_charge > 599 }
 			check_variable = { BH3_ER_sigil_cd = 0 }
+			NOT = { check_variable = { BH3_ER_sigil_2 = 4 } }
 		}
 		available = { always = yes }
 		complete_effect = { BH3_ER_sigil_active_fire = yes }
+		ai_will_do = { factor = 0 }
+	}
+
+	# 4 沉金如梦：地图选择目标州（参考神之键“伊甸之星/犹大的誓约”的 state_target 写法）
+	BH3_ER_sigil4_select = {
+		icon = GFX_BH3_ER_icon_small
+		cost = 0
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BH3_ElysianRealm_unlocked
+			check_variable = { BH3_ER_floor > 0 }
+			check_variable = { BH3_ER_sigil_2 = 4 }
+			check_variable = { BH3_ER_sigil_charge > 599 }
+			check_variable = { BH3_ER_sigil_cd = 0 }
+		}
+		available = {
+			has_war = yes
+			has_political_power > 999
+		}
+		days_re_enable = 30
+		state_target = yes
+		on_map_mode = map_only
+		target_trigger = {
+			FROM = {
+				NOT = { is_owned_by = ROOT }
+				OR = {
+					is_controlled_by = ROOT
+					controller = { has_war_with = ROOT }
+				}
+			}
+		}
+		complete_effect = {
+			FROM = {
+				add_dynamic_modifier = { modifier = BH3_ER_sigil4_our scope = ROOT }
+				add_dynamic_modifier = { modifier = BH3_ER_sigil4_enemy scope = THIS.owner }
+			}
+			set_variable = { BH3_ER_sigil4_active = 1 }
+			set_variable = { BH3_ER_sigil_charge = 0 }
+			set_variable = { BH3_ER_sigil_cd = 30 }
+		}
 		ai_will_do = { factor = 0 }
 	}
 }
