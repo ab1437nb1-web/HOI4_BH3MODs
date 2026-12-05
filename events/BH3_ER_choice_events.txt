@@ -11,20 +11,24 @@ country_event = {
 	option = {
 		name = BH3_ER_choice_opt_1
 		trigger = { check_variable = { BH3_ER_evt_c1 > 0 } }
+		custom_effect_tooltip = BH3_ER_choice_tip_1
 		BH3_ER_grant_evt_1 = yes
 	}
 	option = {
 		name = BH3_ER_choice_opt_2
 		trigger = { check_variable = { BH3_ER_evt_c2 > 0 } }
+		custom_effect_tooltip = BH3_ER_choice_tip_2
 		BH3_ER_grant_evt_2 = yes
 	}
 	option = {
 		name = BH3_ER_choice_opt_3
 		trigger = { check_variable = { BH3_ER_evt_c3 > 0 } }
+		custom_effect_tooltip = BH3_ER_choice_tip_3
 		BH3_ER_grant_evt_3 = yes
 	}
 	option = {
 		name = BH3_ER_choice_opt_abandon
+		custom_effect_tooltip = BH3_ER_choice_tip_abandon
 		BH3_ER_evt_abandon = yes
 	}
 }

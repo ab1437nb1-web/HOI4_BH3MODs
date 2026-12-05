@@ -80,3 +80,7 @@
  BH3_ER_slot_3_price_holder:0 "[BH3_ER_slot_3_price]"
  BH3_ER_slot_3_shop_name_holder:0 "[BH3_ER_slot_3_name]"
  BH3_ER_shop_page_text_holder:0 "[BH3_ER_shop_page_text]"
+ BH3_ER_choice_tip_1:0 "[BH3_ER_evt_tip_1]"
+ BH3_ER_choice_tip_2:0 "[BH3_ER_evt_tip_2]"
+ BH3_ER_choice_tip_3:0 "[BH3_ER_evt_tip_3]"
+ BH3_ER_choice_tip_abandon:0 "Give up this draw. No signet will be gained."

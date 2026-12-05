@@ -1120,3 +1120,10 @@ error.log 两条关键报错：
 - common/scripted_localisation/BH3_ER_choice_loc.txt（新增：事件选项名、价格、页码、商店名称 scripted loc）
 - common/scripted_guis/BH3_tech_scripted_gui.txt、interface/BH3_tech.gui（槽位逻辑、翻页/关闭按钮、价格与名称标签）
 - common/scripted_effects/BH3_ER_draw_filter.txt（roll_offer/refresh_offer 改为派别候选）
+
+### 2026-12-06 补充：事件选项悬停效果提示
+
+BH3_ER_choice.1 的三个刻印选项与放弃选项增加 custom_effect_tooltip：
+
+- BH3_ER_choice_tip_1/2/3：通过 scripted loc BH3_ER_evt_tip_1/2/3 映射到对应刻印的 BH3_ER_tip_<id>，显示完整效果说明
+- 放弃选项显示“放弃本次抽取，不会获得刻印。”
