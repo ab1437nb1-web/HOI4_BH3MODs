@@ -1,0 +1,21 @@
+=== HOI4-Perf-Accelerator v1.0.0 Summary ===
+PE        : hoi4.exe(img=0x38A9000, ts=0x6B06DA1A) (ts=0x6B06DA1A img=0x38A9000, sig_solve=3.60ms [disk_cache])
+Topology  : CPUs=24, L3=30720/30720 KB, X3D=0, HybridPE=1, LPE=0, Perf=16(8P), Bg=8(8P), LPESets=0, PerfMask=0xFFFF, FastPDEP=1, WAITPKG=1, LP2M=0, Proton=0, Deck=0, EcoQoS_Off=1
+Startup   : 152.35s (DLL attach -> first HourlyTick)
+Sim Hours : 217 hours (9 days) in 267.06s wall (0.03 days/sec, 1084.97 ms/hr work, max=10174.71 ms)
+Day Wall  : p50=28586.34ms | p95=35222.83ms | work_p50=25498.57ms | work_p95=31429.46ms
+Slab/mi   : active=1 peak_commit=13882MB
+ThreadPool: wait_hook=1 init_hook=1 worker_hook=1 scout_hook=1 hw_stub=1 | normal 23->16 low 23->2 | pin(P=15 E=3)
+TaskWait  : calls=1333203 fast=1311797 spin=13040 yields=86625 | waitpkg=1(spins=21387) fast_pop=1(hits=199634)
+FrameGov  : render_hook=1 gmap_hook=1 anim_hook=1 sgui_hook=1 present_hook=1 | renders=2204 skip_fg=0 skip_bg=0 | gmap=7986 skip=0 anim_skip=0 sgui=2204(skip=0) | presents=8248 vsync_skip=6231
+Startup   : vfs_neg=1123170(attr=268749 ff_neg=0 ff_ex=5364 dirs=1480) | shd_lk=1(hits=239852) | tex_neg=1(hits=0) | shader_cache=1(hit=2 miss=0) | physfs_clamp=1(calls=31655 saved=29918.0MB) | prefetch(files=1748 bytes=1536.0MB time=790.5ms)
+SaveSpool : active=1 hooks=15 | commits=1 ok=1 fail=0 | last(raw=136.8MB handoff=0.05ms disk=97.6ms) | barriers=1
+MpTransfer: active=1 hooks=5 max_win=48 | xfers(start=0 done=0) | chunks=0 ack_refill=0 retx=0 bp=0 steam_pkt=0
+SimAccel  : mod=1 arr8=3 varmap=1/1/1 sift=1+1 air=1 sparse=1 leaf=6 frustum=1 script=1 trade=1 gauss=2 sup=2 w6=5 w7=10 w9=4 w10=11 w11=5 w12=4 w14=29 w15=8 w16_17=8 erms=4 w18_19=10 stubs=2 w20=3 w22=2 w23=6 w25=8 w26=7 w27=7 late=13 gui_null_rescued=0 resets=0 (0-atomic)
+JIT/Par   : formula_jit=1 (compiled=379) | bool_trig_jit=3 (compiled=64536) | par_render_sort=1 | peace_area_saved=98
+SupplyPWCH: hooks=5 | dijk(hit=2449 miss=4255) rail_skip=11345 nav_skip=6417 tls_memo=12785850 hub_hoist=174293760 sparse_ret=111697/4170705
+KSWI/L2JIT: hooks=7 | l2(hit=82923749 comp=64536 inl=33066) flag(hit=10113425 miss=299217) idea_sse2=240209 trade_coal=181(fl=17)
+JZMC/Var  : hooks=7 | shadow(hit=45666984 zero=28034194) rng_rej=0 sse2=0 dyn_skip=114867 sv(gc=978090 clr=70531 ext=33544702) strh=2545845 trd=4991
+UnitAiFast: hooks=13 | ai_role=3041129 diplo_skip=0 reinf=1422895 attr=335503(prng_skip=2993485) nav_spot=20427 comp0=70010 tf_wx=0 uaf_fix=0
+RenderFast: hooks=11 | r2d=16379(leaf_skip=121132971) dec_bkt=17632 loc_h=9065979 ovl=7990
+zlib-ng   : hooks=11 (def=1 inf=1 crc32=1 adler32=1) | def_inits=3 inf_inits=1452
