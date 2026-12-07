@@ -1,0 +1,75 @@
+leader_traits = {
+
+	# 测试用：为各测试指挥官技能提供 enable_ability 入口
+	BH3_test_trait_immune = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_immune
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_immune_long = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_immune_long
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_half = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_half
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_str_only = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_str_only
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_org_only = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_org_only
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_double = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_double
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_gated = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_gated
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_ud = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_ud
+		new_commander_weight = { factor = 0 }
+	}
+
+	BH3_test_trait_flag = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_test_ability_flag
+		new_commander_weight = { factor = 0 }
+	}
+}

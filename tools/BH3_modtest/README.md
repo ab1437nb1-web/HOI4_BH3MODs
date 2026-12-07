@@ -248,3 +248,9 @@
   - 「【测试】CIC 可读性写日志」→ 写 BH3TEST cic_gt0 / cic_gt499 到 game.log
 
 测试步骤：点「向 CIC 银行加 500」→ 若「CIC 可读」决策出现，说明 cic 是可读变量；否则说明 CIC 无法被脚本读取，需要改用自维护的“盈余”变量来近似。
+
+## 2026-12-07 无敌机制修复
+
+- BH3_test_ability_immune / BH3_test_ability_immune_long 的 unit_modifiers 改为 str_damage_multiplier = -100、org_damage_multiplier = -100（与黄粱一梦·帝国回响天鹰座同级）
+- 新增 common/unit_leader/BH3_modtest_traits.txt：为各测试指挥官技能提供 enable_ability 领袖特质
+- on_daily 给非 AI 国家的所有陆军将领补发测试特质；将领界面即可看到并使用这些测试技能

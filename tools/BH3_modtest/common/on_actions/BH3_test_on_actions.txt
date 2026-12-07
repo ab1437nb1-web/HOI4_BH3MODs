@@ -11,4 +11,23 @@ on_actions = {
 			set_global_flag = BH3_test_paradrop_global
 		}
 	}
+
+	on_daily = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				every_army_leader = {
+					if = { limit = { NOT = { has_trait = BH3_test_trait_immune } } add_unit_leader_trait = BH3_test_trait_immune }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_immune_long } } add_unit_leader_trait = BH3_test_trait_immune_long }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_half } } add_unit_leader_trait = BH3_test_trait_half }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_str_only } } add_unit_leader_trait = BH3_test_trait_str_only }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_org_only } } add_unit_leader_trait = BH3_test_trait_org_only }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_double } } add_unit_leader_trait = BH3_test_trait_double }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_gated } } add_unit_leader_trait = BH3_test_trait_gated }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_ud } } add_unit_leader_trait = BH3_test_trait_ud }
+					if = { limit = { NOT = { has_trait = BH3_test_trait_flag } } add_unit_leader_trait = BH3_test_trait_flag }
+				}
+			}
+		}
+	}
 }

@@ -9,8 +9,8 @@ ability = {
 		duration = 8760
 		allowed = { always = yes }
 		unit_modifiers = {
-			str_damage_multiplier = -1.0
-			org_damage_multiplier = -1.0
+			str_damage_multiplier = -100
+			org_damage_multiplier = -100
 		}
 		ai_will_do = { factor = 0 }
 	}
