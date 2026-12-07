@@ -19,9 +19,3 @@ BH3_ER_signet_group = {
 	visible = { has_country_flag = BH3_ElysianRealm_unlocked }
 }
 
-BH3_ER_sigil_group = {
-	icon = GFX_BH3_ER_icon_small
-	priority = 99987
-	allowed = { always = yes }
-	visible = { has_country_flag = BH3_ElysianRealm_unlocked }
-}

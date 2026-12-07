@@ -26,13 +26,11 @@ BH3_ER_sigil_run_reset = {
 
 BH3_ER_sigil_equip = {
 	BH3_ER_sigil_init = yes
-	if = { limit = { check_variable = { BH3_ER_sigil_2 > 0 } } set_variable = { BH3_ER_sigil_2 = 0 } }
 	set_variable = { BH3_ER_sigil_2 = BH3_ER_sigil_tmp }
 }
 
 BH3_ER_sigil_equip_slot1 = {
 	BH3_ER_sigil_init = yes
-	if = { limit = { check_variable = { BH3_ER_sigil_1 > 0 } } set_variable = { BH3_ER_sigil_1 = 0 } }
 	set_variable = { BH3_ER_sigil_1 = BH3_ER_sigil_tmp }
 }
 

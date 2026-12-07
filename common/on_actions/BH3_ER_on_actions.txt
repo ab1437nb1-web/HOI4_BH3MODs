@@ -1,6 +1,15 @@
 on_actions = {
 
 	# 旧存档/异常情况下补一次初始化
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				BH3_ER_sigil_init = yes
+			}
+		}
+	}
+
 	on_daily = {
 		effect = {
 			every_country = {
@@ -9,6 +18,11 @@ on_actions = {
 					check_variable = { BH3_ER_dlv_window > 0 }
 				}
 				subtract_from_variable = { BH3_ER_dlv_window = 1 }
+			}
+			# 确保追忆之证变量在游戏早期就存在（不依赖乐土局内初始化）
+			every_country = {
+				limit = { is_ai = no }
+				BH3_ER_sigil_init = yes
 			}
 			every_country = {
 				limit = { has_country_flag = BH3_ElysianRealm_unlocked }
