@@ -1,0 +1,203 @@
+﻿game_datetime,real_time,real_sec_in_day,message
+1936-01-01 12:00,21:47:37,78457,Executing History from -1.1.1.1 to  2.1.1.1
+1936-01-01 12:00,21:47:42,78462,Executing History from 2.1.1.1 to  1936.1.1.12
+1940-05-12 01:00,21:48:12,78492,
+1940-05-12 01:00,21:48:14,78494,Start RestoreDeviceObjects
+1940-05-12 01:00,21:48:19,78499,End RestoreDeviceObjects
+1940-05-12 17:00,21:48:49,78529,GER_BM_TERM_PHASE_ASSESS
+1940-05-12 17:00,21:48:49,78529,[21:48:49][1940.05.12.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-12 17:00,21:48:49,78529,[21:48:49][1940.05.12.17]: HLYM_HQ_DEFENCE divisions=1509 phase=2 home=6 ports=74 reserve=8 shores=0
+1940-05-12 17:00,21:48:49,78529,[21:48:50][1940.05.12.17]: HLYM_SOVIET_BALANCE_V3 north=0 center=805 south=454 center_present=1 center_boost=1
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7784 total=7784 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=613 deployed=3295 total=3908 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_CA theater_offer_pulse phase=3
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_CA no_target_airport_pair lane=a
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_CA no_target_airport_pair lane=b
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_CA no_target_airport_pair lane=c
+1940-05-12 17:00,21:48:50,78530,[21:48:50][1940.05.12.17]: HLYM_CA no_target_airport_pair lane=d
+1940-05-12 17:00,21:48:50,78530,[21:48:51][1940.05.12.17]: HLYM_CA no_target_airport_pair lane=e
+1940-05-12 17:00,21:48:51,78531,[21:48:51][1940.05.12.17]: HLYM_CA no_target_airport_pair lane=g
+1940-05-12 17:00,21:48:51,78531,[21:49:00][1940.05.13.10]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=洛塔尔·伦杜利克博士
+1940-05-13 10:00,21:49:00,78540,[21:49:00][1940.05.13.10]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=恩斯特-埃贝哈德·赫尔
+1940-05-13 10:00,21:49:00,78540,[21:49:00][1940.05.13.10]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=格尔德·冯·伦德施泰特
+1940-05-13 10:00,21:49:00,78540,[21:49:00][1940.05.13.10]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=威廉·里特·冯·里布
+1940-05-13 10:00,21:49:00,78540,[21:49:00][1940.05.13.10]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=约翰内斯·布拉斯科维茨
+1940-05-13 10:00,21:49:00,78540,[21:49:00][1940.05.13.10]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=洛塔尔·伦杜利克博士
+1940-05-13 10:00,21:49:00,78540,[21:49:00][1940.05.13.10]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=阿尔弗雷德·约德尔
+1940-05-13 10:00,21:49:00,78540,[21:49:04][1940.05.13.17]: GER_BM_TERM_OPERATION_END
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_SOVIET_BALANCE_V3 north=0 center=789 south=443 center_present=1 center_boost=1
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=-1 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=613 deployed=3295 total=3908 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-13 17:00,21:49:04,78544,[21:49:04][1940.05.13.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-13 17:00,21:49:04,78544,[21:49:13][1940.05.14.11]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=Emil Näb
+1940-05-14 11:00,21:49:13,78553,[21:49:13][1940.05.14.11]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=Emil Näb
+1940-05-14 11:00,21:49:13,78553,[21:49:13][1940.05.14.11]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=卡尔·埃格尔泽
+1940-05-14 11:00,21:49:13,78553,[21:49:15][1940.05.14.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-14 17:00,21:49:15,78555,[21:49:16][1940.05.14.17]: HLYM_SOVIET_BALANCE_V3 north=0 center=792 south=437 center_present=1 center_boost=1
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=613 deployed=3295 total=3908 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-14 17:00,21:49:16,78556,[21:49:16][1940.05.14.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-14 17:00,21:49:16,78556,[21:49:24][1940.05.15.12]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=艾里希·霍普纳
+1940-05-15 12:00,21:49:24,78564,[21:49:24][1940.05.15.12]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=弗里德里希·舒尔茨
+1940-05-15 12:00,21:49:24,78564,[21:49:24][1940.05.15.12]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=埃尔温·冯·维茨勒本
+1940-05-15 12:00,21:49:24,78564,[21:49:24][1940.05.15.12]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=泽普·迪特里希
+1940-05-15 12:00,21:49:24,78564,[21:49:24][1940.05.15.12]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=弗里德里希·舒尔茨
+1940-05-15 12:00,21:49:24,78564,[21:49:26][1940.05.15.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-15 17:00,21:49:26,78566,[21:49:27][1940.05.15.17]: HLYM_ADVISOR kind=TARGET_STATUS token=heinrich_himmler status=HIRED
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_ADVISOR kind=TARGET_STATUS token=joseph_goebbels status=HIRED
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_ADVISOR kind=TARGET_STATUS token=rudolf_hess status=READY_NOT_HIRED
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_SOVIET_BALANCE_V3 north=0 center=791 south=437 center_present=1 center_boost=1
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=615 deployed=3295 total=3910 delta=2 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_CA theater_offer_pulse phase=3
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_CA no_target_airport_pair lane=a
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_CA no_target_airport_pair lane=b
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_CA no_target_airport_pair lane=c
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_CA no_target_airport_pair lane=d
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_CA no_target_airport_pair lane=e
+1940-05-15 17:00,21:49:27,78567,[21:49:27][1940.05.15.17]: HLYM_CA no_target_airport_pair lane=g
+1940-05-15 17:00,21:49:27,78567,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=埃尔温·隆美尔
+1940-05-16 13:00,21:49:37,78577,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=卡尔·埃格尔泽
+1940-05-16 13:00,21:49:37,78577,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=埃尔温·隆美尔
+1940-05-16 13:00,21:49:37,78577,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=卡尔·埃格尔泽
+1940-05-16 13:00,21:49:37,78577,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=格尔德·冯·伦德施泰特
+1940-05-16 13:00,21:49:37,78577,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=恩斯特-埃贝哈德·赫尔
+1940-05-16 13:00,21:49:37,78577,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=格尔德·冯·伦德施泰特
+1940-05-16 13:00,21:49:37,78577,[21:49:37][1940.05.16.13]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=恩斯特-埃贝哈德·赫尔
+1940-05-16 13:00,21:49:37,78577,[21:49:38][1940.05.16.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-16 17:00,21:49:38,78578,[21:49:39][1940.05.16.17]: HLYM_SOVIET_BALANCE_V3 north=0 center=800 south=438 center_present=1 center_boost=1
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=615 deployed=3295 total=3910 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-16 17:00,21:49:39,78579,[21:49:39][1940.05.16.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-16 17:00,21:49:39,78579,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=赫尔曼·霍特
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=埃瓦尔德·冯·克莱斯特
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=艾里希·霍普纳
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=艾里希·霍普纳
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=格奥尔格-汉斯·莱因哈特
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=泽普·迪特里希
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=埃瓦尔德·冯·克莱斯特
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=泽普·迪特里希
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=格奥尔格-汉斯·莱因哈特
+1940-05-17 14:00,21:49:48,78588,[21:49:48][1940.05.17.14]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=埃瓦尔德·冯·克莱斯特
+1940-05-17 14:00,21:49:48,78588,[21:49:49][1940.05.17.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-17 17:00,21:49:49,78589,[21:49:50][1940.05.17.17]: HLYM_SOVIET_BALANCE_V3 north=1 center=813 south=438 center_present=1 center_boost=1
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=615 deployed=3295 total=3910 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-17 17:00,21:49:50,78590,[21:49:50][1940.05.17.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-17 17:00,21:49:50,78590,[21:50:00][1940.05.18.15]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=威廉·利斯特
+1940-05-18 15:00,21:50:00,78600,[21:50:00][1940.05.18.15]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=菲利克斯·施坦因纳
+1940-05-18 15:00,21:50:00,78600,[21:50:00][1940.05.18.15]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=菲利克斯·施坦因纳
+1940-05-18 15:00,21:50:00,78600,[21:50:00][1940.05.18.15]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=威廉·利斯特
+1940-05-18 15:00,21:50:00,78600,[21:50:00][1940.05.18.15]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=威廉·利斯特
+1940-05-18 15:00,21:50:00,78600,[21:50:00][1940.05.18.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-18 17:00,21:50:00,78600,[21:50:01][1940.05.18.17]: HLYM_SOVIET_BALANCE_V3 north=3 center=808 south=440 center_present=1 center_boost=1
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=613 deployed=3294 total=3907 delta=-3 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_CA theater_offer_pulse phase=3
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_CA no_target_airport_pair lane=a
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_CA no_target_airport_pair lane=b
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_CA no_target_airport_pair lane=c
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_CA no_target_airport_pair lane=d
+1940-05-18 17:00,21:50:01,78601,[21:50:01][1940.05.18.17]: HLYM_CA no_target_airport_pair lane=e
+1940-05-18 17:00,21:50:01,78601,[21:50:02][1940.05.18.17]: HLYM_CA no_target_airport_pair lane=g
+1940-05-18 17:00,21:50:02,78602,[21:50:12][1940.05.19.16]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=埃尔温·冯·维茨勒本
+1940-05-19 16:00,21:50:12,78612,[21:50:12][1940.05.19.16]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=埃尔温·冯·维茨勒本
+1940-05-19 16:00,21:50:12,78612,[21:50:12][1940.05.19.16]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=赫尔曼·霍特
+1940-05-19 16:00,21:50:12,78612,[21:50:12][1940.05.19.16]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=赫尔曼·霍特
+1940-05-19 16:00,21:50:12,78612,[21:50:12][1940.05.19.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-19 17:00,21:50:12,78612,[21:50:12][1940.05.19.17]: HLYM_HQ_DEFENCE divisions=1509 phase=2 home=6 ports=74 reserve=8 shores=0
+1940-05-19 17:00,21:50:12,78612,[21:50:13][1940.05.19.17]: HLYM_SOVIET_BALANCE_V3 north=4 center=813 south=440 center_present=1 center_boost=1
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=612 deployed=3295 total=3907 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-19 17:00,21:50:13,78613,[21:50:13][1940.05.19.17]: HLYM_COMMAND kind=GRANT_CONFIRMED tier=2 leader=Christian Oblander
+1940-05-19 17:00,21:50:13,78613,[21:50:25][1940.05.20.17]: HLYM_JOINT_HQ_OBSERVE land_contacts=0 soviet=0 west=0 poland=0 africa=0 home=0 britain=0 rest=0 nordic=0 balkans=0 america=0 asia=0
+1940-05-20 17:00,21:50:25,78625,[21:50:26][1940.05.20.17]: HLYM_SOVIET_BALANCE_V3 north=5 center=815 south=447 center_present=1 center_boost=1
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=fighter stock=708 deployed=62330 total=63038 delta=0 limit=50000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=cas stock=217 deployed=15399 total=15616 delta=0 limit=15000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=naval stock=0 deployed=4303 total=4303 delta=0 limit=5000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=carrier stock=0 deployed=7783 total=7783 delta=0 limit=10000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=tactical stock=612 deployed=3295 total=3907 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=strategic stock=124 deployed=2116 total=2240 delta=0 limit=4000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=scout stock=0 deployed=0 total=0 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=transport stock=2 deployed=1200 total=1202 delta=0 limit=2000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=DAILY pool=mothership stock=620 deployed=3830 total=4450 delta=0 limit=1000 penalty=0 cap_switch=0 baseline=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_AIR_TRACE kind=CAS_COMPARE archetype_deployed=15399 role_deployed=0
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=Christian Oblander
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=Christian Oblander
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=奥托·斯科尔兹内
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=路德维希·贝克
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=路德维希·贝克
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=格奥尔格-汉斯·莱因哈特
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=奥托·斯科尔兹内
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=奥托·斯科尔兹内
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=路德维希·贝克
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=阿尔弗雷德·约德尔
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=威廉·里特·冯·里布
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_crisis_t2 leader=Emil Näb
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=约翰内斯·布拉斯科维茨
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=约翰内斯·布拉斯科维茨
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=Christian Oblander
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_plan_t2 leader=威廉·里特·冯·里布
+1940-05-20 17:00,21:50:26,78626,[21:50:26][1940.05.20.17]: HLYM_COMMAND kind=ACTIVATE ability=HLYM_cmd_dig_t2 leader=阿尔弗雷德·约德尔
+1940-05-20 17:00,21:50:26,78626,

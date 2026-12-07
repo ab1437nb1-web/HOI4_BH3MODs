@@ -1,0 +1,11 @@
+﻿timestamp=20261207_214834
+computer=DESKTOP-454LHCR
+os=Microsoft Windows 11 专业版 10.0.26300
+cpu=Intel(R) Core(TM) i7-14650HX
+cores=16 logical=24
+ram_gb=
+23.7
+process_name=hoi4
+interval_seconds=2
+gpu_enabled=
+False
