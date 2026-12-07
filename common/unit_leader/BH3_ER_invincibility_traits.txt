@@ -1,0 +1,11 @@
+leader_traits = {
+
+	# 追忆之证/刻印：浮生无敌窗口的指挥官技能解锁
+	BH3_ER_fs_invincible_trait = {
+		type = land
+		trait_type = status_trait
+		allowed = { always = yes }
+		enable_ability = BH3_ER_fs_invincible
+		new_commander_weight = { factor = 0 }
+	}
+}

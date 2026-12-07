@@ -16,8 +16,8 @@ ability = {
 			OWNER = { check_variable = { BH3_ER_fs_charges > 0 } }
 		}
 		unit_modifiers = {
-			str_damage_multiplier = -1.0
-			org_damage_multiplier = -1.0
+			str_damage_multiplier = -100
+			org_damage_multiplier = -100
 		}
 		ai_will_do = { factor = 0 }
 	}

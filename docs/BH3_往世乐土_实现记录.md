@@ -1216,3 +1216,20 @@ BH3_ER_choice.1 的三个刻印选项与放弃选项增加 custom_effect_tooltip
 
 - 追忆之证的具体效果、逐件记录与后续批次计划已拆分到 [BH3_往世乐土_追忆之证实现记录.md](BH3_往世乐土_追忆之证实现记录.md)
 - 本文件只保留系统级变更说明
+
+## 2026-12-07：决议栏主动技能补全 + 无敌机制修复
+
+### 主动技能决议
+
+- BH3_ER_sigil_active 改为：只要槽二有 4★/5★ 追忆之证就显示（不再要求充能满才出现）
+- available 才要求充能 ≥600 且冷却结束；决议名动态显示当前充能与冷却
+- 4 号沉金如梦的目标选择决议同样常驻显示，可用条件在 available 中判断
+
+### 部队无敌机制
+
+- 已有 BH3_ER_fs_invincible 指挥官技能定义，但此前没有 enable_ability 的领袖特质，所以技能不会出现在将领界面
+- 参考黄粱一梦·帝国回响「天鹰座」相关写法（委员会技能 unit_modifiers + 领袖 enable_ability）：
+  - 新增 leader_traits 文件 BH3_ER_invincibility_traits.txt，定义 BH3_ER_fs_invincible_trait，enable_ability = BH3_ER_fs_invincible
+  - 每日对 ElysianRealm 国家的所有陆军将领补发该特质
+  - 技能 unit_modifiers 改为 str_damage_multiplier = -100 / org_damage_multiplier = -100（与天鹰座同级的近似完全免疫）
+- 技能仍受 allowed 的 BH3_ER_fs_charges > 0 限制，需要消耗浮生充能

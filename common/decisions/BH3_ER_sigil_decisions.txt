@@ -241,11 +241,12 @@ BH3_ER_sigil_group = {
 			has_country_flag = BH3_ElysianRealm_unlocked
 			check_variable = { BH3_ER_floor > 0 }
 			check_variable = { BH3_ER_sigil_2 > 0 }
-			check_variable = { BH3_ER_sigil_charge > 599 }
-			check_variable = { BH3_ER_sigil_cd = 0 }
 			NOT = { check_variable = { BH3_ER_sigil_2 = 4 } }
 		}
-		available = { always = yes }
+		available = {
+			check_variable = { BH3_ER_sigil_charge > 599 }
+			check_variable = { BH3_ER_sigil_cd = 0 }
+		}
 		complete_effect = { BH3_ER_sigil_active_fire = yes }
 		ai_will_do = { factor = 0 }
 	}
@@ -259,10 +260,10 @@ BH3_ER_sigil_group = {
 			has_country_flag = BH3_ElysianRealm_unlocked
 			check_variable = { BH3_ER_floor > 0 }
 			check_variable = { BH3_ER_sigil_2 = 4 }
-			check_variable = { BH3_ER_sigil_charge > 599 }
-			check_variable = { BH3_ER_sigil_cd = 0 }
 		}
 		available = {
+			check_variable = { BH3_ER_sigil_charge > 599 }
+			check_variable = { BH3_ER_sigil_cd = 0 }
 			has_war = yes
 			has_political_power > 999
 		}
