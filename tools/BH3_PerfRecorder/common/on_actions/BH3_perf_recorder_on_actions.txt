@@ -1,0 +1,21 @@
+# 性能对比实验记录 mod
+# 每过一个游戏小时，在 logs/game.log 写一行 BH3_PERF tick + 游戏日期。
+# 该行自带日志前缀 [现实时间][游戏日期时间]，可直接用于与系统监控 CSV 对齐。
+on_actions = {
+	on_hourly = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				log = "BH3_PERF tick [GetDateText]"
+			}
+		}
+	}
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				log = "BH3_PERF startup [GetDateText]"
+			}
+		}
+	}
+}
