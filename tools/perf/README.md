@@ -6,7 +6,7 @@
 |---|---|
 | BH3_HOI4_PerfMon.ps1 | 系统资源采样器：按固定间隔记录 hoi4.exe 的 CPU、内存、线程、句柄、IO、页面错误，以及系统 CPU/内存/磁盘（可选 GPU） |
 | run_perfmon.cmd | 双击启动采样器（默认等待 hoi4.exe） |
-| ../BH3_PerfRecorder | 记录兼用 mod：每游戏小时向 logs/game.log 写一行 BH3_PERF |
+| ../BH3_PerfRecorder | 记录兼用 mod：每游戏日 00 时向 logs/game.log 写一行 BH3_PERF day |
 
 ## 一、安装记录 mod
 

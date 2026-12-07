@@ -1,12 +1,12 @@
 # 性能对比实验记录 mod
-# 每过一个游戏小时，在 logs/game.log 写一行 BH3_PERF tick + 游戏日期。
-# 该行自带日志前缀 [现实时间][游戏日期时间]，可直接用于与系统监控 CSV 对齐。
+# HOI4 没有 on_hourly on_action；改为每游戏日 00 时记录一次（on_daily），
+# 再结合优化插件自带的 hoi4_perf_accel_days.csv 做按天对比。
 on_actions = {
-	on_hourly = {
+	on_daily = {
 		effect = {
 			every_country = {
 				limit = { is_ai = no }
-				log = "BH3_PERF tick [GetDateText]"
+				log = "BH3_PERF day [GetDateText]"
 			}
 		}
 	}
