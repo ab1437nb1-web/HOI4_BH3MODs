@@ -144,6 +144,17 @@ BH3_TS_GER_finish_5 = {
 }
 
 BH3_TS_GER_daily = {
+	if = { limit = { has_country_flag = BH3_TS_GER_route_west }
+		ENG = {
+			if = { limit = { has_idea = IAR_ENG_homeland_last_defence } remove_ideas = IAR_ENG_homeland_last_defence }
+			if = { limit = { has_idea = ENG_desperate_defense_of_the_homeland } remove_ideas = ENG_desperate_defense_of_the_homeland }
+			if = { limit = { has_idea = ENG_home_guard_assistance_in_factories } remove_ideas = ENG_home_guard_assistance_in_factories }
+			if = { limit = { has_idea = ENG_blackouts_idea } remove_ideas = ENG_blackouts_idea }
+		}
+		USA = {
+			if = { limit = { has_idea = USA_homeland_defense } remove_ideas = USA_homeland_defense }
+		}
+	}
 	if = { limit = { has_country_flag = BH3_TS_GER_mefo_pending has_active_mission = GER_four_year_plan_MEFO }
 		add_days_mission_timeout = { mission = GER_four_year_plan_MEFO days = 365 }
 		clr_country_flag = BH3_TS_GER_mefo_pending
@@ -183,8 +194,8 @@ BH3_TS_GER_daily = {
 			set_variable = { BH3_TS_task_days = 0 }
 		}
 		else_if = { limit = {
-			POL = { is_capitulated = yes }
-			FRA = { is_capitulated = yes }
+			POL = { has_capitulated = yes }
+			FRA = { has_capitulated = yes }
 		}
 			BH3_TS_GER_finish_2 = yes
 		}
@@ -202,7 +213,7 @@ BH3_TS_GER_daily = {
 	if = { limit = { check_variable = { BH3_TS_active_task = 4 } }
 		if = { limit = {
 			OR = {
-				SOV = { is_capitulated = yes }
+				SOV = { has_capitulated = yes }
 				AND = {
 					controls_state = 206
 					controls_state = 193
@@ -216,8 +227,8 @@ BH3_TS_GER_daily = {
 
 	if = { limit = { check_variable = { BH3_TS_active_task = 5 } }
 		if = { limit = {
-			ENG = { is_capitulated = yes }
-			FRA = { is_capitulated = yes }
+			ENG = { has_capitulated = yes }
+			FRA = { has_capitulated = yes }
 			NOT = { USA = { has_war_with = GER } }
 			NOT = { SOV = { has_war_with = GER } }
 		}
