@@ -185,11 +185,20 @@ PRC_TS_auto_1 = {
 	else_if = { limit = { NOT = { has_completed_focus = PRC_chtyzx } } complete_national_focus = PRC_chtyzx }
 }
 PRC_TS_auto_2 = {
-	if = { limit = { NOT = { has_completed_focus = PRC_zjbdll } } complete_national_focus = PRC_zjbdll }
+	if = { limit = { NOT = { has_completed_focus = PRC_chong_zhen_hong_jun } } complete_national_focus = PRC_chong_zhen_hong_jun }
+	else_if = { limit = { NOT = { has_completed_focus = PRC_zjbdll } } complete_national_focus = PRC_zjbdll }
+	else_if = { limit = { NOT = { has_completed_focus = PRC_yqsljg } } complete_national_focus = PRC_yqsljg }
 	else_if = { limit = { NOT = { has_completed_focus = PRC_yrsstkjs } } complete_national_focus = PRC_yrsstkjs }
-	else_if = { limit = { NOT = { has_completed_focus = PRC_zhuang_jia_tu_po } } complete_national_focus = PRC_zhuang_jia_tu_po }
+	else_if = { limit = { NOT = { has_completed_focus = PRC_ybxdzz } } complete_national_focus = PRC_ybxdzz }
+	else_if = { limit = { NOT = { has_completed_focus = PRC_zjzjbd } } complete_national_focus = PRC_zjzjbd }
 	else_if = { limit = { NOT = { has_completed_focus = PRC_ji_xie_hua_gai_zhuang } } complete_national_focus = PRC_ji_xie_hua_gai_zhuang }
 	else_if = { limit = { NOT = { has_completed_focus = PRC_zztkscyf } } complete_national_focus = PRC_zztkscyf }
+	else_if = { limit = { NOT = { has_country_flag = PRC_TS_route_army_armor } NOT = { has_country_flag = PRC_TS_route_army_firepower } }
+		if = { limit = { NOT = { has_country_flag = PRC_TS_army_event_fired } }
+			set_country_flag = PRC_TS_army_event_fired
+			country_event = { id = PRC_TS.2 days = 0 }
+		}
+	}
 }
 PRC_TS_auto_3 = {
 	if = { limit = { NOT = { has_completed_focus = PRC_zheng_bian_hong_jun } } complete_national_focus = PRC_zheng_bian_hong_jun }
@@ -209,8 +218,22 @@ PRC_TS_auto_5 = {
 	if = { limit = { NOT = { has_completed_focus = PRC_jljcdzz } } complete_national_focus = PRC_jljcdzz }
 	else_if = { limit = { NOT = { has_completed_focus = PRC_zsgmdw } } complete_national_focus = PRC_zsgmdw }
 	else_if = { limit = { NOT = { has_completed_focus = PRC_gfzftdggf } } complete_national_focus = PRC_gfzftdggf }
-	else_if = { limit = { NOT = { has_completed_focus = PRC_jian_zu_jian_xi } } complete_national_focus = PRC_jian_zu_jian_xi }
-	else_if = { limit = { NOT = { has_completed_focus = PRC_lao_dong_yu_zhi_shi } } complete_national_focus = PRC_lao_dong_yu_zhi_shi }
+	else_if = { limit = { NOT = { has_country_flag = PRC_TS_route_land_revolution } NOT = { has_country_flag = PRC_TS_route_land_moderate } }
+		if = { limit = { NOT = { has_country_flag = PRC_TS_land_event_fired } }
+			set_country_flag = PRC_TS_land_event_fired
+			country_event = { id = PRC_TS.1 days = 0 }
+		}
+	}
+	else_if = { limit = { has_country_flag = PRC_TS_route_land_revolution }
+		if = { limit = { NOT = { has_completed_focus = PRC_msdztd } } complete_national_focus = PRC_msdztd }
+		else_if = { limit = { NOT = { has_completed_focus = PRC_pjfptd } } complete_national_focus = PRC_pjfptd }
+		else_if = { limit = { NOT = { has_completed_focus = PRC_lao_dong_yu_zhi_shi } } complete_national_focus = PRC_lao_dong_yu_zhi_shi }
+	}
+	else_if = { limit = { has_country_flag = PRC_TS_route_land_moderate }
+		if = { limit = { NOT = { has_completed_focus = PRC_whtdzc } } complete_national_focus = PRC_whtdzc }
+		else_if = { limit = { NOT = { has_completed_focus = PRC_jian_zu_jian_xi } } complete_national_focus = PRC_jian_zu_jian_xi }
+		else_if = { limit = { NOT = { has_completed_focus = PRC_lao_dong_yu_zhi_shi } } complete_national_focus = PRC_lao_dong_yu_zhi_shi }
+	}
 }
 PRC_TS_auto_6 = {
 	if = { limit = { NOT = { has_completed_focus = PRC_new_democratic_economy } } complete_national_focus = PRC_new_democratic_economy }
