@@ -122,7 +122,7 @@
 - 政治线三阶段门控：PRC_zyzzjkdhy / PRC_mzddld / PRC_zheng_feng_yun_dong
 - 决战坚守要点：622 敦煌、1041 成都、746 鄂尔多斯、1046 榆林、283 甘肃，至少 3 个持续 90 天
 - 策反决议：transfer_units_fraction 转移 CHI 陆军
-- 远征：空军/海军各 8 阶段、和平收回台湾、对德/意反法西斯战争
+- 远征：空军/海军各 8 阶段、和平收回台湾、对德/意反法西斯战争；开启时完成1941年前海空科技，海军4阶段解锁自研超级舰船模块
 
 文件：
 - common/scripted_effects/PRC_TS_effects.txt

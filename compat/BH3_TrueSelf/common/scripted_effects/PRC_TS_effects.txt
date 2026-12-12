@@ -521,9 +521,6 @@ PRC_TS_unlock_pre1941_air_navy = {
 
 PRC_TS_unlock_super_navy = {
 	set_technology = {
-		eng_tech_super_battleships_units = 1
-		usa_tech_super_battleships_units = 1
-		eng_tech_super_carriers_units = 1
-		usa_tech_super_carriers_units = 1
+		BH3_TS_PRC_super_battleships_tech = 1
 	}
 }

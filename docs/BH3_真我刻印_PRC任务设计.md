@@ -195,12 +195,11 @@
 4. 直接完成 1941 年前的全部海空军科技
    - 开启“远征”时一次性完成；
    - 用于快速起步海空建设。
-5. 海军建设第 4 阶段解锁英美同款超级战舰科技
-   - eng_tech_super_battleships_units
-   - usa_tech_super_battleships_units
-   - eng_tech_super_carriers_units
-   - usa_tech_super_carriers_units
-   - 获得战列舰主炮、装甲、引擎与航母机库/甲板模块。
+5. 海军建设第 4 阶段解锁人民海军自研超级舰船科技
+   - BH3_TS_PRC_super_battleships_tech
+   - 解锁 PRC_TS_ship_super_heavy_battery（超级战列舰主炮）
+   - 解锁 PRC_TS_ship_deck_space_super_carrier（航母装甲机库/飞行甲板）
+   - 数值保持在英美同类模块区间内，不使用英美原样科技。
 6. 参加世界反法西斯战争
    - 对德国/意大利宣战；
    - 向同盟国派遣远征军；
