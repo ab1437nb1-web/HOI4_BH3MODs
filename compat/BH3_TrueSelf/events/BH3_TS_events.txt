@@ -1,0 +1,51 @@
+add_namespace = BH3_TS_GER
+
+country_event = {
+	id = BH3_TS_GER.1
+	title = BH3_TS_GER.1.t
+	desc = BH3_TS_GER.1.d
+	is_triggered_only = yes
+	option = {
+		name = BH3_TS_GER.1.a
+	}
+}
+
+country_event = {
+	id = BH3_TS_GER.2
+	title = BH3_TS_GER.2.t
+	desc = BH3_TS_GER.2.d
+	is_triggered_only = yes
+	option = {
+		name = BH3_TS_GER.2.a
+	}
+}
+
+country_event = {
+	id = BH3_TS_GER.3
+	title = BH3_TS_GER.3.t
+	desc = BH3_TS_GER.3.d
+	is_triggered_only = yes
+	option = {
+		name = BH3_TS_GER.3.a
+	}
+}
+
+country_event = {
+	id = BH3_TS_GER.4
+	title = BH3_TS_GER.4.t
+	desc = BH3_TS_GER.4.d
+	is_triggered_only = yes
+	option = {
+		name = BH3_TS_GER.4.a
+	}
+}
+
+country_event = {
+	id = BH3_TS_GER.5
+	title = BH3_TS_GER.5.t
+	desc = BH3_TS_GER.5.d
+	is_triggered_only = yes
+	option = {
+		name = BH3_TS_GER.5.a
+	}
+}

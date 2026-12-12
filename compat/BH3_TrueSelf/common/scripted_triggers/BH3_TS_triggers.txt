@@ -1,0 +1,9 @@
+BH3_TS_idle = {
+	has_country_flag = BH3_TS_active
+	check_variable = { BH3_TS_active_task = 0 }
+}
+
+BH3_TS_GER_no_route = {
+	NOT = { has_country_flag = BH3_TS_GER_route_east }
+	NOT = { has_country_flag = BH3_TS_GER_route_west }
+}

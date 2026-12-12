@@ -1,0 +1,26 @@
+equipment_modules = {
+	GER_Z_special_carrier_deck = {
+		abbreviation = "sdz"
+		category = ship_deck_space
+		gfx = ship_deck_space
+
+		add_equipment_type = capital_ship
+
+		add_stats = {
+			carrier_size = 3
+			carrier_surface_detection = 24
+			carrier_sub_detection = 12
+			anti_air_attack = 20
+			build_cost_ic = 2600
+		}
+		manpower = 800
+		multiply_stats = {
+			naval_speed = -0.05
+		}
+		can_convert_from = {
+			module = ship_deck_space
+			convert_cost_ic = 2200
+		}
+		dismantle_cost_ic = 1300
+	}
+}

@@ -1,0 +1,52 @@
+ideas = {
+	country = {
+
+		BH3_TS_GER_iron_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = BH3_TS_GER_iron_blessing_tt
+			}
+		}
+
+		BH3_TS_GER_lightning_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = BH3_TS_GER_lightning_blessing_tt
+			}
+		}
+
+		BH3_TS_GER_gonghai_blessing = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = BH3_TS_GER_gonghai_blessing_tt
+			}
+		}
+
+		BH3_TS_GER_east_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.10
+				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
+				production_factory_max_efficiency_factor = 0.10
+			}
+		}
+
+		BH3_TS_GER_alliance_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = BH3_TS_GER_alliance_blessing_tt
+			}
+		}
+	}
+}

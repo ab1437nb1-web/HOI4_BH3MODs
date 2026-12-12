@@ -1,0 +1,47 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = GER
+					}
+				}
+				BH3_TS_init = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = GER
+					}
+					NOT = { has_country_flag = BH3_TS_active }
+				}
+				BH3_TS_init = yes
+			}
+			every_country = {
+				limit = {
+					tag = GER
+					has_country_flag = BH3_TS_active
+				}
+				BH3_TS_daily = yes
+			}
+		}
+	}
+
+	on_monthly = {
+		effect = {
+			every_country = {
+				limit = {
+					tag = GER
+					has_country_flag = BH3_TS_active
+				}
+				BH3_TS_monthly = yes
+			}
+		}
+	}
+}

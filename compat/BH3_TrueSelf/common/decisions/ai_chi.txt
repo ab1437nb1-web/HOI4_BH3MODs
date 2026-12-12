@@ -1,0 +1,1471 @@
+ai_chi = {
+
+	AI_CHI_war_PRC = { #------------------等啥呢，剿共去啊
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+			NOT = {
+				has_war_with = PRC
+			}
+		}
+		available = {
+			PRC = { exists = yes }
+			date > 1941.6.1
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+
+		complete_effect = {
+			CHI = {
+				complete_national_focus = CHI_Final_Encirclement
+			}
+		}
+	}
+
+	AI_CHI_swap_mobilization_laws = { #------------------开战！龙战玄黄！
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			is_ai = yes
+			has_war = yes
+			date > 1941.1.1
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = CHI_GREAT_CHINA
+		}
+	}
+	
+	AI_CHI_3_war_jap = { #------------------第三次中日战争
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			PRC = { exists = no }
+			date > 1941.12.7
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+
+		complete_effect = {
+			CHI = {
+				complete_national_focus = CHI_Take_back_the_island
+			}
+			add_collaboration = {
+    			target = JAP
+   			 	value = 1
+			}
+		}
+	}
+
+	AI_CHI_3_war_jap_win = { #------------------第三次中日战争——胜利
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			OR = {
+				NOT = { country_exists = JAP }
+				JAP = {has_capitulated = yes}
+				JAP = { is_subject_of = CHI }
+			}
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		fire_only_once = yes
+
+		complete_effect = {
+			CHI = {
+				complete_national_focus = CHI_deurbanization
+			}
+		}
+	}
+
+	AI_CHI_united_front = { #------------------改了，41.10开始检测德国投降度，德国巴巴罗萨41.10时如果德国有投降倾向（苏联推回德国本土）牢张立刻霍去病
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			PRC = { exists = no }
+			is_ai = yes
+			NOT = { has_global_flag = BH3_TS_pause_chi_sov }
+			OR = {
+				AND = {
+					date > 1942.1.1
+					GER = {
+						has_war_with = SOV
+						surrender_progress > 0.1
+					}
+				}
+				date > 1942.5.1
+			}
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		fire_only_once = yes
+
+		complete_effect = {
+			CHI = {
+				complete_national_focus = CHI_Join_Axis
+				complete_national_focus = CHI_Head_west
+				complete_national_focus = CHI_A_surname
+			}
+			add_collaboration = {
+				target = SOV
+				value = 1
+			}
+		}
+	}
+
+	AI_CHI_puppet_SIA = { #------------------41.1牢张立刻吃暹罗
+	icon = generic_political_discourse
+	visible = {
+		is_ai = yes
+	}
+	available = {
+		PRC = { exists = no }
+		is_ai = yes
+		date > 1941.1.1
+		#GER = {
+		#	has_war_with = SOV
+		#}
+		#SOV = {
+		#	has_war = yes
+		#	surrender_progress < 0.4
+		#}
+	}
+	ai_will_do = {
+		factor = 9999
+	}
+	fire_only_once = yes
+
+	complete_effect = {
+		CHI = {
+			complete_national_focus = CHI_Our_Place_in_the_world
+			complete_national_focus = CHI_Resumption_of_concession
+			complete_national_focus = CHI_Demand_the_submission_of_Siam
+		}
+	}
+	}
+
+	AI_CHI_puppet_asis = { #------------------41.3牢张向亚洲扩张
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			PRC = { exists = no }
+			is_ai = yes
+			date > 1941.3.1
+			#GER = {
+			#	has_war_with = SOV
+			#}
+			#SOV = {
+			#	has_war = yes
+			#	surrender_progress < 0.4
+			#}
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+
+		complete_effect = {
+			CHI = {
+				complete_national_focus = CHI_Access_to_the_Middle_East
+				complete_national_focus = CHI_Reclaim_the_surrounding_territory
+				complete_national_focus = CHI_Claim_French_rights
+			}
+			add_collaboration = {
+				target = AFG
+				value = 1
+			}
+			add_collaboration = {
+				target = PER
+				value = 1
+			}
+			add_collaboration = {
+				target = RAJ
+				value = 1
+			}
+			add_collaboration = {
+				target = BRM
+				value = 1
+			}
+			add_collaboration = {
+				target = SIA
+				value = 1
+			}
+		}
+	}
+
+	AI_CHI_officer_corps_idea = { #------------------开局添加陆军精神和去除崩溃的国民经济
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			is_ai = yes
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = {
+				IAR_CHI_Reborn_Chi_Air_ai
+				IAR_CHI_New_Chinese_Air_Forces_ai
+				IAR_CHI_Wehrmacht_general_stuff
+				IAR_CHI_revenge_method
+				IAR_CHI_reborn_wehrmacht
+				IAR_CHI_fight_for_pacfic_ai
+				IAR_CHI_revenge_Japanese_ai
+				IAR_CHI_Blue_water_Navy_ai
+			}
+			swap_ideas = {
+				remove_idea = monetary_economic
+				add_idea = civilian_economy
+			}
+		}
+	}
+
+
+
+	AI_CHI_Beat_the_dog_death_with_one_punch = { #------------------------一拳打死狗军阀
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			has_completed_focus = CHI_zhaoan_warlord
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		days_remove = 120
+		fire_only_once = yes
+		modifier = {
+			supply_consumption_factor = -1
+			breakthrough_factor = 1
+			army_attack_factor = 1.5
+			army_defence_factor = 1.5
+			army_speed_factor = 1
+		}
+	}
+
+	AI_CHI_Full_power_balance_one_click = {#---------------#一键满权力平衡
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			has_completed_focus = CHI_New_government 
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		fire_only_once = yes
+		complete_effect = {
+			add_power_balance_value = {
+				id = CHI_Stabilize_civil_unrest
+				value = 1
+			}
+		}
+	}
+
+	AI_CHI_land_revolution = {#---------------#搞土改
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			has_completed_focus = CHI_conduct_propaganda
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			complete_national_focus = CHI_tender_to_the_masses
+			complete_national_focus = CHI_land_revolution
+		}
+	}
+
+	#AI_CHI_encounter_nationalist_of_india = {#---------------#掀起印度内战
+	#	icon = generic_political_discourse
+	#	visible = {
+	#		is_ai = yes
+	#	}
+	#	available = {
+	#		PRC = { exists = no }
+	#		date > 1941.6.1
+	#		RAJ = {
+	#			is_subject_of = ENG
+	#		}
+	#	}
+	#	ai_will_do = {
+	#		factor = 9999
+	#	}
+	#	fire_only_once = yes
+	#	complete_effect = {
+	#		complete_national_focus = CHI_encounter_nationalist_of_india
+	#	}
+	#}
+
+	AI_CHI_Mars_logistics_equipment = {#-------------------------------------------刷点后勤装备
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			has_war_support > 0.5
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		fire_only_once = yes
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 5000
+				producer = GER
+			}
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 500
+				producer = GER
+			}
+		}
+	}
+
+	AI_CHI_Beat_the_JAP_death_with_one_punch = {#------------------#七七一拳打死日本
+		icon = generic_political_discourse
+		available = {
+			has_war_with = JAP
+			date < 1939.1.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		cancel_trigger = {
+			NOT = { has_war_with = JAP }
+        }
+		days_remove = 90
+		fire_only_once = yes
+
+		modifier = {
+			naval_invasion_capacity = -1000
+			supply_consumption_factor = -1
+			breakthrough_factor = 200
+			army_attack_factor = 200
+			army_defence_factor = 200
+			army_speed_factor = 500
+		}
+		complete_effect = {
+			complete_national_focus = CHI_New_theory
+			complete_national_focus = CHI_Quick_victory
+			complete_national_focus = CHI_Mobile_warfare
+		}
+	}
+
+	AI_CHI_One_Click_Full_Infrastructure = {#----------------------一键满鸡建
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			has_completed_focus = CHI_three_years_plan
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		fire_only_once = yes
+		complete_effect = {
+			every_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 5
+					instant_build = yes 
+				}		
+			}
+		}
+	}
+
+	AI_CHI_One_Click_Three_year_plan = {#---------------------------------一键完成三年计划
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			has_completed_focus = CHI_three_years_plan
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		fire_only_once = yes
+		complete_effect = {
+			602 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			615 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			606 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			591 = {
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			620 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			608 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			613 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			750 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}		
+			}
+			715 = {
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes 
+				}	
+			}
+			add_offsite_building = { 
+				type = dockyard 
+				level = 50 
+			}
+		}
+	}
+
+	AI_CHI_dont_change_mobilization_laws = {#---------------#别几把开所有成年人服兵役，你不缺人力
+		icon = generic_political_discourse
+		visible = {
+			is_major = yes
+		}
+		available = {
+			has_idea = service_by_requirement
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		days_remove = 30
+		complete_effect = {
+			swap_ideas = {
+				add_idea = extensive_conscription
+				remove_idea = service_by_requirement
+			}
+		}
+	}
+
+	AI_CHI_remove_debuff_one_click = {#-------------------#一键移除军队debuff
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			date > 1939.1.1
+			has_completed_focus = CHI_Chinese_armys
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = CHI_Confused_army_3
+		}
+	}
+
+	AI_CHI_remove_army_debuff_one_click = {#-----------------------------------一键移除debuff
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			date > 1939.1.1
+			has_completed_focus = CHI_Chinese_armys
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			remove_ideas = CHI_Confused_army_1
+			remove_ideas = CHI_Confused_army_1_officers
+		}
+	}
+
+	AI_CHI_Get_the_Japanese_for_free = {#-----------------------------------白嫖日本人
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			date > 1939.1.1
+			has_war = no
+			JAP = {
+				has_war = yes
+			}
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			complete_national_focus = CHI_lead_the_liberation_of_asia
+			complete_national_focus = CHI_Territory_Management
+		}
+	}
+
+	#AI_CHI_one_click_nationalist_orientation = {#------------------------------------#一键完成中华民族之梦
+	#	icon = generic_political_discourse
+	#	visible = {
+	#		is_ai = yes
+	#	}
+	#	available = {
+	#		has_completed_focus = CHI_right_victory
+	#	}
+	#	ai_will_do = {
+	#		factor = 9999
+	#	}
+	#	fire_only_once = yes
+	#	complete_effect = {
+	#		complete_national_focus = CHI_Reorganizing_China
+	#		complete_national_focus = CHI_never_fall_back
+	#		complete_national_focus = CHI_strengthen_corporatism_economy
+	#		complete_national_focus = CHI_Common_national_prosperity
+	#		complete_national_focus = CHI_community_for_the_Chinese_nation
+	#		complete_national_focus = CHI_leader_rule
+	#		complete_national_focus = CHI_revitalize_national_culture
+	#		complete_national_focus = CHI_true_freedom
+	#		complete_national_focus = CHI_owner_of_china
+	#		complete_national_focus = CHI_clean_up_corruption
+			#complete_national_focus = CHI_minzu_reborn
+	#	}
+	#}
+
+	AI_CHI_One_Click_Three_year_plan_2 = {#-----------------------------#一键完成三年计划——开始
+		icon = generic_political_discourse
+		visible = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_three_years_plan
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = CHI_three_years_plan_Hunan_tungsten_industry_1_completed
+			set_country_flag = CHI_three_years_plan_central_oil_industry_completed
+			set_country_flag = CHI_three_years_plan_central_tank_factory_mission_completed
+			set_country_flag = CHI_three_years_plan_central_planes_factory_mission_completed
+			set_country_flag = CHI_three_years_plan_Luoyang_tractor_factory_completed
+		}
+	}
+
+
+	AI_CHI_One_Click_Three_year_plan_3 = {#-----------------------------#一键完成三年计划和太平洋
+		icon = generic_political_discourse
+		visible = {
+			original_tag = CHI
+		}
+		available = {
+			has_completed_focus = CHI_build_iron_industry
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			add_ideas = CHI_Greater_East_Asia_Co_Prosperity_2
+			591 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = rubber
+					amount = 15
+				}
+			}
+			594 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = rubber
+					amount = 15
+				}
+			}
+			599 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = rubber
+					amount = 15
+				}
+			}
+			325 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = rubber
+					amount = 15
+				}
+			}
+			602 = {
+				add_extra_state_shared_building_slots = 4
+				add_dynamic_modifier = {
+					modifier = CHI_water_conservancy_facilities
+					scope = CHI
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			607 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			608 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex 
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 5
+					instant_build = yes
+				}
+			}
+			613 = {
+				add_extra_state_shared_building_slots = 10
+				add_dynamic_modifier = {
+					modifier = CHI_water_conservancy_facilities
+					scope = CHI
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			620 = {
+				add_extra_state_shared_building_slots = 4
+				add_dynamic_modifier = {
+					modifier = CHI_water_conservancy_facilities
+					scope = CHI
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 150
+				}
+				add_resource = {
+					type = aluminium
+					amount = 60
+				}
+			}
+			750 = {
+				add_extra_state_shared_building_slots = 4
+				add_dynamic_modifier = {
+					modifier = CHI_water_conservancy_facilities
+					scope = CHI
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 100
+				}
+				add_resource = {
+					type = aluminium
+					amount = 40
+				}
+			}
+			602 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex 
+					level = 4
+					instant_build = yes
+				}
+				add_resource = {
+					type = tungsten
+					amount = 180
+				}
+			}
+			600 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex 
+					level = 4
+					instant_build = yes
+				}
+				add_resource = {
+					type = tungsten
+					amount = 180
+				}
+			}
+			615 = {
+				add_extra_state_shared_building_slots = 8
+				add_building_construction = {
+					type = industrial_complex 
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+				add_resource = {
+					type = chromium
+					amount = 110
+				}
+				add_resource = {
+					type = steel
+					amount = 100
+				}
+				add_resource = {
+					type = aluminium
+					amount = 70
+				}
+			}
+			618 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = oil
+					amount = 120
+				}
+			}
+			714 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = oil
+					amount = 120
+				}
+			}
+			715 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex 
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+			}
+			716 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = industrial_complex 
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = fuel_silo
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 60
+				}
+				add_resource = {
+					type = oil
+					amount = 60
+				}
+			}
+			add_to_variable = { CHI_political_power_cost = 0.25}
+			add_to_variable = { CHI_local_resources_factor = 0.20 }
+			add_to_variable = { CHI_consumer_goods_factor = -0.10}
+			add_to_variable = { CHI_production_speed_infrastructure_factor = 0.15 }
+			add_to_variable = { CHI_production_speed_buildings_factor = 0.15 }
+			add_to_variable = { CHI_production_speed_industrial_complex_factor = 0.20 }
+			add_to_variable = { CHI_production_speed_arms_factory_factor = 0.20}
+			add_to_variable = { CHI_monthly_population = 0.25}
+			add_to_variable = { CHI_industrial_capacity_factory = 0.10}
+			add_to_variable = { CHI_industrial_capacity_dockyard = 0.10}
+			add_to_variable = { CHI_production_factory_max_efficiency_factor = 0.10}
+			add_to_variable = { CHI_production_factory_start_efficiency_factor = 0.10}
+			complete_national_focus = CHI_central_planes
+			complete_national_focus = CHI_central_tank_factory
+			complete_national_focus = CHI_Chinese_ship_factory
+			complete_national_focus = CHI_Transforming_commercial_ports
+		}
+	}
+	AI_CHI_Completing_Military_Reform_in_One_Click = {#----------------------------#ai中国一键完成军改
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 9999
+		}
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			date > 1939.1.1
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_technology = { CHI_The_ultimate_theory_Modern_Blitzkrieg = 1 }
+			set_technology = { CHI_The_ultimate_theory_Fear_of_insufficient_firepower = 1 }
+			set_technology = { CHI_The_ultimate_theory_All_round_coordinated_operation = 1 }
+			set_technology = { CHI_The_ultimate_theory_The_theory_of_great_depth = 1 }
+		}
+	}
+
+	AI_CHI_kongfu_Easter_egg = { #------------------功夫彩蛋
+		icon = generic_political_discourse
+		visible = {
+			is_ai = yes
+			has_global_flag = iar_chi_kongfu
+			date > 1939.1.1
+		}
+		ai_will_do = {
+			factor = 9999
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_technology = {
+				IAR_CHI_the_revolutional_army = 1
+			}
+			if = {
+				limit = { has_global_flag = CHI_Nightmare_Mode }
+				division_template = {
+				name = "中华武功师"
+				is_locked = yes
+				obsolete = no
+				regiments = {
+					PRA_infantry = { x = 0 y = 0 }
+					PRA_infantry = { x = 0 y = 1 }
+					PRA_infantry = { x = 0 y = 2 }
+					PRA_infantry = { x = 0 y = 3 }
+
+					PRA_infantry = { x = 1 y = 0 }
+					PRA_infantry = { x = 1 y = 1 }
+					PRA_infantry = { x = 1 y = 2 }
+					PRA_infantry = { x = 1 y = 3 }
+
+					PRA_infantry = { x = 2 y = 0 }
+					PRA_infantry = { x = 2 y = 1 }
+					PRA_infantry = { x = 2 y = 2 }
+					PRA_infantry = { x = 2 y = 3 }
+					
+					PRA_infantry = { x = 3 y = 0 }
+					PRA_infantry = { x = 3 y = 1 }
+					PRA_infantry = { x = 3 y = 2 }
+					PRA_infantry = { x = 3 y = 3 }
+
+					PRA_infantry = { x = 4 y = 0 }
+					PRA_infantry = { x = 4 y = 1 }
+					PRA_infantry = { x = 4 y = 2 }
+					PRA_infantry = { x = 4 y = 3 }
+				}
+				regimental_support = {
+			        modern_tank_destroyer_support = { x = 0 y = 0 }
+			        modern_tank_destroyer_support = { x = 1 y = 0 }
+			        modern_tank_destroyer_support = { x = 2 y = 0 }
+			        modern_tank_destroyer_support = { x = 3 y = 0 }
+			        modern_tank_destroyer_support = { x = 4 y = 0 }
+		        }
+				support = {
+					assault_engineer = { x = 0 y = 0 }
+					logistics_company = { x = 0 y = 1 }
+					rangers_support = { x = 0 y = 2 }
+					field_hospital = { x = 0 y = 3 }
+					anti_air = { x = 0 y = 4 }
+				}
+			    }
+			}
+			else_if = {
+				limit = { NOT = { has_global_flag = CHI_Nightmare_Mode } }
+				division_template = {
+				name = "中华武功师"
+				is_locked = yes
+				obsolete = no
+				regiments = {
+					PRA_infantry = { x = 0 y = 0 }
+					PRA_infantry = { x = 0 y = 1 }
+					PRA_infantry = { x = 0 y = 2 }
+					PRA_infantry = { x = 0 y = 3 }
+
+					PRA_infantry = { x = 1 y = 0 }
+					PRA_infantry = { x = 1 y = 1 }
+					PRA_infantry = { x = 1 y = 2 }
+					PRA_infantry = { x = 1 y = 3 }
+
+					PRA_infantry = { x = 2 y = 0 }
+					PRA_infantry = { x = 2 y = 1 }
+					PRA_infantry = { x = 2 y = 2 }
+					PRA_infantry = { x = 2 y = 3 }
+					
+					PRA_infantry = { x = 3 y = 0 }
+					PRA_infantry = { x = 3 y = 1 }
+					PRA_infantry = { x = 3 y = 2 }
+					PRA_infantry = { x = 3 y = 3 }
+
+					PRA_infantry = { x = 4 y = 0 }
+					PRA_infantry = { x = 4 y = 1 }
+					PRA_infantry = { x = 4 y = 2 }
+					PRA_infantry = { x = 4 y = 3 }
+				}
+				regimental_support = {
+			        heavy_tank_destroyer_support = { x = 0 y = 0 }
+			        heavy_tank_destroyer_support = { x = 1 y = 0 }
+			        heavy_tank_destroyer_support = { x = 2 y = 0 }
+			        heavy_tank_destroyer_support = { x = 3 y = 0 }
+			        heavy_tank_destroyer_support = { x = 4 y = 0 }
+		        }
+				support = {
+					assault_engineer = { x = 0 y = 0 }
+					logistics_company = { x = 0 y = 1 }
+					rangers_support = { x = 0 y = 2 }
+					field_hospital = { x = 0 y = 3 }
+					anti_air = { x = 0 y = 4 }
+				}
+			    }
+			}
+			every_country_division = {
+				change_division_template = {
+					division_template = "中华武功师"
+				}
+			}
+		}
+	}
+}
+
+EX_AI_CHI = {
+
+	EX_AI_CHI_railway_build = {
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 1000
+		}
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			date > 1940.1.1
+		}
+		days_remove = 365
+		complete_effect = {
+			every_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+				}
+				set_building_level = {
+					type = supply_node
+					level = 1
+					province = {
+						all_provinces = yes
+						limit_to_victory_point = yes
+					}
+					instant_build = yes
+				}
+				every_neighbor_state = {
+					if = {
+						limit = {
+							can_build_railway = {
+								start_state = PREV
+								target_state = THIS
+								build_only_on_allied = no
+							}
+						}
+					}
+					build_railway = {
+						start_state = PREV
+						target_state = THIS
+						fallback = yes
+						level = 3
+						build_only_on_allied = no
+					}
+				}
+			}
+		}
+	}
+
+	EX_AI_CHI_technologies = {
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 9999
+		}
+		visible = {
+			is_ai = yes
+		}
+		available = {
+			date > 1939.1.1
+			NOT = { has_global_flag = CHI_easy_Mode }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			add_offsite_building = {
+			type = arms_factory
+			level = 300
+		}
+		    CHI_PRA_modern_armor_tech = yes
+			set_technology = { interwar_antitank = 1 }
+			set_technology = { antitank1 = 1 }
+			set_technology = { antitank2 = 1 }
+			set_technology = { antitank3 = 1 }
+			set_technology = { antitank4 = 1 }
+			set_technology = { antitank5 = 1 }
+			set_technology = { antitank6 = 1 }
+			set_technology = { antitank7 = 1 }
+			set_technology = { armor_tech_1 = 1 }
+			set_technology = { engine_tech_1 = 1 }
+			set_technology = { armor_tech_2 = 1 }
+			set_technology = { engine_tech_2 = 1 }
+			set_technology = { armor_tech_3 = 1 }
+			set_technology = { engine_tech_3 = 1 }
+			set_technology = { armor_tech_4 = 1 }
+			set_technology = { engine_tech_4 = 1 }
+			set_technology = { armor_tech_5 = 1 }
+			set_technology = { engine_tech_5 = 1 }
+			set_technology = { advanced_heavy_tank_chassis = 1 }
+			set_technology = { advanced_medium_tank_chassis = 1 }
+			set_technology = { sp_armored_advanced_flamethrower_tech = 1 }
+			set_technology = { improved_light_tank_chassis = 1 }
+			set_technology = { advanced_infantry_weapons = 1 }
+			set_technology = { mechanised_infantry2 = 1 }
+			set_technology = { infantry_at = 1 }
+			set_technology = { infantry_at2 = 1 }
+			set_technology = { advanced_small_airframe = 1 }
+			set_technology = { engines_4 = 1 }
+			set_technology = { aa_cannon_3 = 1 }
+			set_technology = { air_torpedoe_3 = 1 }
+			set_technology = { moder_centimetric_radar_1 = 1 }
+			set_technology = { monopulse_radar = 1 }
+			set_technology = { advanced_fire_control_system = 1 }
+			set_technology = { advanced_ship_hull_submarine = 1 }
+			set_technology = { advanced_ship_hull_carrier = 1 }
+			set_technology = { advanced_ship_hull_heavy = 1 }
+			set_technology = { advanced_ship_hull_cruiser = 1 }
+			set_technology = { advanced_ship_hull_light = 1 }
+			set_technology = { modern_sonar = 1 }
+			set_technology = { modern_depth_charges = 1 }
+			set_technology = { improved_submarine_snorkel = 1 }
+			set_technology = { advanced_light_battery = 1 }
+			set_technology = { modern_ship_torpedo_launcher = 1 }
+			set_technology = { damage_control_1 = 1 }
+			set_technology = { damage_control_2 = 1 }
+			set_technology = { damage_control_3 = 1 }
+			set_technology = { fire_control_methods_1 = 1 }
+			set_technology = { fire_control_methods_2 = 1 }
+			set_technology = { fire_control_methods_3 = 1 }
+			set_technology = { mtg_landing_craft = 1 }
+			set_technology = { mtg_tank_landing_craft = 1 }
+			set_technology = { sp_helicopter_transport_pods_tech = 1 }
+			set_technology = { sp_helicopter_med_evac_tech = 1 }
+			set_technology = { main_battle_tank_chassis = 1 }
+		}
+	}
+
+	EX_AI_CHI_pp_xp_cp = {
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 9999
+		}
+		visible = {
+			is_ai = yes
+			date < 1942.1.1
+		}
+		available = {
+			is_subject = no
+		}
+		days_remove = 90
+		complete_effect = {
+			add_political_power = 1000
+			army_experience = 1000
+			air_experience = 1000
+			navy_experience = 1000
+			add_command_power = 1000
+		}
+	}
+
+	EX_AI_CHI_hxzb_Nightmare_Mode = {
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 9999
+		}
+		visible = {
+			original_tag = CHI
+			is_ai = yes
+			has_global_flag = CHI_Nightmare_Mode
+			not = { has_global_flag = iar_chi_kongfu }
+		}
+		available = {
+			is_subject = no
+			has_capitulated = no
+			not = { has_idea = CHI_Nations_Buring_Down }
+			date > 1939.1.10
+			num_divisions < 2000
+			if = {
+				limit = {
+					PRC = { 
+						is_ai = no
+						exists = yes 
+					}
+				}
+				num_divisions < 699
+			}
+		}
+		days_remove = 90
+		remove_effect = {
+			modern_armor_martian_equipment = yes
+		}
+	}
+
+	EX_AI_CHI_replenish_field_heavy_armor_equipment = {
+		icon = generic_tank
+
+		visible = {
+			original_tag = CHI
+			is_ai = yes
+			not = { has_global_flag = CHI_Nightmare_Mode }
+			not = { has_global_flag = iar_chi_kongfu }
+			has_template = "国民革命军重型装甲师I型"
+		}
+
+		available = {
+			OR = {
+				has_equipment = { infantry_equipment < 1 }
+				has_equipment = { support_equipment < 1 }
+				has_equipment = { motorized_equipment < 1 }
+				has_equipment = { helicopter_equipment < 1 }
+				has_equipment = { mechanized_equipment < 1 }
+				has_equipment = { light_tank_chassis < 1 }
+				has_equipment = { medium_tank_flame_chassis < 1 }
+				has_equipment = { armored_support_vehicle < 1 }
+				has_equipment = { heavy_tank_chassis < 1 }
+				has_equipment = { heavy_tank_destroyer_chassis < 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 9999
+		}
+
+		days_remove = 10
+		days_re_enable = 1
+
+		complete_effect = {
+			heavy_armor_martian_equipment = yes
+		}
+	}
+
+	EX_AI_CHI_replenish_field_modern_armor_equipment = {
+		icon = generic_tank
+
+		visible = {
+			original_tag = CHI
+			is_ai = yes
+			has_global_flag = CHI_Nightmare_Mode
+			not = { has_global_flag = iar_chi_kongfu }
+			has_template = "国民革命军现代装甲师I型"
+		}
+
+		available = {
+			OR = {
+				has_equipment = { infantry_equipment < 1 }
+				has_equipment = { support_equipment < 1 }
+				has_equipment = { motorized_equipment < 1 }
+				has_equipment = { helicopter_equipment < 1 }
+				has_equipment = { mechanized_equipment < 1 }
+				has_equipment = { light_tank_chassis < 1 }
+				has_equipment = { medium_tank_flame_chassis < 1 }
+				has_equipment = { armored_support_vehicle < 1 }
+				has_equipment = { modern_tank_chassis < 1 }
+				has_equipment = { modern_tank_destroyer_chassis < 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 9999
+		}
+
+		days_remove = 10
+		days_re_enable = 1
+
+		complete_effect = {
+			modern_armor_martian_equipment = yes
+		}
+	}
+
+	#要被玩家PRC肘死了，再坚持一段时间
+	EX_AI_CHI_Struggl_or_die_1 = {
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 9999
+		}
+		visible = {
+			is_ai = yes
+			PRC = { is_ai = no }
+			has_war_with = PRC
+			surrender_progress > 0.3
+		}
+		fire_only_once = yes
+		days_remove = 120
+		cancel_trigger = {
+			OR = {
+				surrender_progress > 0.6
+				surrender_progress < 0.1
+			}
+        }
+		modifier = {
+			army_core_defence_factor = 0.25
+			dig_in_speed_factor = 0.5
+		}
+		targeted_modifier = {
+			tag = PRC
+			defense_bonus_against = 0.15
+		}
+	}
+
+	EX_AI_CHI_Struggl_or_die_2 = {
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 9999
+		}
+		visible = {
+			is_ai = yes
+			PRC = { is_ai = no }
+			has_war_with = PRC
+			surrender_progress > 0.6
+		}
+		fire_only_once = yes
+		days_remove = 60
+		cancel_trigger = {
+			OR = {
+				surrender_progress > 0.9
+				surrender_progress < 0.4
+			}
+        }
+		modifier = {
+			army_core_defence_factor = 0.3
+			army_defence_against_major_factor = 0.10
+			dig_in_speed_factor = 1
+		}
+		targeted_modifier = {
+			tag = PRC
+			defense_bonus_against = 0.25
+		}
+	}
+
+	#这都打不死cpc？我再助你一把
+	EX_AI_CHI_fuck_PRC = {
+		icon = generic_political_discourse
+		ai_will_do = {
+			factor = 9999
+		}
+		visible = {
+			is_ai = yes
+			PRC = { is_ai = yes }
+			has_war_with = PRC
+			PRC = { exists = yes }
+			not = { has_idea = CHI_Final_Encirclement }
+		}
+		fire_only_once = yes
+		days_remove = 180
+		cancel_trigger = {
+			PRC = { exists = no }
+        }
+		modifier = {
+			army_org_factor = 0.3
+			army_morale_factor = 0.50
+			army_strength_factor = 0.3
+			no_supply_grace = 72
+			org_loss_when_moving = -0.15
+			army_attack_speed_factor = 0.10
+			army_attack_factor = 0.15
+			army_defence_factor = 0.15
+			breakthrough_factor = 0.15
+			land_night_attack = 0.15
+			terrain_penalty_reduction = 0.10
+			river_crossing_factor = -0.10
+			org_loss_at_low_org_factor = -0.05
+			ai_focus_aggressive_factor = 0.5
+			army_attack_against_major_factor = 0.25
+			army_defence_against_major_factor = 0.25
+			army_breakthrough_against_major_factor = 0.25
+		}
+		targeted_modifier = {
+			tag = PRC
+			attack_bonus_against = 0.25
+			defense_bonus_against = 0.25
+			breakthrough_bonus_against = 0.25
+		}
+	}
+
+	#EX_AI_CHI_hxfj_Nightmare_Mode = {
+	#	icon = generic_political_discourse
+	#	ai_will_do = {
+	#		factor = 9999
+	#	}
+	#	visible = {
+	#		original_tag = CHI
+	#		is_ai = yes
+	#		has_global_flag = CHI_Nightmare_Mode
+	#	}
+	#	available = {
+	#		is_subject = no
+	#		has_capitulated = no
+	#		not = { has_idea = CHI_Nations_Buring_Down }
+	#		has_war = yes
+	#		set_temp_variable = {
+	#			EX_AI_CHI_air_force_comparison = deployed_air_force_size
+	#		}
+	#		multiply_temp_variable = {
+	#			EX_AI_CHI_air_force_comparison = 2
+	#		}
+	#		any_enemy_country = {
+	#			check_variable = {
+	#				deployed_air_force_size > ROOT.EX_AI_CHI_air_force_comparison
+	#			}
+	#		}
+	#	}
+	#	days_remove = 30
+	#	remove_effect = {
+	#		plane_martian_equipment = yes
+	#	}
+	#}
+
+}

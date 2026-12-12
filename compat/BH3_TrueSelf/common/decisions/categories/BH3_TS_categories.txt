@@ -1,0 +1,8 @@
+BH3_TS_challenge_group = {
+	icon = generic_propaganda
+	priority = 99986
+	allowed = { always = yes }
+	visible = {
+		has_country_flag = BH3_TS_available
+	}
+}

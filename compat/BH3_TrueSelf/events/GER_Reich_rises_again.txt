@@ -1,0 +1,243 @@
+add_namespace = GER_Reich
+
+country_event = {
+	id = GER_Reich.01
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_country_flag = BH3_TS_GER_pause_barbarossa
+				has_shine_effect_on_focus = GER_bbls
+			}
+			deactivate_shine_on_focus = GER_bbls
+			clr_country_flag = GER_bbls_in_progress_flag
+		}
+		if = {#进军莱茵兰
+			limit = {
+				NOT = { has_completed_focus = GER_rhineland }
+			}
+			activate_shine_on_focus = GER_rhineland
+			set_country_flag = { flag = GER_rhineland_in_progress_flag days = 29 value = 1 }
+			country_event = { id = GER_Reich.02 days = 28 }
+		}
+		else_if = {#德奥合并
+			limit = {
+				NOT = { has_completed_focus = GER_anschluss }
+			}
+			activate_shine_on_focus = GER_anschluss
+			set_country_flag = { flag = GER_anschluss_in_progress_flag days = 29 value = 1 }
+			country_event = { id = GER_Reich.02 days = 28 }
+		}
+		else_if = {#索取苏台德
+			limit = {
+				NOT = { has_completed_focus = GER_demand_sudetenland }
+			}
+			activate_shine_on_focus = GER_demand_sudetenland
+			set_country_flag = { flag = GER_demand_sudetenland_in_progress_flag days = 29 value = 1 }
+			country_event = { id = GER_Reich.02 days = 28 }
+		}
+		else_if = {#第一次维也纳仲裁
+			limit = {
+				NOT = { has_completed_focus = GER_first_vienna_award }
+			}
+			activate_shine_on_focus = GER_first_vienna_award
+			set_country_flag = { flag = GER_first_vienna_award_in_progress_flag days = 8 value = 1 }
+			country_event = { id = GER_Reich.02 days = 7 }
+		}
+		else_if = {#捷克斯洛伐克的命运
+			limit = {
+				NOT = { has_completed_focus = GER_end_of_czechoslovakia }
+			}
+			activate_shine_on_focus = GER_end_of_czechoslovakia
+			set_country_flag = { flag = GER_end_of_czechoslovakia_in_progress_flag days = 8 value = 1 }
+			country_event = { id = GER_Reich.02 days = 7 }
+		}
+		else_if = {#重申东方领土主张
+			limit = {
+				NOT = { has_completed_focus = GER_demand_memel }
+			}
+			activate_shine_on_focus = GER_demand_memel
+			set_country_flag = { flag = GER_demand_memel_in_progress_flag days = 5 value = 1 }
+			country_event = { id = GER_Reich.02 days = 4 }
+		}
+		else_if = {#拓展生存空间
+			limit = {
+				NOT = { has_completed_focus = GER_tzsckj }
+			}
+			activate_shine_on_focus = GER_tzsckj
+			set_country_flag = { flag = GER_tzsckj_in_progress_flag days = 8 value = 1 }
+			country_event = { id = GER_Reich.02 days = 7 }
+		}
+		else_if = {#莫洛托夫——里宾特洛甫条约
+			limit = {
+				NOT = { has_completed_focus = GER_mol_rib_pact }
+			}
+			activate_shine_on_focus = GER_mol_rib_pact
+			set_country_flag = { flag = GER_mol_rib_pact_in_progress_flag days = 15 value = 1 }
+			country_event = { id = GER_Reich.02 days = 14 }
+		}
+		else_if = {#但泽或战争
+			limit = {
+				NOT = { has_completed_focus = GER_danzig_or_war }
+			}
+			activate_shine_on_focus = GER_danzig_or_war
+			set_country_flag = { flag = GER_danzig_or_war_in_progress_flag days = 8 value = 1 }
+			country_event = { id = GER_Reich.02 days = 7 }
+		}
+		else_if = {#反共产国际协定
+			limit = {
+				NOT = { has_completed_focus = GER_anti_comitern_pact }
+			}
+			activate_shine_on_focus = GER_anti_comitern_pact
+			set_country_flag = { flag = GER_anti_comitern_pact_in_progress_flag days = 36 value = 1 }
+			country_event = { id = GER_Reich.02 days = 35 }
+		}
+		else_if = {#巴巴罗萨行动
+			limit = {
+				NOT = { has_completed_focus = GER_bbls }
+				NOT = { has_country_flag = BH3_TS_GER_pause_barbarossa }
+			}
+			activate_shine_on_focus = GER_bbls
+			set_country_flag = { flag = GER_bbls_in_progress_flag days = 36 value = 1 }
+			country_event = { id = GER_Reich.02 days = 35 }
+			country_event = GER_flavor.39
+		}
+	}
+}
+
+country_event = {
+	id = GER_Reich.02
+
+	hidden = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {#进军莱茵兰
+			limit = {
+				has_shine_effect_on_focus = GER_rhineland
+			}
+			complete_national_focus = {
+				focus = GER_rhineland
+				use_side_message = yes
+			}
+			clr_country_flag = GER_rhineland_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 698 }
+		}
+		else_if = {#德奥合并
+			limit = {
+				has_shine_effect_on_focus = GER_anschluss
+			}
+			complete_national_focus = {
+				focus = GER_anschluss
+				use_side_message = yes
+			}
+			clr_country_flag = GER_anschluss_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 176 }
+		}
+		else_if = {#索取苏台德
+			limit = {
+				has_shine_effect_on_focus = GER_demand_sudetenland
+			}
+			complete_national_focus = {
+				focus = GER_demand_sudetenland
+				use_side_message = yes
+			}
+			clr_country_flag = GER_demand_sudetenland_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 1 }
+		}
+		else_if = {#第一次维也纳仲裁
+			limit = {
+				has_shine_effect_on_focus = GER_first_vienna_award
+			}
+			complete_national_focus = {
+				focus = GER_first_vienna_award
+				use_side_message = yes
+			}
+			clr_country_flag = GER_first_vienna_award_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 154 }
+		}
+		else_if = {#捷克斯洛伐克的命运
+			limit = {
+				has_shine_effect_on_focus = GER_end_of_czechoslovakia
+			}
+			complete_national_focus = {
+				focus = GER_end_of_czechoslovakia
+				use_side_message = yes
+			}
+			clr_country_flag = GER_end_of_czechoslovakia_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 1 }
+		}
+		else_if = {#重申东方领土主张
+			limit = {
+				has_shine_effect_on_focus = GER_demand_memel
+			}
+			complete_national_focus = {
+				focus = GER_demand_memel
+				use_side_message = yes
+			}
+			clr_country_flag = GER_demand_memel_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 133 }
+		}
+		else_if = {#拓展生存空间
+			limit = {
+				has_shine_effect_on_focus = GER_tzsckj
+			}
+			complete_national_focus = {
+				focus = GER_tzsckj
+				use_side_message = yes
+			}
+			clr_country_flag = GER_tzsckj_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 1 }
+		}
+		else_if = {#莫洛托夫——里宾特洛甫条约
+			limit = {
+				has_shine_effect_on_focus = GER_mol_rib_pact
+			}
+			complete_national_focus = {
+				focus = GER_mol_rib_pact
+				use_side_message = yes
+			}
+			clr_country_flag = GER_mol_rib_pact_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 1 }
+		}
+		else_if = {#但泽或战争
+			limit = {
+				has_shine_effect_on_focus = GER_danzig_or_war
+			}
+			complete_national_focus = {
+				focus = GER_danzig_or_war
+				use_side_message = yes
+			}
+			clr_country_flag = GER_danzig_or_war_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 540 }
+		}
+		else_if = {#反共产国际协定
+			limit = {
+				has_shine_effect_on_focus = GER_anti_comitern_pact
+			}
+			complete_national_focus = {
+				focus = GER_anti_comitern_pact
+				use_side_message = yes
+			}
+			clr_country_flag = GER_anti_comitern_pact_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 51 }
+		}
+		else_if = {#巴巴罗萨行动
+			limit = {
+				has_shine_effect_on_focus = GER_bbls
+				NOT = { has_country_flag = BH3_TS_GER_pause_barbarossa }
+			}
+			complete_national_focus = {
+				focus = GER_bbls
+				use_side_message = yes
+			}
+			clr_country_flag = GER_bbls_in_progress_flag
+			country_event = { id = GER_Reich.01 days = 1 }
+		}
+	}
+}

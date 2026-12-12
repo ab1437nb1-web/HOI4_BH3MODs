@@ -1,0 +1,250 @@
+BH3_TS_init = {
+	if = { limit = { NOT = { has_variable = BH3_TS_active_task } } set_variable = { BH3_TS_active_task = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_TS_task_days } } set_variable = { BH3_TS_task_days = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_TS_done_1 } } set_variable = { BH3_TS_done_1 = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_TS_done_2 } } set_variable = { BH3_TS_done_2 = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_TS_done_3 } } set_variable = { BH3_TS_done_3 = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_TS_done_4 } } set_variable = { BH3_TS_done_4 = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_TS_done_5 } } set_variable = { BH3_TS_done_5 = 0 } }
+	if = { limit = { NOT = { has_variable = BH3_TS_GER_tm_was_active } } set_variable = { BH3_TS_GER_tm_was_active = 0 } }
+	set_country_flag = BH3_TS_active
+	set_country_flag = BH3_TS_available
+	if = { limit = { has_country_flag = BH3_TS_GER_route_west } set_global_flag = BH3_TS_pause_chi_sov }
+}
+
+BH3_TS_daily = {
+	if = { limit = { tag = GER } BH3_TS_GER_daily = yes }
+}
+
+BH3_TS_monthly = {
+	if = { limit = { tag = GER } BH3_TS_GER_monthly = yes }
+}
+
+BH3_TS_GER_start_1 = {
+	set_variable = { BH3_TS_active_task = 1 }
+	set_variable = { BH3_TS_task_days = 0 }
+}
+
+BH3_TS_GER_start_2 = {
+	set_variable = { BH3_TS_active_task = 2 }
+	set_variable = { BH3_TS_task_days = 365 }
+}
+
+BH3_TS_GER_start_3 = {
+	set_variable = { BH3_TS_active_task = 3 }
+	set_variable = { BH3_TS_task_days = 0 }
+}
+
+BH3_TS_GER_start_4 = {
+	set_variable = { BH3_TS_active_task = 4 }
+	set_variable = { BH3_TS_task_days = 0 }
+	set_country_flag = BH3_TS_GER_route_east
+}
+
+BH3_TS_GER_start_5 = {
+	set_variable = { BH3_TS_active_task = 5 }
+	set_variable = { BH3_TS_task_days = 0 }
+	set_country_flag = BH3_TS_GER_route_west
+	set_global_flag = BH3_TS_pause_chi_sov
+	set_country_flag = BH3_TS_GER_pause_barbarossa
+	if = { limit = { has_shine_effect_on_focus = GER_bbls } deactivate_shine_on_focus = GER_bbls }
+	clr_country_flag = GER_bbls_in_progress_flag
+
+	ENG = {
+		if = { limit = { has_idea = IAR_ENG_homeland_last_defence } remove_ideas = IAR_ENG_homeland_last_defence }
+		if = { limit = { has_idea = ENG_desperate_defense_of_the_homeland } remove_ideas = ENG_desperate_defense_of_the_homeland }
+		if = { limit = { has_idea = ENG_home_guard_assistance_in_factories } remove_ideas = ENG_home_guard_assistance_in_factories }
+		if = { limit = { has_idea = ENG_blackouts_idea } remove_ideas = ENG_blackouts_idea }
+		clr_country_flag = ai_eng_homeland_defence_get
+		clr_country_flag = ENG_home_guard_established_flag
+	}
+	USA = {
+		if = { limit = { has_idea = USA_homeland_defense } remove_ideas = USA_homeland_defense }
+	}
+}
+
+BH3_TS_GER_finish_1 = {
+	set_variable = { BH3_TS_active_task = 0 }
+	set_variable = { BH3_TS_done_1 = 1 }
+	add_ideas = BH3_TS_GER_iron_blessing
+
+	add_to_variable = { GER_debt_burden = -20 }
+	clamp_variable = { var = GER_debt_burden min = 0 max = 100 }
+	add_to_variable = { GER_fiscal_reserve = 100 }
+	clamp_variable = { var = GER_fiscal_reserve min = 0 max = 500 }
+	add_to_variable = { GER_rearm_progress = 10 }
+	clamp_variable = { var = GER_rearm_progress min = 0 max = 100 }
+	GER_war_economy_update_industry = yes
+
+	if = { limit = { has_idea = GER_Imbalanced_arms_mobilization_1 }
+		swap_ideas = { remove_idea = GER_Imbalanced_arms_mobilization_1 add_idea = GER_Imbalanced_arms_mobilization_2 }
+	}
+	else_if = { limit = { has_idea = GER_Imbalanced_arms_mobilization_2 }
+		swap_ideas = { remove_idea = GER_Imbalanced_arms_mobilization_2 add_idea = GER_Imbalanced_arms_mobilization_3 }
+	}
+	else_if = { limit = { has_idea = GER_Imbalanced_arms_mobilization_3 }
+		add_to_variable = { GER_debt_burden = -10 }
+		clamp_variable = { var = GER_debt_burden min = 0 max = 100 }
+	}
+
+	if = { limit = { has_active_mission = GER_four_year_plan_MEFO }
+		add_days_mission_timeout = { mission = GER_four_year_plan_MEFO days = 365 }
+	}
+	else = { set_country_flag = BH3_TS_GER_mefo_pending }
+	if = { limit = { has_active_mission = GER_four_year_plan_debt_crisis }
+		add_days_mission_timeout = { mission = GER_four_year_plan_debt_crisis days = 365 }
+	}
+	else = { set_country_flag = BH3_TS_GER_debt_pending }
+
+	country_event = { id = BH3_TS_GER.1 days = 0 }
+}
+
+BH3_TS_GER_finish_2 = {
+	set_variable = { BH3_TS_active_task = 0 }
+	set_variable = { BH3_TS_done_2 = 1 }
+	add_ideas = BH3_TS_GER_lightning_blessing
+	if = { limit = { has_decision = GER_Total_Mobilization }
+		add_days_remove = { decision = GER_Total_Mobilization days = 365 }
+	}
+	else = { set_country_flag = BH3_TS_GER_tm_extend_pending }
+	country_event = { id = BH3_TS_GER.2 days = 0 }
+}
+
+BH3_TS_GER_finish_3 = {
+	set_variable = { BH3_TS_active_task = 0 }
+	set_variable = { BH3_TS_done_3 = 1 }
+	add_ideas = BH3_TS_GER_gonghai_blessing
+	set_technology = { BH3_TS_GER_Z_carrier_deck_tech = 1 }
+	country_event = { id = BH3_TS_GER.3 days = 0 }
+}
+
+BH3_TS_GER_finish_4 = {
+	set_variable = { BH3_TS_active_task = 0 }
+	set_variable = { BH3_TS_done_4 = 1 }
+	add_ideas = BH3_TS_GER_east_blessing
+	if = { limit = { has_variable = GER_War_mobilization_level }
+		add_to_variable = { GER_War_mobilization_level = 15 }
+	}
+	else = { set_variable = { GER_War_mobilization_level = 15 } }
+	clamp_variable = { var = GER_War_mobilization_level min = 0 max = 100 }
+	GER_update_war_mobilization_level_gui_effect = yes
+	country_event = { id = BH3_TS_GER.4 days = 0 }
+}
+
+BH3_TS_GER_finish_5 = {
+	set_variable = { BH3_TS_active_task = 0 }
+	set_variable = { BH3_TS_done_5 = 1 }
+	add_ideas = BH3_TS_GER_alliance_blessing
+	set_country_flag = BH3_TS_GER_tm_eternal
+	if = { limit = { has_decision = GER_Total_Mobilization }
+		add_days_remove = { decision = GER_Total_Mobilization days = 365 }
+	}
+	else = { set_country_flag = BH3_TS_GER_tm_eternal_pending }
+	country_event = { id = BH3_TS_GER.5 days = 0 }
+}
+
+BH3_TS_GER_daily = {
+	if = { limit = { has_country_flag = BH3_TS_GER_mefo_pending has_active_mission = GER_four_year_plan_MEFO }
+		add_days_mission_timeout = { mission = GER_four_year_plan_MEFO days = 365 }
+		clr_country_flag = BH3_TS_GER_mefo_pending
+	}
+	if = { limit = { has_country_flag = BH3_TS_GER_debt_pending has_active_mission = GER_four_year_plan_debt_crisis }
+		add_days_mission_timeout = { mission = GER_four_year_plan_debt_crisis days = 365 }
+		clr_country_flag = BH3_TS_GER_debt_pending
+	}
+	if = { limit = { has_country_flag = BH3_TS_GER_tm_extend_pending has_decision = GER_Total_Mobilization }
+		add_days_remove = { decision = GER_Total_Mobilization days = 365 }
+		clr_country_flag = BH3_TS_GER_tm_extend_pending
+	}
+	if = { limit = { has_country_flag = BH3_TS_GER_tm_eternal_pending has_decision = GER_Total_Mobilization }
+		add_days_remove = { decision = GER_Total_Mobilization days = 365 }
+		clr_country_flag = BH3_TS_GER_tm_eternal_pending
+	}
+	if = { limit = { has_country_flag = BH3_TS_GER_pause_barbarossa has_shine_effect_on_focus = GER_bbls }
+		deactivate_shine_on_focus = GER_bbls
+		clr_country_flag = GER_bbls_in_progress_flag
+	}
+
+	if = { limit = { check_variable = { BH3_TS_active_task = 1 } }
+		if = { limit = {
+			check_variable = { var = GER_rearm_progress value = 40 compare = greater_than_or_equals }
+			check_variable = { var = GER_debt_burden value = 30 compare = less_than_or_equals }
+			num_divisions > 79
+			num_of_military_factories > 39
+		}
+			BH3_TS_GER_finish_1 = yes
+		}
+	}
+
+	if = { limit = { check_variable = { BH3_TS_active_task = 2 } }
+		subtract_from_variable = { BH3_TS_task_days = 1 }
+		if = { limit = { check_variable = { BH3_TS_task_days < 1 } }
+			set_variable = { BH3_TS_active_task = 0 }
+			set_variable = { BH3_TS_task_days = 0 }
+		}
+		else_if = { limit = {
+			POL = { is_capitulated = yes }
+			FRA = { is_capitulated = yes }
+		}
+			BH3_TS_GER_finish_2 = yes
+		}
+	}
+
+	if = { limit = { check_variable = { BH3_TS_active_task = 3 } }
+		if = { limit = {
+			has_tech = ger_tech_super_battleships_units
+			has_navy_size = { size > 0 type = carrier archetype = ship_hull_carrier }
+		}
+			BH3_TS_GER_finish_3 = yes
+		}
+	}
+
+	if = { limit = { check_variable = { BH3_TS_active_task = 4 } }
+		if = { limit = {
+			OR = {
+				SOV = { is_capitulated = yes }
+				AND = {
+					controls_state = 206
+					controls_state = 193
+					controls_state = 209
+				}
+			}
+		}
+			BH3_TS_GER_finish_4 = yes
+		}
+	}
+
+	if = { limit = { check_variable = { BH3_TS_active_task = 5 } }
+		if = { limit = {
+			ENG = { is_capitulated = yes }
+			FRA = { is_capitulated = yes }
+			NOT = { USA = { has_war_with = GER } }
+			NOT = { SOV = { has_war_with = GER } }
+		}
+			BH3_TS_GER_finish_5 = yes
+		}
+	}
+
+	if = { limit = { has_country_flag = BH3_TS_GER_tm_eternal has_decision = GER_Total_Mobilization }
+		set_variable = { BH3_TS_GER_tm_was_active = 1 }
+	}
+	if = { limit = {
+		has_country_flag = BH3_TS_GER_tm_eternal
+		check_variable = { BH3_TS_GER_tm_was_active = 1 }
+		NOT = { has_decision = GER_Total_Mobilization }
+		NOT = { has_country_flag = BH3_TS_GER_tm_penalty_reversed }
+	}
+		if = { limit = { has_variable = GER_consumer_goods_factor } add_to_variable = { GER_consumer_goods_factor = -0.5 } }
+		if = { limit = { has_variable = GER_industrial_capacity_factory } add_to_variable = { GER_industrial_capacity_factory = 0.5 } }
+		if = { limit = { has_variable = GER_industrial_capacity_dockyard } add_to_variable = { GER_industrial_capacity_dockyard = 0.5 } }
+		if = { limit = { has_variable = GER_production_factory_max_efficiency_factor } add_to_variable = { GER_production_factory_max_efficiency_factor = 0.5 } }
+		set_country_flag = BH3_TS_GER_tm_penalty_reversed
+	}
+}
+
+BH3_TS_GER_monthly = {
+	if = { limit = { has_country_flag = BH3_TS_GER_tm_eternal has_decision = GER_Total_Mobilization }
+		add_days_remove = { decision = GER_Total_Mobilization days = 365 }
+		set_variable = { BH3_TS_GER_tm_was_active = 1 }
+	}
+}
