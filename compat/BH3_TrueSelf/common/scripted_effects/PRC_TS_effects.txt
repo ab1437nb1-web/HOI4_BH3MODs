@@ -193,7 +193,7 @@ PRC_TS_auto_2 = {
 	else_if = { limit = { NOT = { has_completed_focus = PRC_zjzjbd } } complete_national_focus = PRC_zjzjbd }
 	else_if = { limit = { NOT = { has_completed_focus = PRC_ji_xie_hua_gai_zhuang } } complete_national_focus = PRC_ji_xie_hua_gai_zhuang }
 	else_if = { limit = { NOT = { has_completed_focus = PRC_zztkscyf } } complete_national_focus = PRC_zztkscyf }
-	else_if = { limit = { NOT = { has_country_flag = PRC_TS_route_army_armor } NOT = { has_country_flag = PRC_TS_route_army_firepower } }
+	else_if = { limit = { NOT = { has_country_flag = PRC_TS_route_army_armor } NOT = { has_country_flag = PRC_TS_route_army_firepower } NOT = { has_country_flag = PRC_TS_route_army_infantry } }
 		if = { limit = { NOT = { has_country_flag = PRC_TS_army_event_fired } }
 			set_country_flag = PRC_TS_army_event_fired
 			country_event = { id = PRC_TS.2 days = 0 }
