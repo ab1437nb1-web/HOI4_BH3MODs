@@ -1,7 +1,7 @@
 PRC_TS_challenge_group = {
 
 	PRC_TS_task_1 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_zhuxi_yuanze
 		cost = 0
 		visible = {
 			tag = PRC
@@ -17,7 +17,7 @@ PRC_TS_challenge_group = {
 	}
 
 	PRC_TS_task_2 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_wan_zhong_yi_xin
 		cost = 0
 		visible = {
 			tag = PRC
@@ -31,7 +31,7 @@ PRC_TS_challenge_group = {
 	}
 
 	PRC_TS_task_3 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
 		cost = 0
 		visible = {
 			tag = PRC
@@ -52,7 +52,7 @@ PRC_TS_challenge_group = {
 	# ===== 核心圈成员安排 =====
 
 	PRC_TS_assign_1 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_zhou_enlai
 		cost = 0
 		visible = {
 			tag = PRC
@@ -65,7 +65,7 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 100 }
 	}
 	PRC_TS_assign_2 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_liu_bocheng
 		cost = 0
 		visible = {
 			tag = PRC
@@ -78,7 +78,7 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 100 }
 	}
 	PRC_TS_assign_3 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_zhu_de
 		cost = 0
 		visible = {
 			tag = PRC
@@ -91,7 +91,7 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 100 }
 	}
 	PRC_TS_assign_4 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_peng_dehuai
 		cost = 0
 		visible = {
 			tag = PRC
@@ -104,7 +104,7 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 100 }
 	}
 	PRC_TS_assign_5 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
 		cost = 0
 		visible = {
 			tag = PRC
@@ -117,7 +117,7 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 100 }
 	}
 	PRC_TS_assign_6 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_deng_xiaoping
 		cost = 0
 		visible = {
 			tag = PRC
@@ -130,7 +130,7 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 100 }
 	}
 	PRC_TS_assign_7 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_chen_yun
 		cost = 0
 		visible = {
 			tag = PRC
@@ -144,43 +144,43 @@ PRC_TS_challenge_group = {
 	}
 
 	PRC_TS_remove_1 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_zhou_enlai
 		cost = 0
 		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_1 = 1 } }
 		complete_effect = { PRC_TS_do_remove_1 = yes }
 	}
 	PRC_TS_remove_2 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_liu_bocheng
 		cost = 0
 		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_2 = 1 } }
 		complete_effect = { PRC_TS_do_remove_2 = yes }
 	}
 	PRC_TS_remove_3 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_zhu_de
 		cost = 0
 		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_3 = 1 } }
 		complete_effect = { PRC_TS_do_remove_3 = yes }
 	}
 	PRC_TS_remove_4 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_peng_dehuai
 		cost = 0
 		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_4 = 1 } }
 		complete_effect = { PRC_TS_do_remove_4 = yes }
 	}
 	PRC_TS_remove_5 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
 		cost = 0
 		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_5 = 1 } }
 		complete_effect = { PRC_TS_do_remove_5 = yes }
 	}
 	PRC_TS_remove_6 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_deng_xiaoping
 		cost = 0
 		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_6 = 1 } }
 		complete_effect = { PRC_TS_do_remove_6 = yes }
 	}
 	PRC_TS_remove_7 = {
-		icon = generic_political_discourse
+		icon = GFX_PRC_ICF_appoint_chen_yun
 		cost = 0
 		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_7 = 1 } }
 		complete_effect = { PRC_TS_do_remove_7 = yes }

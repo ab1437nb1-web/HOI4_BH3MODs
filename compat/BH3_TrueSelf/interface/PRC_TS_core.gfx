@@ -1,0 +1,46 @@
+spriteTypes = {
+spriteType = {
+		name = "GFX_PRC_ICF_appoint_zhou_enlai"
+		texturefile = "gfx/interface/goals/prc/focus_PRC_politburo.dds"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_appoint_liu_bocheng"
+		texturefile = "gfx/interface/goals/prc/red_officers.dds"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_appoint_zhu_de"
+		texturefile = "gfx/interface/goals/prc/focus_chinese_red_army.dds"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_appoint_peng_dehuai"
+		texturefile = "gfx/interface/goals/prc/PRC_CCW_shenyang_campaign.dds"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_appoint_liu_shaoqi"
+		texturefile = "gfx/interface/goals/prc/CPC_eighth_national_congress.png"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_appoint_deng_xiaoping"
+		texturefile = "gfx/interface/goals/prc/PRC_50s_restore_order.dds"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_appoint_chen_yun"
+		texturefile = "gfx/interface/goals/prc/focus_war_communism.dds"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_zhuxi_yuanze"
+		texturefile = "gfx/interface/goals/prc/CHI_Red_Flag.png"
+	}
+
+spriteType = {
+		name = "GFX_PRC_ICF_wan_zhong_yi_xin"
+		texturefile = "gfx/interface/goals/prc/GFX_goal_PRC_Pan_national_unity_front.png"
+	}
+}

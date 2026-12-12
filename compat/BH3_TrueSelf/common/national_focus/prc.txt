@@ -1,0 +1,7740 @@
+focus_tree = {
+	id = IAR_PRC
+	country = { 
+		factor = 0
+		modifier = {
+			add = 0
+			tag = PRC
+			has_dlc = "No Compromise, No Surrender"
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 325 y = 3100 }
+
+	focus = {#进驻敦煌
+		text_icon = IAR_focus_SOV
+		id = PRC_jzdh
+		icon = GFX_focus_PRC_jzdh
+		cost = 1
+		x = 3
+		y = 0
+		available = {
+			always = no
+		}
+		completion_reward = { }
+	}
+
+	focus = {#敦煌会议
+		text_icon = IAR_focus_SOV
+		id = PRC_dhhy
+		icon = GFX_focus_PRC_dhhy
+		cost = 1
+		x = -3
+		y = 1
+		relative_position_id = PRC_jzdh
+		prerequisite = { focus = PRC_jzdh }
+		completion_reward = {
+			add_political_power = 100
+			country_event = { id = PRC_zhuxian.18 days = 2 }
+		}
+	}
+
+	focus = {#紧急策略
+		text_icon = IAR_focus_SOV
+		id = PRC_Emergency_Strategy
+		icon = GFX_focus_PRC_Emergency_Strategy
+		cost = 1
+		x = 1
+		y = 1
+		relative_position_id = PRC_dhhy
+		prerequisite = { focus = PRC_dhhy }
+		completion_reward = {
+			add_ideas = PRC_Emergency_Strategy
+			custom_effect_tooltip = tooltip_white_line
+			add_days_mission_timeout = {
+				mission = PRC_imminent_survival_crisis
+				days = 7
+			}
+			add_to_variable = {
+	            PRC_survival_crisis_days_left = 7
+            }
+		}
+	}
+
+	focus = {#整编红军
+		text_icon = IAR_focus_SOV
+		id = PRC_zheng_bian_hong_jun
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		icon = HNN_si_xiang_ying_ling
+		cost = 1
+		x = -1
+		y = 1
+		relative_position_id = PRC_Emergency_Strategy
+		prerequisite = { focus = PRC_Emergency_Strategy }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_chaos_red_army_1
+				add_idea = PRC_chaos_red_army_2
+			}
+			add_timed_idea = {
+				idea = PRC_zheng_bian_hong_jun
+				days = 60
+			}
+		}
+	}
+
+	focus = {#接触群众
+		text_icon = IAR_focus_SOV
+		id = PRC_jie_chu_qun_zhong
+		icon = GFX_focus_PRC_welfare
+		cost = 1
+		x = -1
+		y = 1
+		relative_position_id = PRC_dhhy
+		prerequisite = { focus = PRC_dhhy }
+		completion_reward = {
+			add_stability = 0.05
+			nea_PRC_not_has_masses_based = yes
+		}
+	}
+
+	focus = {#建立基层党组织
+		text_icon = IAR_focus_SOV
+		id = PRC_jljcdzz
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		icon = GFX_focus_PRC_ruralcommune
+		cost = 2
+		x = 3
+		y = 1
+		relative_position_id = PRC_jie_chu_qun_zhong
+		prerequisite = { focus = PRC_jie_chu_qun_zhong }
+		prerequisite = { focus = PRC_Emergency_Strategy }
+		completion_reward = {
+			add_political_power = 50
+			swap_ideas = {
+				remove_idea = PRC_unstable_base_1
+				add_idea = PRC_unstable_base_2
+			}
+			nea_PRC_not_has_masses_based = yes
+			add_days_mission_timeout = {
+				mission = PRC_imminent_survival_crisis
+				days = 14
+			}
+			add_to_variable = {
+	            PRC_survival_crisis_days_left = 14
+            }
+		}
+	}
+
+	focus = {#整肃革命队伍
+		text_icon = IAR_focus_SOV
+		id = PRC_zsgmdw
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		icon = GFX_focus_PRC_zsgmdw
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = PRC_zheng_bian_hong_jun
+		prerequisite = { focus = PRC_zheng_bian_hong_jun }
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 100
+			remove_ideas = PRC_revolutionary_hidden_dangers
+			add_timed_idea = {
+				idea = PRC_zsgmdw
+				days = 30
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_days_mission_timeout = {
+				mission = PRC_imminent_survival_crisis
+				days = 14
+			}
+			add_to_variable = {
+	            PRC_survival_crisis_days_left = 14
+            }
+		}
+	}
+
+	focus = {#绿洲垦荒
+		text_icon = IAR_focus_SOV
+		id = PRC_lv_zhou_ken_huang
+		icon = GFX_focus_PRC_rural_region_development_two
+		cost = 2
+		x = 0
+		y = 3
+		relative_position_id = PRC_jie_chu_qun_zhong
+		prerequisite = { focus = PRC_jie_chu_qun_zhong }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			756 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+	                type = industrial_complex
+	                level = 2
+	                instant_build = yes
+                }
+				set_state_category = rural
+			}
+			add_timed_idea = {
+				idea = PRC_lv_zhou_ken_huang
+				days = 90
+			}
+			custom_effect_tooltip = tooltip_white_line
+			add_days_mission_timeout = {
+				mission = PRC_imminent_survival_crisis
+				days = 28
+			}
+			add_to_variable = {
+	            PRC_survival_crisis_days_left = 28
+            }
+		}
+	}
+
+	focus = {#回归稳定
+		text_icon = IAR_focus_SOV
+		id = PRC_hui_gui_wen_din
+		icon = GFX_focus_JAP_raise_the_red_flag_high
+		cost = 1
+		x = 2
+		y = 1
+		relative_position_id = PRC_lv_zhou_ken_huang
+		prerequisite = { focus = PRC_lv_zhou_ken_huang }
+		prerequisite = { focus = PRC_zsgmdw }
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.10
+			nea_PRC_not_has_masses_based = yes
+			remove_ideas = PRC_chaos_red_army_2
+			remove_ideas = PRC_xijin_wound
+		}
+	}
+
+	focus = {#联络共产国际
+		text_icon = IAR_focus_SOV
+		id = PRC_llgcgj
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		icon = GFX_focus_generic_join_comintern
+		cost = 1
+		x = 3
+		y = 1
+		relative_position_id = PRC_jzdh
+		prerequisite = { focus = PRC_jzdh }
+		available = {
+			has_completed_focus = PRC_hui_gui_wen_din
+		}
+		completion_reward = {
+			add_political_power = 25
+			country_event = PRC_zhuxian.19
+		}
+	}
+
+	focus = {#请求物资援助
+		text_icon = IAR_focus_SOV
+		id = PRC_qqwzyz
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		icon = GFX_focus_PRC_qqwzyz
+		cost = 1
+		x = -1
+		y = 1
+		relative_position_id = PRC_llgcgj
+		prerequisite = { focus = PRC_llgcgj }
+		completion_reward = {
+			add_political_power = -50
+			unlock_decision_category_tooltip = SOV_Support_PRC
+		}
+	}
+
+	focus = {#请求军事顾问
+		text_icon = IAR_focus_SOV
+		id = PRC_qqjsgw
+		icon = GFX_focus_SOV_modern_tactics #GFX_focus_PRC_qqjsgw
+		cost = 1
+		x = 1
+		y = 1
+		relative_position_id = PRC_llgcgj
+		prerequisite = { focus = PRC_llgcgj }
+		completion_reward = {
+			add_political_power = -50
+			add_ideas = PRC_su_lian_gu_wen
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2000
+				producer = SOV
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_sov_support
+		}
+	}
+
+
+	focus = {#设立转运站
+		text_icon = IAR_focus_SOV
+		id = PRC_she_li_zhuan_yun_zhan
+		icon = GFX_focus_SOV_the_road_of_life
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_qqwzyz
+		prerequisite = { focus = PRC_qqwzyz }
+		completion_reward = {
+			756 = {
+				add_building_construction = {
+	                type = infrastructure
+	                level = 2
+                }
+			}
+			add_timed_idea = {
+				idea = PRC_yunzhujinru
+				days = 730
+			}
+		}
+	}
+
+	focus = {#清剿土匪
+		text_icon = IAR_focus_SOV
+		id = PRC_qing_jiao_tu_fei
+		icon = ETS_zhi_mian_shi_bai
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_she_li_zhuan_yun_zhan
+		prerequisite = { focus = PRC_she_li_zhuan_yun_zhan }
+		completion_reward = {
+			add_manpower = -200
+			remove_ideas = PRC_xi_bei_fei_huan
+		}
+	}
+
+	focus = {#巩固基层政权
+		text_icon = IAR_focus_SOV
+		id = PRC_ggjczq
+		icon = GFX_focus_PRC_focus_joint_military_exercises
+		cost = 2
+		x = -2
+		y = 1
+		relative_position_id = PRC_qing_jiao_tu_fei
+		prerequisite = { focus = PRC_jljcdzz }
+		prerequisite = { focus = PRC_qing_jiao_tu_fei }
+		completion_reward = {
+			add_political_power = 50
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_popularity = {
+				ideology = communism  popularity = 0.05
+			}
+			remove_ideas = PRC_unstable_base_2
+		}
+	}
+
+	focus = {#干部培训
+		text_icon = IAR_focus_SOV
+		id = PRC_gan_bu_pei_xun
+		icon = GFX_focus_PRC_gan_bu_pei_xun
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = PRC_llgcgj
+		prerequisite = { focus = PRC_qqwzyz }
+		prerequisite = { focus = PRC_qqjsgw }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_gan_bu_pei_xun
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			unlock_decision_category_tooltip = PRC_technical_personnel
+		}
+	}
+
+	focus = {#武器换装
+		text_icon = IAR_focus_SOV
+		id = PRC_wu_qi_huan_zhuang
+		icon = GFX_focus_PRC_wu_qi_huan_zhuang
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_qqjsgw
+		prerequisite = { focus = PRC_qqjsgw }
+		completion_reward = {
+			set_technology = { basic_train = 1 }
+			set_technology = { tech_trucks = 1 }
+			set_technology = { motorised_infantry = 1 }
+			set_technology = { gw_artillery = 1 }
+			set_technology = { tech_support = 1 }
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			unlock_decision_tooltip = PRC_Weapon_upgrade
+		}
+	}
+
+	focus = {#重建指挥架构
+		text_icon = IAR_focus_SOV
+		id = PRC_cjzhjg
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		icon = GFX_focus_PRC_cjzhjg
+		cost = 2
+		x = 1
+		y = 3
+		relative_position_id = PRC_llgcgj
+		prerequisite = { focus = PRC_wu_qi_huan_zhuang }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			set_division_template_lock = {
+				division_template = "红一方面军军团级编制"
+				is_locked = no
+			}
+			set_division_template_lock = {
+				division_template = "红一方面军军级编制"
+				is_locked = no
+			}
+			unlock_decision_category_tooltip = PRC_Recovering_Long_March
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_congchangzhenghuifu
+		}
+	}
+
+	focus = {#长期援助协定
+		text_icon = IAR_focus_SOV
+		id = PRC_cqyzxd
+		icon = GFX_focus_generic_soviet_politics
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_cjzhjg
+		prerequisite = { focus = PRC_gan_bu_pei_xun }
+		prerequisite = { focus = PRC_qing_jiao_tu_fei }
+		prerequisite = { focus = PRC_cjzhjg }
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 5
+			}
+			add_ideas = PRC_zhong_su_yuan_zhu_xie_din
+		}
+	}
+
+	focus = {#协同并进
+		text_icon = IAR_focus_SOV
+		id = PRC_xie_tong_bing_jin
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		cost = 1
+		x = -1
+		y = 1
+		relative_position_id = PRC_cqyzxd
+		prerequisite = { focus = PRC_ggjczq }
+		prerequisite = { focus = PRC_cqyzxd }
+		completion_reward = {
+			add_ideas = PRC_wan_zhong_yi_xin
+			SOV = {
+				add_ideas = PRC_wan_zhong_yi_xin
+			}
+			every_other_country = {
+				limit = {
+					or = {
+						is_subject_of = SOV
+						is_subject_of = PRC
+					}
+				}
+				add_ideas = PRC_wan_zhong_yi_xin
+			}
+		}
+	}
+
+	focus = {#星火仍在人间
+		text_icon = IAR_focus_SOV
+		id = PRC_xhrzrj
+		icon = GFX_focus_CHL_union_of_hispanic_republics
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = PRC_xie_tong_bing_jin
+		prerequisite = { focus = PRC_xie_tong_bing_jin }
+		prerequisite = { focus = PRC_hui_gui_wen_din }
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_ideas = PRC_ge_ming_qian_jing_1
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	focus = {#苏区会议
+		text_icon = IAR_focus_SOV
+		id = PRC_cpc_six_conference
+		icon = GFX_focus_PRC_jljcdzz
+		cost = 0
+		x = 38
+		y = 0
+		relative_position_id = PRC_jzdh
+		allow_branch = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		available = {
+			always = no
+		}
+		completion_reward = {
+			
+		}
+	}
+
+	focus = {#中央政治局扩大会议
+		text_icon = IAR_focus_SOV
+		id = PRC_zyzzjkdhy
+		icon = GFX_focus_PRC_zyzzjkdhy
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = PRC_cpc_six_conference
+		prerequisite = { focus = PRC_cpc_six_conference }
+		completion_reward = {
+			country_event = PRC_zhuxian.24
+		}
+	}
+
+	focus = {#新的领导集体
+		text_icon = IAR_focus_SOV
+		id = PRC_mzddld
+		icon = GFX_focus_PRC_tydn
+		cost = 1
+		x = -2
+		y = 1
+		relative_position_id = PRC_cpc_six_conference
+		prerequisite = { focus = PRC_cpc_six_conference }
+		available = {
+			has_completed_focus = PRC_zyzzjkdhy
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.25
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_drift_defence_factor = 0.05
+				tooltip = drift_defence_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_political_advisor_cost_factor = -0.05
+				tooltip = political_advisor_cost_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_stability_factor = 0.05
+				tooltip = stability_factor_tt
+			}
+		}
+	}
+
+	focus = {#实践论与矛盾论
+		text_icon = IAR_focus_SOV
+		id = PRC_sjlymdl
+		icon = GFX_focus_PRC_sjlymdl
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_mzddld
+		prerequisite = { focus = PRC_mzddld }
+		available = {
+			date > 1937.8.1
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.26
+			custom_effect_tooltip = PRC_xxzh_tt
+			add_to_variable = { CPC_xxzh_stability_weekly = 0.001 tooltip = stability_weekly_tt }
+			add_to_variable = { CPC_xxzh_war_support_weekly = 0.001 tooltip = war_support_weekly_tt }
+			add_to_variable = { CPC_xxzh_communism_drift = 0.02 tooltip = communism_drift_tt }
+			add_to_variable = { CPC_xxzh_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { CPC_xxzh_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { CPC_xxzh_army_strength_factor = 0.03 tooltip = army_strength_factor_tt }
+			add_to_variable = { CPC_xxzh_land_reinforce_rate = 0.01 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { CPC_xxzh_political_power_gain = 0.05 tooltip = political_power_gain_tt }
+			add_to_variable = { CPC_xxzh_weekly_manpower = 150 tooltip = weekly_manpower_tt }
+			add_to_variable = { CPC_xxzh_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {#论持久革命斗争
+		text_icon = IAR_focus_SOV
+		id = PRC_lcjgmdz
+		icon = GFX_focus_PRC_lcjgmdz
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_mzddld
+		prerequisite = { focus = PRC_mzddld }
+		available = {
+			date > 1938.6.1
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.27
+			add_ideas = PRC_lcjgmdz
+		}
+	}
+
+	focus = {#整顿党的作风
+		text_icon = IAR_focus_SOV
+		id = PRC_zdddzf
+		icon = GFX_focus_PRC_zdddzf
+		cost = 3
+		x = 1
+		y = 2
+		relative_position_id = PRC_mzddld
+		prerequisite = { focus = PRC_lcjgmdz }
+		available = {
+			date > 1940.1.1
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_stability_factor = 0.05
+				tooltip = stability_factor_tt
+			}
+		}
+	}
+
+	focus = {#改造我们的学习
+		text_icon = IAR_focus_SOV
+		id = PRC_gzwmdxx
+		icon = GFX_focus_PRC_cpc_six_conference
+		cost = 3
+		x = -1
+		y = 2
+		relative_position_id = PRC_mzddld
+		prerequisite = { focus = PRC_sjlymdl }
+		available = {
+			date > 1939.9.1
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.28
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_drift_defence_factor = 0.05
+				tooltip = drift_defence_factor_tt
+			}
+		}
+	}
+
+	focus = {#整风运动
+		text_icon = IAR_focus_SOV
+		id = PRC_zheng_feng_yun_dong
+		icon = GFX_focus_PRC_yanan_rectification_movement
+		cost = 5
+		x = -1
+		y = 2
+		relative_position_id = PRC_lcjgmdz
+		prerequisite = { focus = PRC_zdddzf }
+		prerequisite = { focus = PRC_gzwmdxx }
+		completion_reward = {
+			add_timed_idea = {
+				idea = PRC_zheng_feng_yun_dong
+				days = 180
+			}
+			hidden_effect = {
+				country_event = { id = PRC_zhuxian.30 days = 3 }
+			}
+			custom_effect_tooltip = PRC_xxzh_tt
+			add_to_variable = { CPC_xxzh_stability_weekly = 0.001 tooltip = stability_weekly_tt }
+			add_to_variable = { CPC_xxzh_war_support_weekly = 0.001 tooltip = war_support_weekly_tt }
+			add_to_variable = { CPC_xxzh_communism_drift = 0.02 tooltip = communism_drift_tt }
+			add_to_variable = { CPC_xxzh_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { CPC_xxzh_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { CPC_xxzh_army_strength_factor = 0.03 tooltip = army_strength_factor_tt }
+			add_to_variable = { CPC_xxzh_land_reinforce_rate = 0.01 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { CPC_xxzh_political_power_gain = 0.05 tooltip = political_power_gain_tt }
+			add_to_variable = { CPC_xxzh_weekly_manpower = 150 tooltip = weekly_manpower_tt }
+			add_to_variable = { CPC_xxzh_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {#国防政府事务
+		text_icon = IAR_focus_SOV
+		id = PRC_cpc_shi_wu
+		icon = GFX_focus_PRC_cpc_shi_wu
+		cost = 1
+		x = 2
+		y = 1
+		relative_position_id = PRC_cpc_six_conference
+		prerequisite = { focus = PRC_cpc_six_conference }
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+		            localization_key = PRC_guofangzhengfu
+	            }
+				has_completed_focus = PRC_clxbgfzf
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_laws_cost_factor = -0.05
+				tooltip = laws_cost_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_mobilization_laws_cost_factor = -0.05
+				tooltip = mobilization_laws_cost_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_economy_cost_factor = -0.05
+				tooltip = economy_cost_factor_tt
+			}
+		}
+	}
+
+	focus = {#革命统一战线
+		text_icon = IAR_focus_SOV
+		id = PRC_gmtyzx
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		icon = GFX_focus_PRC_qsdntxzy
+		cost = 3
+		x = 1
+		y = 2
+		relative_position_id = PRC_cpc_six_conference
+		prerequisite = { focus = PRC_cpc_shi_wu }
+		completion_reward = {
+			add_ideas = PRC_gmtyzx
+		}
+	}
+
+	focus = {#转向全国斗争
+		text_icon = IAR_focus_SOV
+		id = PRC_zxqgdz
+		icon = GFX_focus_PRC_zxqgdz
+		cost = 3
+		x = 3
+		y = 2
+		relative_position_id = PRC_cpc_six_conference
+		prerequisite = { focus = PRC_cpc_shi_wu }
+		completion_reward = {
+			add_ideas = PRC_zxqgdz
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_theorist_cost_factor = -0.05
+				tooltip = theorist_cost_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_high_command_cost_factor = -0.05
+				tooltip = high_command_cost_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_army_chief_cost_factor = -0.05
+				tooltip = army_chief_cost_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_mobilization_laws_cost_factor = -0.10
+				tooltip = mobilization_laws_cost_factor_tt
+			}
+			if = {
+				limit = {
+					has_completed_focus = PRC_ge_ming_xin_pian_zhang
+				}
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = 0.05
+			    }
+			}
+		}
+	}
+
+	focus = {#党领导一切
+		text_icon = IAR_focus_SOV
+		id = PRC_dang_ling_dao_yi_qie
+		icon = GFX_focus_PRC_hfsw
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_zxqgdz
+		prerequisite = { focus = PRC_zxqgdz }
+		completion_reward = {
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.10
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_drift_defence_factor = 0.10
+				tooltip = drift_defence_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_economy_cost_factor = -0.10
+				tooltip = economy_cost_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_political_advisor_cost_factor = -0.10
+				tooltip = political_advisor_cost_factor_tt
+			}
+			if = {
+				limit = {
+					has_completed_focus = PRC_ge_ming_xin_pian_zhang
+				}
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = 0.05
+			    }
+			}
+			unlock_decision_tooltip = PRC_Strengthen_Party_leadership
+		}
+	}
+
+	focus = {#统战宣传工作
+		text_icon = IAR_focus_SOV
+		id = PRC_tzxcgz
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		icon = GFX_focus_PRC_the_curtain_falls
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = PRC_zxqgdz
+		prerequisite = { focus = PRC_gmtyzx }
+		completion_reward = {
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.10
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_war_support_factor = 0.05
+				tooltip = war_support_factor_tt
+			}
+			CHI = {
+				add_timed_idea = {
+					idea = PRC_jiejigongshi
+					days = 60
+				}
+				set_country_flag = PRC_jiejixuanchuan
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_xuanchuan
+		}
+	}
+
+	focus = {#民主集中制原则
+		text_icon = IAR_focus_SOV
+		id = PRC_mzjzzyz
+		icon = GFX_focus_PRC_mzjzzyz
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_dang_ling_dao_yi_qie
+		prerequisite = { focus = PRC_dang_ling_dao_yi_qie }
+		prerequisite = { focus = PRC_tzxcgz }
+		completion_reward = {
+			custom_effect_tooltip = PRC_zyzzj_tt
+			add_to_variable = {
+				CPC_zywyh_political_power_factor = 0.10
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_stability_factor = 0.10
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = {
+				CPC_zywyh_war_support_factor = 0.10
+				tooltip = war_support_factor_tt
+			}
+		}
+	}
+
+	focus = {#对历史问题的若干决议
+		text_icon = IAR_focus_SOV
+		id = PRC_dlswtdrgjy
+		icon = GFX_focus_PRC_dlswtdrgjy
+		cost = 5
+		x = -2
+		y = 1
+		relative_position_id = PRC_mzjzzyz
+		prerequisite = { focus = PRC_zheng_feng_yun_dong }
+		prerequisite = { focus = PRC_mzjzzyz }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_lcjgmdz
+				add_idea = PRC_maoism
+			}
+			if = {
+				limit = {
+					has_country_leader = {
+		                character = PRC_mao_zedong
+		                ruling_only = yes
+	                }
+				}
+				PRC_mao_zedong = {
+				    add_country_leader_trait = PRC_Marxist_Leninist_thinkers
+			    }
+			}
+		}
+	}
+
+	focus = {#重振红军
+		text_icon = IAR_focus_SOV
+		id = PRC_chong_zhen_hong_jun
+		icon = GFX_focus_PRC_chong_zhen_hong_jun
+		cost = 3
+		x = 15
+		y = 0
+		allow_branch = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		available = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		relative_position_id = PRC_jzdh
+		completion_reward = {
+			army_experience = 50
+			add_command_power = 50
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+		}
+	}
+
+	focus = {#仿制苏式步枪
+		text_icon = IAR_focus_SOV
+		id = PRC_fzssbq
+		icon = GFX_focus_PRC_fzssbq
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_fzssbq
+				bonus = 1
+				ahead_reduction = 1
+				uses = 1
+				category = infantry_weapons
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_infantry_attack_factor = 0.025
+				tooltip = army_infantry_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_infantry_defence_factor = 0.025
+				tooltip = army_infantry_defence_factor_tt
+			}
+			random_core_state = {
+				limit = {
+			        is_controlled_by = ROOT
+		        }
+				add_building_construction = {
+	                type = arms_factory
+	                level = 2
+					instant_build = yes
+                }
+			}
+			mio:PRC_cmc_military_industry_bureau_organization = {
+				add_mio_size = 2
+				add_mio_funds = 1000
+			}
+		}
+	}
+
+	focus = {#扩大苏式装备援助
+		text_icon = IAR_focus_SOV
+		id = PRC_kdsszbyz
+		icon = GFX_focus_PRC_kdsszbyz
+		cost = 3
+		x = 3
+		y = 1
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_kdsszbyz
+				bonus = 1
+				ahead_reduction = 1
+				uses = 1
+				category = artillery
+				category = cat_anti_tank
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_artillery_attack_factor = 0.025
+				tooltip = army_artillery_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_defence_factor = 0.025
+				tooltip = army_artillery_defence_factor_tt
+			}
+			random_core_state = {
+				limit = {
+			        is_controlled_by = ROOT
+		        }
+				add_building_construction = {
+	                type = arms_factory
+	                level = 2
+					instant_build = yes
+                }
+			}
+			mio:PRC_ordenance_bureau_organization = {
+				add_mio_size = 2
+				add_mio_funds = 1000
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_wuqiyuanzhu
+		}
+	}
+
+	focus = {#提升自主生产研发
+		text_icon = IAR_focus_SOV
+		id = PRC_tszzscyf
+		icon = GFX_focus_CHI_LAR_Iron_Discipline
+		cost = 5
+		x = 2
+		y = 2
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_fzssbq }
+		prerequisite = { focus = PRC_kdsszbyz }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_kdsszbyz
+				bonus = 1.5
+				ahead_reduction = 2
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+				category = cat_anti_tank
+				category = armor
+				category = support_tech
+				category = motorized_equipment
+				category = cat_mechanized_equipment
+			}
+			mio:PRC_cmc_military_industry_bureau_organization = {
+				add_mio_size = 2
+				add_mio_funds = 1000
+			}
+			mio:PRC_ordenance_bureau_organization = {
+				add_mio_size = 2
+				add_mio_funds = 1000
+			}
+			if = {
+				limit = {
+					has_completed_focus = PRC_xbdytkzzc
+				}
+				mio:PRC_factory_617_organization = {
+				    add_mio_size = 2
+				    add_mio_funds = 1000
+			    }
+				mio:PRC_first_tractor_company_organization = {
+				    add_mio_size = 2
+				    add_mio_funds = 1000
+			    }
+			}
+			add_ideas = PRC_tszzscyf
+		}
+	}
+
+	focus = {#三大纪律八项注意
+		text_icon = IAR_focus_SOV
+		id = PRC_sdjlbxzy
+		icon = GFX_focus_PRC_sdjlbxzy
+		cost = 2
+		x = 5
+		y = 1
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_reorganized_departments
+				add_idea = PRC_reorganized_departments_2
+			}
+		}
+	}
+
+	focus = {#扩大红军宣传队
+		text_icon = IAR_focus_SOV
+		id = PRC_kdhjxcd
+		icon = GFX_focus_PRC_kdhjxcd
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_sdjlbxzy
+		prerequisite = { focus = PRC_sdjlbxzy }
+		completion_reward = {
+			add_political_power = 25
+			unlock_decision_category_tooltip = X_xchinese_propaganda_campaigns
+		}
+	}
+
+	focus = {#军事政治委员
+		text_icon = IAR_focus_SOV
+		id = PRC_jszzwy
+		icon = GFX_focus_PRC_jszzwy
+		cost = 3
+		x = 7
+		y = 1
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		completion_reward = {
+			custom_effect_tooltip = PRC_jiesuo_jinshendongyuan
+			add_ideas = PRC_jszzwy
+			PRC_nie_rongzhen = {
+				add_trait = {
+					trait = military_political_commissar
+				}
+			}
+			PRC_luo_ronghuan = {
+				add_trait = {
+					trait = military_political_commissar
+				}
+			}
+			PRC_wang_jiaxiang = {
+				add_trait = {
+					trait = military_political_commissar
+				}
+			}
+			PRC_gao_gang = {
+				add_trait = {
+					trait = military_political_commissar
+				}
+			}
+		}
+	}
+
+	focus = {#党员先锋模范作用
+		text_icon = IAR_focus_SOV
+		id = PRC_dyxfmfzy
+		icon = GFX_focus_PRC_dyxfmfzy
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_jszzwy
+		prerequisite = { focus = PRC_jszzwy }
+		completion_reward = {
+			add_ideas = PRC_cpc_qinfuhouji
+		}
+	}
+
+	focus = {#装甲部队理论
+		text_icon = IAR_focus_SOV
+		id = PRC_zjbdll
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		icon = GFX_goal_SOV_perfecting_of_the_armour_core
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		completion_reward = {
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = PRC_xu_guangda
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_armor_attack_factor = 0.01
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_armor_defence_factor = 0.01
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_tech_bonus = {
+				name = PRC_zjbdll
+				bonus = 1
+				uses = 2
+				category = armor
+			}
+			set_technology = { gwtank_chassis = 1 }
+			set_technology = { basic_light_tank_chassis = 1 }
+			set_technology = { engine_tech_1 = 1 }
+			set_technology = { armor_tech_1 = 1 }
+		}
+	}
+
+	focus = {#星星之火，可以燎原
+		text_icon = IAR_focus_SOV
+		id = PRC_xxzh_kyly
+		icon = GFX_focus_PRC_xxzh_kyly
+		cost = 3
+		x = 11
+		y = 0
+		allow_branch = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		available = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		relative_position_id = PRC_jzdh
+		completion_reward = {
+			add_dynamic_modifier = {
+				modifier = PRC_xxzh_kyly
+			}
+			set_variable = { CPC_xxzh_stability_weekly = 0.001 tooltip = stability_weekly_tt }
+			set_variable = { CPC_xxzh_war_support_weekly = 0.001 tooltip = war_support_weekly_tt }
+			set_variable = { CPC_xxzh_communism_drift = 0.02 tooltip = communism_drift_tt }
+			set_variable = { CPC_xxzh_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+			set_variable = { CPC_xxzh_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			set_variable = { CPC_xxzh_army_strength_factor = 0.03 tooltip = army_strength_factor_tt }
+			set_variable = { CPC_xxzh_land_reinforce_rate = 0.01 tooltip = land_reinforce_rate_tt }
+			set_variable = { CPC_xxzh_political_power_gain = 0.05 tooltip = political_power_gain_tt }
+			set_variable = { CPC_xxzh_weekly_manpower = 150 tooltip = weekly_manpower_tt }
+			set_variable = { CPC_xxzh_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+			set_variable = { CPC_xxzh_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+			set_variable = { CPC_xxzh_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {#邀请苏联教官
+		text_icon = IAR_focus_SOV
+		id = PRC_yqsljg
+		icon = GFX_focus_PRC_yqsljg
+		cost = 2
+		x = -3
+		y = 1
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		prerequisite = { focus = PRC_xxzh_kyly }
+		completion_reward = {
+			army_experience = 50
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_planning_speed = 0.03
+				tooltip = planning_speed_tt
+			}
+			add_to_variable = {
+				PRA_max_planning = 0.015
+				tooltip = max_planning_tt
+			}
+			add_to_variable = {
+				PRA_dig_in_speed_factor = 0.10
+				tooltip = dig_in_speed_factor_tt
+			}
+		}
+	}
+
+	focus = {#中国人民军事政治大学
+		text_icon = IAR_focus_SOV
+		id = PRC_zgrmjszzdx
+		icon = GFX_focus_PRC_zgrmjszzdx
+		cost = 3
+		x = -3
+		y = 1
+		relative_position_id = PRC_xxzh_kyly
+		prerequisite = { focus = PRC_xxzh_kyly }
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		completion_reward = {
+			add_research_slot = 1
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			every_army_leader = {
+				add_planning = 1
+			}
+		}
+	}
+
+	focus = {#军事工业局
+		text_icon = IAR_focus_SOV
+		id = PRC_jun_shi_gong_ye_jv
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		icon = GFX_focus_PRC_equipment_from_copper_coins
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_xxzh_kyly
+		prerequisite = { focus = PRC_xxzh_kyly }
+		completion_reward = {
+			756 = {
+				add_building_construction = {
+	                type = arms_factory
+	                level = 2
+					instant_build = yes
+                }
+			}
+			add_ideas = PRC_jun_shi_gong_ye_jv
+		}
+	}
+
+	focus = {#引入苏式坦克技术
+		text_icon = IAR_focus_SOV
+		id = PRC_yrsstkjs
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		icon = GFX_goal_SOV_pc_of_tank_industry
+		cost = 4
+		x = 1
+		y = 1
+		relative_position_id = PRC_yqsljg
+		prerequisite = { focus = PRC_yqsljg }
+		prerequisite = { focus = PRC_zjbdll }
+		available = {
+			num_of_factories > 50
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_sov_mio
+			mio:SOV_mytishchy_machine_building_plant_organization = {
+				add_mio_size = 2
+				add_mio_funds = 1000
+			}
+			IF = {
+				limit = { 
+					183 = {
+						is_fully_controlled_by = ROOT
+						air_facility < 1
+						land_facility < 1
+						naval_facility < 1
+						nuclear_facility < 1
+					}
+				}
+				283 = {
+					add_building_construction = {
+						type = land_facility
+						level = 1
+						instant_build = yes
+						province = 11913 
+					}
+				}
+			}
+		}
+	}
+
+	focus = {#西北兵工厂
+		text_icon = IAR_focus_SOV
+		id = PRC_xi_bei_bing_gong_chang
+		icon = GFX_focus_generic_combined_arms_artillery_antiair_antitank
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_jun_shi_gong_ye_jv
+		prerequisite = { focus = PRC_jun_shi_gong_ye_jv }
+		prerequisite = { focus = PRC_zgrmjszzdx }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_jiefangxibei
+	            }
+				NOT = { country_exists = XSM }
+            }
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					NOT = { country_exists = XSM }					
+				}
+				random_core_state = {
+					limit = {
+			            is_controlled_by = ROOT
+		            }
+					add_building_construction = {
+	                    type = arms_factory
+	                    level = 2
+					    instant_build = yes
+                    }
+				}
+				random_core_state = {
+					limit = {
+			            is_controlled_by = ROOT
+		            }
+					add_building_construction = {
+	                    type = arms_factory
+	                    level = 2
+					    instant_build = yes
+                    }
+				}
+				random_core_state = {
+					limit = {
+			            is_controlled_by = ROOT
+		            }
+					add_building_construction = {
+	                    type = arms_factory
+	                    level = 2
+					    instant_build = yes
+                    }
+				}
+			}
+			swap_ideas = {
+				remove_idea = PRC_jun_shi_gong_ye_jv
+				add_idea = PRC_xi_bei_bing_gong_chang
+			}
+		}
+	}
+
+	focus = {#主动出击
+		text_icon = IAR_focus_SOV
+		id = PRC_zhu_dong_chu_ji
+		icon = GFX_focus_PRC_zhu_dong_chu_ji
+		cost = 1
+		x = 0
+		y = 3
+		relative_position_id = PRC_xxzh_kyly
+		prerequisite = { focus = PRC_kdsqgjd }
+		prerequisite = { focus = PRC_xxzh_kyly }
+		completion_reward = {
+			add_timed_idea = {
+				idea = PRC_zhu_dong_chu_ji
+				days = 140
+			}
+		}
+	}
+
+	focus = {#全面抗战
+		text_icon = IAR_focus_CHI_PRC
+		id = PRC_quan_mian_kang_zhan
+		icon = GFX_focus_chi_subdue_the_sentinels
+		cost = 0
+		x = 0
+		y = 1
+		relative_position_id = PRC_zhu_dong_chu_ji
+		allow_branch = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		available = {
+			always = no
+		}
+		completion_reward = {
+			hidden_effect = {
+				country_event = { id = PRC_zhuxian.102 days = 10 }
+			}
+		}
+	}
+
+	focus = {#持久抗战
+		text_icon = IAR_focus_CHI_PRC
+		id = PRC_chi_jiu_kang_zhan
+		icon = CHI_WOR_encircle_the_enemy
+		cost = 0
+		x = -1
+		y = 1
+		relative_position_id = PRC_quan_mian_kang_zhan
+		available = {
+			always = no
+		}
+		prerequisite = { focus = PRC_quan_mian_kang_zhan }
+		mutually_exclusive = { focus = PRC_shi_shi_nan_liao }
+		completion_reward = {
+			custom_effect_tooltip = PRC_chi_jiu_kang_zhan_tt
+		}
+	}
+
+	focus = {#与国民党接洽
+		text_icon = IAR_focus_CHI_PRC
+		id = PRC_ygmdjq
+		icon = CHI_WOR_japan_is_defeated
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_chi_jiu_kang_zhan
+		prerequisite = { focus = PRC_chi_jiu_kang_zhan }
+		completion_reward = {
+			custom_effect_tooltip = PRC_ygmdjq_tt
+		}
+	}
+
+	focus = {#重回统一战线
+		text_icon = IAR_focus_CHI_PRC
+		id = PRC_chtyzx
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		icon = CHI_WOR_1939_1940_offensive
+		cost = 1
+		x = 1
+		y = 1
+		relative_position_id = PRC_ygmdjq
+		prerequisite = { focus = PRC_ygmdjq }
+		completion_reward = {
+			CHI  = {
+				add_to_faction = PRC
+			}
+			custom_effect_tooltip = PRC_chtyzx_tt
+		}
+	}
+
+	focus = {#世事难料……
+		text_icon = IAR_focus_SOV
+		id = PRC_shi_shi_nan_liao
+		icon = GFX_focus_CHI_LAR_Seeking_countermeasures
+		cost = 0
+		x = 1
+		y = 1
+		relative_position_id = PRC_quan_mian_kang_zhan
+		prerequisite = { focus = PRC_quan_mian_kang_zhan }
+		mutually_exclusive = { focus = PRC_chi_jiu_kang_zhan }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_shi_shi_nan_liao_tt
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	focus = {#解放西北
+		text_icon = IAR_focus_SOV
+		id = PRC_jie_fang_xi_bei
+		icon = GFX_goal_PRC_attack_ma_clique
+		cost = 3
+		x = -3
+		y = 1
+		relative_position_id = PRC_zhu_dong_chu_ji
+		prerequisite = { focus = PRC_zhu_dong_chu_ji }
+		completion_reward = {
+			declare_war_on = {
+				target = XSM
+				type = annex_everything
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jingrui
+			hidden_effect = {
+				division_template = {
+				    name = "教导总队"
+				    division_names_group = PRC_PLA_00
+				    regiments = { 
+					    infantry = { x = 0 y = 0 }
+		                infantry = { x = 0 y = 1 }
+		                infantry = { x = 0 y = 2 }
+		                infantry = { x = 0 y = 3 }
+    
+		                infantry = { x = 1 y = 0 }	 
+		                infantry = { x = 1 y = 1 }
+		                infantry = { x = 1 y = 2 }
+		                infantry = { x = 1 y = 3 }
+
+		                infantry = { x = 2 y = 0 }	 
+		                infantry = { x = 2 y = 1 }
+		                infantry = { x = 2 y = 2 }
+		                infantry = { x = 2 y = 3 }
+
+					    artillery_brigade = { x = 3 y = 0 }	 
+		                artillery_brigade = { x = 3 y = 1 }
+		                artillery_brigade = { x = 3 y = 2 }
+		                artillery_brigade = { x = 3 y = 3 }
+				    }
+				    regimental_support = {
+                        fire_support = { x = 0 y = 0 }
+					    fire_support = { x = 1 y = 0 }
+					    fire_support = { x = 2 y = 0 }
+					    field_guns = { x = 3 y = 0 }
+                    }
+				    support = {
+			            artillery = { x = 0 y = 0 }
+			            engineer = { x = 0 y = 1 }
+			            recon = { x = 0 y = 2 }
+			            field_hospital = { x = 0 y = 3 }
+			            logistics_company = { x = 0 y = 4 }
+		            }
+			    }
+				756 = {
+				    create_unit = {
+					    division = "division_template =\"教导总队\" start_experience_factor = 1 start_equipment_factor = 1"
+					    owner = ROOT
+					    count = 1
+				    }
+			    }
+			}
+		}
+	}
+
+	focus = {#西北的胜利
+		text_icon = IAR_focus_SOV
+		id = PRC_xi_bei_de_sheng_li
+		icon = GFX_focus_PRC_clxbgfzf
+		cost = 0.2
+		x = 0
+		y = 2
+		relative_position_id = PRC_jie_fang_xi_bei
+		prerequisite = { focus = PRC_jie_fang_xi_bei }
+		available = {
+			NOT = { country_exists = XSM }
+		}
+		completion_reward = {
+			remove_ideas = PRC_Shadow_of_the_defeat_of_FifthAE_War
+			custom_effect_tooltip = PRC_xxzh_tt
+			add_to_variable = { CPC_xxzh_stability_weekly = 0.001 tooltip = stability_weekly_tt }
+			add_to_variable = { CPC_xxzh_war_support_weekly = 0.001 tooltip = war_support_weekly_tt }
+			add_to_variable = { CPC_xxzh_communism_drift = 0.02 tooltip = communism_drift_tt }
+			add_to_variable = { CPC_xxzh_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { CPC_xxzh_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { CPC_xxzh_army_strength_factor = 0.03 tooltip = army_strength_factor_tt }
+			add_to_variable = { CPC_xxzh_land_reinforce_rate = 0.01 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { CPC_xxzh_political_power_gain = 0.05 tooltip = political_power_gain_tt }
+			add_to_variable = { CPC_xxzh_weekly_manpower = 150 tooltip = weekly_manpower_tt }
+			add_to_variable = { CPC_xxzh_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {#扩大苏区根据地
+		text_icon = IAR_focus_SOV
+		id = PRC_kdsqgjd
+		icon = GFX_focus_prc_Roundabout_Tactics
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = PRC_chong_zhen_hong_jun
+		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+		completion_reward = {
+			add_command_power = 50
+			add_ideas = PRC_fazhanfangzhen
+		}
+	}
+
+	focus = {#游击战术理论
+		text_icon = IAR_focus_SOV
+		id = PRC_yjzsll
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		icon = GFX_focus_prc_mountain_division
+		cost = 0
+		x = 3
+		y = 1
+		allow_branch = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		available = {
+			always = no
+		}
+		relative_position_id = PRC_kdsqgjd
+		completion_reward = {
+			add_dynamic_modifier = {
+				modifier = PRC_Guerrilla_warfare
+			}
+			set_variable = { PRC_gw_army_org_factor = 0 }
+			set_variable = { PRC_gw_army_morale_factor = 0 }
+			set_variable = { PRC_gw_army_strength_factor = 0 }
+			set_variable = { PRC_gw_attrition = 0 }
+			set_variable = { PRC_gw_org_loss_when_moving = 0 }
+			set_variable = { PRC_gw_out_of_supply_factor = 0 }
+			set_variable = { PRC_gw_recon_factor = 0 }
+			set_variable = { PRC_gw_max_command_power = 0 }
+			set_variable = { PRC_gw_command_power_gain_mult = 0 }
+			set_variable = { PRC_gw_experience_loss_factor = 0 }
+			set_variable = { PRC_gw_supply_node_range = 0 }
+			set_variable = { PRC_gw_no_supply_grace = 0 }
+			set_variable = { PRC_gw_army_core_attack_factor = 0.005 tooltip = army_core_attack_factor_tt }
+			set_variable = { PRC_gw_army_core_defence_factor = 0.005 tooltip = army_core_defence_factor_tt }
+			set_variable = { PRC_gw_land_night_attack = 0 }
+			set_variable = { PRC_gw_pocket_penalty = -0.01 tooltip = pocket_penalty_tt }
+			set_variable = { PRC_gw_terrain_penalty_reduction = 0 }
+			set_variable = { PRC_gw_river_crossing_factor = 0 }
+			set_variable = { PRC_gw_max_dig_in = 0 }
+			set_variable = { PRC_gw_dig_in_speed_factor = 0 }
+			set_variable = { PRC_gw_modifier_army_sub_unit_militia_attack_factor = 0 }
+			set_variable = { PRC_gw_modifier_army_sub_unit_militia_defence_factor = 0 }
+			set_variable = { PRC_gw_modifier_army_sub_unit_militia_max_org_factor = 0 }
+			set_variable = { PRC_gw_modifier_army_sub_unit_irregular_infantry_attack_factor = 0 }
+			set_variable = { PRC_gw_modifier_army_sub_unit_irregular_infantry_defence_factor = 0 }
+			set_variable = { PRC_gw_modifier_army_sub_unit_irregular_infantry_max_org_factor = 0 }
+			set_variable = { PRC_gw_resistance_growth_on_our_occupied_states = 0 }
+			set_variable = { PRC_gw_compliance_growth_on_our_occupied_states = 0 }
+			set_variable = { PRC_gw_resistance_decay_on_our_occupied_states = 0 }
+		}
+	}
+
+	focus = {#发扬游击传统
+		text_icon = IAR_focus_SOV
+		id = PRC_fyyjct
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		icon = GFX_focus_PRC_fyyjct
+		cost = 2
+		x = -3
+		y = 1
+		relative_position_id = PRC_yjzsll
+		prerequisite = { focus = PRC_yjzsll }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = {	PRC_gw_recon_factor = 0.05 tooltip = recon_factor_tt }
+			add_to_variable = { PRC_gw_army_org_factor = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { PRC_gw_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { PRC_gw_land_night_attack = 0.02 tooltip = land_night_attack_tt }
+			add_to_variable = { PRC_gw_out_of_supply_factor = -0.03 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {#战术穿插
+		text_icon = IAR_focus_SOV
+		id = PRC_zhan_shu_chuan_cha
+		icon = GFX_focus_PRC_raid_weapon_depots
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_fyyjct
+		prerequisite = { focus = PRC_fyyjct }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_land_night_attack = 0.03 tooltip = land_night_attack_tt }
+			add_to_variable = { PRC_gw_recon_factor = 0.04 tooltip = recon_factor_tt }
+            add_to_variable = { PRC_gw_max_command_power = 10 tooltip = max_command_power_tt }
+            add_to_variable = { PRC_gw_command_power_gain_mult = 0.03 tooltip = command_power_gain_mult_tt }
+            add_to_variable = { PRC_gw_terrain_penalty_reduction = 0.02 tooltip = terrain_penalty_reduction_tt }
+		}
+	}
+
+	focus = {#三三制战术
+		text_icon = IAR_focus_SOV
+		id = PRC_san_san_zhi_zhan_shu
+		icon = GFX_focus_generic_army_attack
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_fyyjct
+		prerequisite = { focus = PRC_fyyjct }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+            add_to_variable = { PRC_gw_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+            add_to_variable = { PRC_gw_army_strength_factor = 0.02 tooltip = army_strength_factor_tt }
+            add_to_variable = { PRC_gw_experience_loss_factor = -0.03 tooltip = experience_loss_factor_tt }
+		}
+	}
+
+	focus = {#贯彻十六字方针
+		text_icon = IAR_focus_SOV
+		id = PRC_gcslzfz
+		icon = GFX_focus_JAP_the_modern_ashigaru
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = PRC_fyyjct
+		prerequisite = { focus = PRC_zhan_shu_chuan_cha }
+		prerequisite = { focus = PRC_san_san_zhi_zhan_shu }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_org_loss_when_moving = -0.03 tooltip = org_loss_when_moving_tt }
+            add_to_variable = { PRC_gw_recon_factor = 0.06 tooltip = recon_factor_tt }
+            add_to_variable = { PRC_gw_pocket_penalty = -0.04 tooltip = pocket_penalty_tt }
+            add_to_variable = { PRC_gw_no_supply_grace = 24 tooltip = no_supply_grace_tt }
+            add_to_variable = { PRC_gw_out_of_supply_factor = -0.03 tooltip = out_of_supply_factor_tt }
+		}
+	}
+
+	focus = {#运动战
+		text_icon = IAR_focus_SOV
+		id = PRC_yun_dong_zhan
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		icon = GFX_focus_PRC_yun_dong_zhan
+		cost = 2
+		x = 3
+		y = 1
+		relative_position_id = PRC_yjzsll
+		prerequisite = { focus = PRC_yjzsll }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_org_loss_when_moving = -0.04 tooltip = org_loss_when_moving_tt }
+            add_to_variable = { PRC_gw_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+            add_to_variable = { PRC_gw_terrain_penalty_reduction = 0.03 tooltip = terrain_penalty_reduction_tt }
+			add_to_variable = { PRC_gw_river_crossing_factor = -0.05 tooltip = river_crossing_factor_tt }
+		}
+	}
+
+	focus = {#诱敌深入
+		text_icon = IAR_focus_SOV
+		id = PRC_you_di_shen_ru
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		icon = GFX_focus_CHI_guerrilla_warfare
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_yun_dong_zhan
+		prerequisite = { focus = PRC_yun_dong_zhan }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_out_of_supply_factor = -0.04 tooltip = out_of_supply_factor_tt }
+            add_to_variable = { PRC_gw_pocket_penalty = -0.04 tooltip = pocket_penalty_tt }
+			add_to_variable = { PRC_gw_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+            add_to_variable = { PRC_gw_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+            add_to_variable = { PRC_gw_resistance_decay_on_our_occupied_states = -0.08 tooltip = resistance_decay_on_our_occupied_states_tt }
+		}
+	}
+
+	focus = {#防御态势
+		text_icon = IAR_focus_SOV
+		id = PRC_fang_yu_tai_shi
+		icon = GFX_goal_generic_defence
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_yun_dong_zhan
+		prerequisite = { focus = PRC_yun_dong_zhan }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { PRC_gw_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+            add_to_variable = { PRC_gw_dig_in_speed_factor = 0.03 tooltip = dig_in_speed_factor_tt }
+            add_to_variable = { PRC_gw_max_dig_in = 1 tooltip = max_dig_in_tt }
+            add_to_variable = { PRC_gw_supply_node_range = 0.05 tooltip = supply_node_range_tt }
+		}
+	}
+
+	focus = {#动员人民群众
+		text_icon = IAR_focus_SOV
+		id = PRC_dyrmqz
+		icon = GFX_focus_generic_spur_communist_revolutions
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = PRC_yun_dong_zhan
+		prerequisite = { focus = PRC_you_di_shen_ru }
+		prerequisite = { focus = PRC_fang_yu_tai_shi }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_modifier_army_sub_unit_irregular_infantry_attack_factor = 0.10 tooltip = modifier_army_sub_unit_irregular_infantry_attack_factor_tt }
+            add_to_variable = { PRC_gw_modifier_army_sub_unit_irregular_infantry_defence_factor = 0.10 tooltip = modifier_army_sub_unit_irregular_infantry_defence_factor_tt }
+            add_to_variable = { PRC_gw_modifier_army_sub_unit_irregular_infantry_max_org_factor = 0.10 tooltip = modifier_army_sub_unit_irregular_infantry_max_org_factor_tt }
+            add_to_variable = { PRC_gw_resistance_growth_on_our_occupied_states = 0.07 tooltip = resistance_growth_on_our_occupied_states_tt }
+            add_to_variable = { PRC_gw_resistance_decay_on_our_occupied_states = -0.07 tooltip = resistance_decay_on_our_occupied_states_tt }
+            add_to_variable = { PRC_gw_compliance_growth_on_our_occupied_states = -0.07 tooltip = compliance_growth_on_our_occupied_states_tt }
+		}
+	}
+
+	focus = {#借鉴反围剿经验
+		text_icon = IAR_focus_SOV
+		id = PRC_jjfwjjy
+		icon = GFX_focus_PRC_jjfwjjy
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = PRC_yjzsll
+		prerequisite = { focus = PRC_yjzsll }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_army_org_factor = 0.02 tooltip = army_org_factor_tt }
+			add_to_variable = { PRC_gw_army_strength_factor = 0.01 tooltip = army_strength_factor_tt }
+			add_to_variable = { PRC_gw_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+            add_to_variable = { PRC_gw_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+            add_to_variable = { PRC_gw_dig_in_speed_factor = 0.04 tooltip = dig_in_speed_factor_tt }
+            add_to_variable = { PRC_gw_max_dig_in = 1 tooltip = max_dig_in_tt }
+		}
+	}
+
+	focus = {#规划战术理论
+		text_icon = IAR_focus_SOV
+		id = PRC_ghzsll
+		icon = GFX_focus_PRC_yjzsll
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_jjfwjjy
+		prerequisite = { focus = PRC_jjfwjjy }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_army_morale_factor = 0.06 tooltip = army_morale_factor_tt }
+			add_to_variable = { PRC_gw_army_strength_factor = 0.01 tooltip = army_strength_factor_tt }
+            add_to_variable = { PRC_gw_out_of_supply_factor = -0.03 tooltip = out_of_supply_factor_tt }
+            add_to_variable = { PRC_gw_supply_node_range = 0.05 tooltip = supply_node_range_tt }
+            add_to_variable = { PRC_gw_no_supply_grace = 24 tooltip = no_supply_grace_tt }
+			add_trait = {
+				character = PRC_liu_shaoqi
+				slot = political_advisor
+				trait = PRC_guerilla_warfare_strategist
+			}
+			if = {
+				limit = {
+					has_country_leader = {
+		                character = PRC_mao_zedong
+		                ruling_only = yes
+	                }
+				}
+				PRC_mao_zedong = {
+				    add_country_leader_trait = PRC_Guerrilla_warfare_theorist
+			    }
+			}
+		}
+	}
+
+	focus = {#利用基层网络
+		text_icon = IAR_focus_SOV
+		id = PRC_lyjcwl
+		icon = HNN_guo_jia_yu_ge_ming
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = PRC_ghzsll
+		prerequisite = { focus = PRC_ghzsll }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_army_strength_factor = 0.01 tooltip = army_strength_factor_tt }
+			add_to_variable = { PRC_gw_modifier_army_sub_unit_militia_attack_factor = 0.10 tooltip = modifier_army_sub_unit_militia_attack_factor_tt }
+            add_to_variable = { PRC_gw_modifier_army_sub_unit_militia_defence_factor = 0.10 tooltip = modifier_army_sub_unit_militia_defence_factor_tt }
+            add_to_variable = { PRC_gw_modifier_army_sub_unit_militia_max_org_factor = 0.10 tooltip = modifier_army_sub_unit_militia_max_org_factor_tt }
+            add_to_variable = { PRC_gw_resistance_growth_on_our_occupied_states = 0.08 tooltip = resistance_growth_on_our_occupied_states_tt }
+            add_to_variable = { PRC_gw_compliance_growth_on_our_occupied_states = -0.08 tooltip = compliance_growth_on_our_occupied_states_tt }
+		}
+	}
+
+	focus = {#人民战争的汪洋大海
+		text_icon = IAR_focus_SOV
+		id = PRC_rmzzdwydh
+		icon = GFX_focus_PRC_rmzzdwydh
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_lyjcwl
+		prerequisite = { focus = PRC_lyjcwl }
+		prerequisite = { focus = PRC_gcslzfz }
+		prerequisite = { focus = PRC_dyrmqz }
+		completion_reward = {
+			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
+			add_to_variable = { PRC_gw_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+            add_to_variable = { PRC_gw_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+            add_to_variable = { PRC_gw_out_of_supply_factor = -0.03 tooltip = out_of_supply_factor_tt }
+            add_to_variable = { PRC_gw_recon_factor = 0.03 tooltip = recon_factor_tt }
+            add_to_variable = { PRC_gw_terrain_penalty_reduction = 0.03 tooltip = terrain_penalty_reduction_tt }
+			add_ideas = PRC_rmzzdwydh
+		}
+	}
+
+	focus = {#成立西北国防政府
+		text_icon = IAR_focus_SOV
+		id = PRC_clxbgfzf
+		icon = GFX_focus_PRC_guofangzhengfu
+		cost = 1
+		x = 0
+		y = 1
+		relative_position_id = PRC_shi_shi_nan_liao
+		prerequisite = { focus = PRC_shi_shi_nan_liao }
+		allow_branch = {
+			has_completed_focus = PRC_shi_shi_nan_liao
+		}
+		available = {
+			has_completed_focus = PRC_xi_bei_de_sheng_li
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.22
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	focus = {#红星照耀中国
+		text_icon = IAR_focus_SOV
+		id = PRC_ge_ming_xin_pian_zhang
+		icon = GFX_focus_PRC_ge_ming_xin_pian_zhang
+		cost = 1
+		x = 0
+		y = 3
+		relative_position_id = PRC_ygmdjq
+		allow_branch = {
+			has_completed_focus = PRC_clxbgfzf
+		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_ge_ming_qian_jing_1
+				add_idea = PRC_ge_ming_qian_jing_2
+			}
+			custom_effect_tooltip = PRC_quanlipingheng
+			hidden_effect = {
+				set_power_balance = {
+	                id = PRC_People_and_Revolution
+	                left_side = PRC_People
+	                right_side = PRC_Revolution
+	                set_value = 0
+                }
+			}
+		}
+	}
+
+	focus = {#人民的社会主义
+		text_icon = IAR_focus_SOV
+		id = PRC_rmdshzy
+		icon = HNN_dang_nei_xie_shang
+		cost = 1
+		x = -10
+		y = 1
+		relative_position_id = PRC_ge_ming_xin_pian_zhang
+		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+		completion_reward = {
+			add_political_power = 25
+			add_popularity = { ideology = communism popularity = 0.05 }
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.10
+			}
+			unlock_decision_tooltip = PRC_serve_the_people
+		}
+	}
+
+	focus = {#西北人民政府土地改革法
+		text_icon = IAR_focus_SOV
+		id = PRC_gfzftdggf
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		icon = GFX_focus_PRC_gfzftdggf
+		cost = 2
+		x = 0
+		y = 10
+		relative_position_id = PRC_dhhy
+		prerequisite = { focus = PRC_rmdshzy }
+		completion_reward = {
+			add_political_power = 25
+			unlock_decision_tooltip = PRC_Land_reform
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CHI_wang_guanlan
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			country_event = PRC_zhuxian.31
+			hidden_effect = {
+				country_event = { id = PRC_zhuxian.41 days = 5 }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_tugai
+		}
+	}
+
+	focus = {#没收地主土地
+		text_icon = IAR_focus_SOV
+		id = PRC_msdztd
+		icon = HNN_tian_ye_hong_lai
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_gfzftdggf
+		prerequisite = { focus = PRC_gfzftdggf }
+		mutually_exclusive = { focus = PRC_whtdzc }
+		available = {
+			NOT = {
+				has_country_flag = PRC_minzumaodun
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_jijintugai
+			custom_effect_tooltip = tooltip_white_line
+			add_political_power = -50
+			add_stability = -0.10
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_wangguanlan_flag
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 3
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 3
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 3
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 3
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 3
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 3
+					    instant_build = yes 
+				    }
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_wangguanlan_flag } 
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+			}
+			swap_ideas = {
+				remove_idea = PRC_Farmer_Focus
+				add_idea = PRC_Farmer_Focus_left_1
+			}
+			add_timed_idea = {
+				idea = PRC_tie_wan_tu_gai
+				days = 90
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_factory_msdztd
+		}
+	}
+
+	focus = {#温和土地政策
+		text_icon = IAR_focus_SOV
+		id = PRC_whtdzc
+		icon = HNN_guo_jia_yu_ge_ming
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_gfzftdggf
+		prerequisite = { focus = PRC_gfzftdggf }
+		mutually_exclusive = { focus = PRC_msdztd }
+		available = {
+			NOT = {
+				has_country_flag = PRC_minzumaodun
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_wenhetugai
+			custom_effect_tooltip = tooltip_white_line
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_wangguanlan_flag
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_wangguanlan_flag } 
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 1
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 1
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 1
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 1
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 1
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 1
+					    instant_build = yes 
+				    }
+			    }
+			}
+			swap_ideas = {
+				remove_idea = PRC_Farmer_Focus
+				add_idea = PRC_Farmer_Focus_right_1
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_factory_msdztd
+		}
+	}
+
+	focus = {#平均分配土地
+		text_icon = IAR_focus_SOV
+		id = PRC_pjfptd
+		icon = HNN_tong_xiang
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_msdztd
+		prerequisite = { focus = PRC_msdztd }
+		available = {
+			NOT = {
+				has_country_flag = PRC_minzumaodun
+			}
+		}
+		completion_reward = {
+			add_political_power = -25
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_wangguanlan_flag
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 3
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 3
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 3
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 3
+					    instant_build = yes 
+				    }
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_wangguanlan_flag } 
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+			}
+			swap_ideas = {
+				remove_idea = PRC_Farmer_Focus_left_1
+				add_idea = PRC_Farmer_Focus_left_2
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_factory_msdztd
+		}
+	}
+
+	focus = {#减租减息
+		text_icon = IAR_focus_SOV
+		id = PRC_jian_zu_jian_xi
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		icon = GFX_focus_PRC_hfjjcf
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_whtdzc
+		prerequisite = { focus = PRC_whtdzc }
+		available = {
+			NOT = {
+				has_country_flag = PRC_minzumaodun
+			}
+		}
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_wangguanlan_flag
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_wangguanlan_flag } 
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 1
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 1
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 1
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 1
+					    instant_build = yes 
+				    }
+			    }
+			}
+			swap_ideas = {
+				remove_idea = PRC_Farmer_Focus_right_1
+				add_idea = PRC_Farmer_Focus_right_2
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_factory_msdztd
+		}
+	}
+
+	focus = {#发动群众
+		text_icon = IAR_focus_SOV
+		id = PRC_fa_dong_qun_zhong
+		icon = LEC_zi_you_ren_de_lian_he
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_whtdzc
+		prerequisite = { focus = PRC_msdztd focus = PRC_whtdzc }
+		available = {
+			NOT = {
+				has_country_flag = PRC_minzumaodun
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = {
+					has_completed_focus = PRC_msdztd
+				}
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = 0.05
+			    }
+			}
+			else_if = {
+				limit = {
+					has_completed_focus = PRC_whtdzc
+				}
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = -0.05
+			    }
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			add_timed_idea = {
+				idea = PRC_fa_dong_qun_zhong
+				days = 540
+			}
+		}
+	}
+
+	focus = {#扶持自耕农
+		text_icon = IAR_focus_SOV
+		id = PRC_fu_chi_zi_geng_nong
+		icon = FNG_xiang_chun_jian_she
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_fa_dong_qun_zhong
+		prerequisite = { focus = PRC_jian_zu_jian_xi }
+		prerequisite = { focus = PRC_fa_dong_qun_zhong }
+		available = {
+			NOT = {
+				has_country_flag = PRC_minzumaodun
+			}
+		}
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_wangguanlan_flag
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_wangguanlan_flag } 
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 1
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 1
+					    instant_build = yes 
+				    }
+			    }
+			}
+			swap_ideas = {
+				remove_idea = PRC_Farmer_Focus_right_2
+				add_idea = PRC_Farmer_Focus_right_3
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_factory_msdztd
+		}
+	}
+
+	focus = {#粉碎地方乡保
+		text_icon = IAR_focus_SOV
+		id = PRC_chdfxb
+		icon = GFX_HNN_zheng_bian_yi_qie_li_liang
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_pjfptd
+		prerequisite = { focus = PRC_pjfptd }
+		prerequisite = { focus = PRC_fa_dong_qun_zhong }
+		available = {
+			NOT = {
+				has_country_flag = PRC_minzumaodun
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_qianghuatugai
+			custom_effect_tooltip = tooltip_white_line
+			add_political_power = -25
+			add_stability = -0.05
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_wangguanlan_flag
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 3
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 3
+					    instant_build = yes 
+				    }
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_wangguanlan_flag } 
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+			}
+			swap_ideas = {
+				remove_idea = PRC_Farmer_Focus_left_2
+				add_idea = PRC_Farmer_Focus_left_3
+			}
+			hidden_effect = {
+				every_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						has_dynamic_modifier = {
+			                modifier = PRC_land_revolution_map
+		                }
+					}
+					remove_dynamic_modifier = {
+						modifier = PRC_land_revolution_map
+					}
+					add_dynamic_modifier = {
+						modifier = PRC_land_revolution_map_left
+					}
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_factory_msdztd
+		}
+	}
+
+	focus = {#开展扫盲运动
+		text_icon = IAR_focus_SOV
+		id = PRC_kzsmyd
+		icon = GFX_focus_CHI_education
+		cost = 4
+		x = -6
+		y = 2
+		relative_position_id = PRC_ge_ming_xin_pian_zhang
+		prerequisite = { focus = PRC_rmdshzy }
+		completion_reward = {
+			add_research_slot = 1
+			CHI_improve_illiterate_populace_effect = yes
+		}
+	}
+
+	focus = {#创办人民报
+		text_icon = IAR_focus_SOV
+		id = PRC_chuang_ban_ren_min_bao
+		icon = HNN_chun_tian
+		cost = 1
+		x = 0
+		y = 2
+		relative_position_id = PRC_rmdshzy
+		prerequisite = { focus = PRC_gfzftdggf }
+		prerequisite = { focus = PRC_kzsmyd }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = PRC_renminbao
+			set_country_flag = PRC_ren_min_bao
+		}
+	}
+
+	focus = {#走向群众教育
+		text_icon = IAR_focus_SOV
+		id = PRC_zxqzjy
+		icon = GFX_focus_PRC_bxszkb
+		cost = 2
+		x = -2
+		y = 1
+		relative_position_id = PRC_kzsmyd
+		prerequisite = { focus = PRC_kzsmyd }
+		mutually_exclusive = { focus = PRC_yi_wu_jiao_yu }
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = {
+				name = PRC_zxqzjy
+				category = industry
+				bonus = 1
+				uses = 1
+			}
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			add_ideas = PRC_qunzhongluxian_1
+		}
+	}
+
+	focus = {#基层群众办学
+		text_icon = IAR_focus_SOV
+		id = PRC_jcqzbf
+		icon = HNN_chan_ye_de_ming_zhu
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_zxqzjy
+		prerequisite = { focus = PRC_zxqzjy }
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			CHI_improve_illiterate_populace_effect = yes
+			if = {
+		        limit = { has_idea = PRC_qunzhongluxian_1 }
+		        swap_ideas = {
+			        remove_idea = PRC_qunzhongluxian_1
+			        add_idea = PRC_qunzhongluxian_2
+		        }
+	        }
+	        else_if = {
+		        limit = { has_idea = PRC_qunzhongluxian_2 }
+		        swap_ideas = {
+			        remove_idea = PRC_qunzhongluxian_2
+			        add_idea = PRC_qunzhongluxian_3
+		        }
+	        }
+		}
+	}
+
+	focus = {#创办工农夜校
+		text_icon = IAR_focus_SOV
+		id = PRC_chuang_ban_ye_xiao
+		icon = GFX_NYC_Educating_Communities_Harlem
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_zxqzjy
+		prerequisite = { focus = PRC_zxqzjy }
+		completion_reward = {
+			add_political_power = 25
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			CHI_improve_illiterate_populace_effect = yes
+			if = {
+		        limit = { has_idea = PRC_qunzhongluxian_1 }
+		        swap_ideas = {
+			        remove_idea = PRC_qunzhongluxian_1
+			        add_idea = PRC_qunzhongluxian_2
+		        }
+	        }
+	        else_if = {
+		        limit = { has_idea = PRC_qunzhongluxian_2 }
+		        swap_ideas = {
+			        remove_idea = PRC_qunzhongluxian_2
+			        add_idea = PRC_qunzhongluxian_3
+		        }
+	        }
+			add_timed_idea = {
+				idea = PRC_chuang_ban_ye_xiao
+				days = 180
+			}
+		}
+	}
+
+	focus = {#劳动与知识
+		text_icon = IAR_focus_SOV
+		id = PRC_lao_dong_yu_zhi_shi
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		icon = GFX_focus_PRC_lao_dong_yu_zhi_shi
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = PRC_zxqzjy
+		prerequisite = { focus = PRC_jcqzbf }
+		prerequisite = { focus = PRC_chuang_ban_ye_xiao }
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			swap_ideas = {
+				remove_idea = PRC_qunzhongluxian_3
+				add_idea = PRC_qunzhongluxian_4
+			}
+			hidden_effect = {
+				if = {
+				    limit = {
+					    has_country_flag = PRC_pengzhen_flag
+				    }
+				    add_ideas = PRC_lao_dong_yu_zhi_shi
+			    }
+			}
+			unlock_decision_tooltip = PRC_Organize_educational_activities
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_ldyzs
+		}
+	}
+
+	focus = {#社会主义红旗下
+		text_icon = IAR_focus_SOV
+		id = PRC_shzyhqx
+		icon = HNN_gao_ju_huo_ju
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = PRC_lao_dong_yu_zhi_shi
+		prerequisite = { focus = PRC_chdfxb focus = PRC_fu_chi_zi_geng_nong }
+		prerequisite = { focus = PRC_lao_dong_yu_zhi_shi }
+		mutually_exclusive = { focus = PRC_xsdzgrm }
+		completion_reward = {
+			add_research_slot = 1
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.10
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			add_ideas = PRC_shzyhqx
+			custom_effect_tooltip = PRC_xxzh_tt
+			add_to_variable = { CPC_xxzh_stability_weekly = 0.001 tooltip = stability_weekly_tt }
+			add_to_variable = { CPC_xxzh_war_support_weekly = 0.001 tooltip = war_support_weekly_tt }
+			add_to_variable = { CPC_xxzh_communism_drift = 0.02 tooltip = communism_drift_tt }
+			add_to_variable = { CPC_xxzh_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { CPC_xxzh_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { CPC_xxzh_army_strength_factor = 0.03 tooltip = army_strength_factor_tt }
+			add_to_variable = { CPC_xxzh_land_reinforce_rate = 0.01 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { CPC_xxzh_political_power_gain = 0.05 tooltip = political_power_gain_tt }
+			add_to_variable = { CPC_xxzh_weekly_manpower = 150 tooltip = weekly_manpower_tt }
+			add_to_variable = { CPC_xxzh_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jiaoyu_left
+		}
+	}
+
+	focus = {#耕者有其田
+		text_icon = IAR_focus_SOV
+		id = PRC_xsdzgrm
+		icon = HNN_gu_li_nong_ye_shen_chan
+		cost = 3
+		x = -4
+		y = 1
+		relative_position_id = PRC_lao_dong_yu_zhi_shi
+		mutually_exclusive = { focus = PRC_shzyhqx }
+		prerequisite = { focus = PRC_chdfxb focus = PRC_fu_chi_zi_geng_nong }
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			add_ideas = PRC_xsdzgrm
+		}
+	}
+
+	focus = {#西北人民政府
+		text_icon = IAR_focus_SOV
+		id = PRC_gfzfxbrmzf
+		icon = GFX_focus_SOV_the_supreme_soviet
+		cost = 1
+		x = -2
+		y = 1
+		relative_position_id = PRC_ge_ming_xin_pian_zhang
+		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+		completion_reward = {
+			add_political_power = 25
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.10
+			}
+			country_event = PRC_zhuxian.32
+		}
+	}
+
+	focus = {#解放劳苦大众
+		text_icon = IAR_focus_SOV
+		id = PRC_jflkdz
+		icon = GFX_focus_PRC_Land_reform
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_gfzfxbrmzf
+		prerequisite = { focus = PRC_gfzfxbrmzf }
+		prerequisite = { focus = PRC_new_democratic_economy }
+		completion_reward = {
+			add_political_power = 25
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			unlock_decision_tooltip = PRC_expand_grassroots_consultation
+		}
+	}
+
+	focus = {#消灭阶级剥削
+		text_icon = IAR_focus_SOV
+		id = PRC_xmjjbx
+		icon = GFX_UKR_Molot_Newspaper
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_gfzfxbrmzf
+		prerequisite = { focus = PRC_gfzfxbrmzf }
+		prerequisite = { focus = PRC_new_democratic_economy }
+		completion_reward = {
+			add_political_power = 25
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			unlock_decision_tooltip = PRC_class_struggle
+		}
+	}
+
+	focus = {#扫除封建陋习
+		text_icon = IAR_focus_SOV
+		id = PRC_scfjlx
+		icon = HNN_wen_hua_wu_tuo_bang
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = PRC_jflkdz
+		prerequisite = { focus = PRC_yi_wu_jiao_yu }
+		completion_reward = {
+			country_event = PRC_zhuxian.36
+			add_political_power = 50
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			hidden_effect = {
+				if = {
+				    limit = {
+					    has_country_flag = PRC_liushaoqi_flag
+				    }
+				    add_ideas = PRC_hongsexinrenmin
+			    } 
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					infrastructure < 3
+				}
+				add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes 
+				}
+
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes 
+				}
+			}
+			add_timed_idea = {
+				idea = PRC_scfjlx
+				days = 180
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_scfjlx
+		}
+	}
+
+	focus = {#实行基层民主
+		text_icon = IAR_focus_SOV
+		id = PRC_sxjcmz
+		icon = GFX_focus_PRC_jcmzgg
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_xmjjbx
+		prerequisite = { focus = PRC_xmjjbx }
+		completion_reward = {
+			if = {
+				limit = {
+					has_country_flag = PRC_dongbiwu_flag
+				}
+				add_political_power = 100
+				add_stability = 0.10
+				add_ideas = PRC_jcmzgg
+			}
+			else_if = {
+				limit = { NOT = { has_country_flag = PRC_dongbiwu_flag } }
+				add_political_power = 50
+				add_stability = 0.05
+			}
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = -0.05
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_jcmzgg
+		}
+	}
+
+	focus = {#西北工农联盟总工会
+		text_icon = IAR_focus_SOV
+		id = PRC_xbgnlmzgh
+		icon = HNN_shi_he_zg_de_gong_tuan_zhu_yi
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = PRC_sxjcmz
+		prerequisite = { focus = PRC_da_sheng_chan_yun_dong }
+		prerequisite = { focus = PRC_sxjcmz }
+		completion_reward = {
+			country_event = PRC_zhuxian.34
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_raoshushi_flag
+				}
+				add_ideas = PRC_xbgnlmzgh_plus
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = -0.05
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_raoshushi_flag } 
+				}
+				add_ideas = PRC_xbgnlmzgh
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = -0.02
+			    }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_xbgnlmzgh
+		}
+	}
+
+	focus = {#人民代表会制度
+		text_icon = IAR_focus_SOV
+		id = PRC_ren_min_dai_biao_hui
+		icon = HNN_fa_dong_qun_zong
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_xbgnlmzgh
+		prerequisite = { focus = PRC_xbgnlmzgh }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.05
+			add_ideas = PRC_ren_min_dai_biao_hui
+			country_event = PRC_zhuxian.35
+		}
+	}
+
+	focus = {#人民民主专政
+		text_icon = IAR_focus_SOV
+		id = PRC_rmmzzz
+		icon = GFX_focus_PRC_CSA_victory
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_ren_min_dai_biao_hui
+		prerequisite = { focus = PRC_ren_min_dai_biao_hui }
+		completion_reward = {
+			add_political_power = 25
+			hidden_effect = {
+				if = {
+				    limit = {
+					    has_country_flag = PRC_yangshangkun_flag
+				    }
+				    swap_ideas = {
+					    remove_idea = PRC_ren_min_dai_biao_hui
+					    add_idea = PRC_rmmzzz
+				    }
+			    }
+			}
+			custom_effect_tooltip = PRC_idea_rmmzzz
+		}
+	}
+
+	focus = {#西北贸易总局
+		text_icon = IAR_focus_SOV
+		id = PRC_fzjswyh
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		icon = GFX_focus_UKR_UKP_Congress
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_xbgnlmzgh
+		prerequisite = { focus = PRC_xbgnlmzgh }
+		completion_reward = {
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = PRC_fzjswyh
+		}
+	}
+
+	focus = {#培养建设人才
+		text_icon = IAR_focus_SOV
+		id = PRC_pyjsrc
+		icon = HNN_ren_ming_zui_gao_fa_yuan
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_fzjswyh
+		prerequisite = { focus = PRC_fzjswyh }
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					infrastructure < 3
+				}
+				add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					infrastructure < 3
+				}
+				add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					infrastructure < 3
+				}
+				add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = PRC_zhangwentian_flag
+					}
+					add_ideas = PRC_pyjsrc
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_pyjsrc
+		}
+	}
+
+	focus = {#正规义务教育
+		text_icon = IAR_focus_SOV
+		id = PRC_yi_wu_jiao_yu
+		icon = GFX_GRU_syndicalist_education
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = PRC_kzsmyd
+		prerequisite = { focus = PRC_kzsmyd }
+		prerequisite = { focus = PRC_jflkdz }
+		mutually_exclusive = { focus = PRC_zxqzjy }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_yi_wu_jiao_yu
+				category = electronics
+				bonus = 1
+				uses = 1
+			}
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			add_ideas = PRC_yiwujiaoyu_1
+			add_timed_idea = {
+				idea = PRC_piexunshizi
+				days = 90
+			}
+		}
+	}
+
+	focus = {#普及初等教育
+		text_icon = IAR_focus_SOV
+		id = PRC_pjcdjy
+		icon = LEC_wei_yuan_hui
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_yi_wu_jiao_yu
+		prerequisite = { focus = PRC_yi_wu_jiao_yu }
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			CHI_improve_illiterate_populace_effect = yes
+			swap_ideas = {
+				remove_idea = PRC_yiwujiaoyu_1
+				add_idea = PRC_yiwujiaoyu_2
+			}
+		}
+	}
+
+	focus = {#师范教育制度
+		text_icon = IAR_focus_SOV
+		id = PRC_sfjyzd
+		icon = GFX_TEX_universal_education
+		cost = 3
+		x = -2
+		y = 2
+		relative_position_id = PRC_yi_wu_jiao_yu
+		prerequisite = { focus = PRC_pjcdjy }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_sfjyzd
+				category = computing_tech
+				bonus = 2
+				uses = 1
+			}
+			add_ideas = PRC_sfjyzd
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CHI_xu_teli
+		}
+	}
+
+	focus = {#提高基层群众素质
+		text_icon = IAR_focus_SOV
+		id = PRC_tgjcqzsz
+		icon = AUS_Tithes_Real_Education
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_yi_wu_jiao_yu
+		prerequisite = { focus = PRC_pjcdjy }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_tgjcqzsz
+				category = cat_production
+				bonus = 2
+				uses = 1
+			}
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			CHI_improve_illiterate_populace_effect = yes
+			swap_ideas = {
+				remove_idea = PRC_yiwujiaoyu_2
+				add_idea = PRC_yiwujiaoyu_3
+			}
+		}
+	}
+
+	focus = {#社会主义文化教育
+		text_icon = IAR_focus_SOV
+		id = PRC_shzywhjy
+		icon = GFX_focus_SOV_the_path_of_marxism_leninism
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_tgjcqzsz
+		prerequisite = { focus = PRC_tgjcqzsz }
+		prerequisite = { focus = PRC_sfjyzd }
+		completion_reward = {
+			add_political_power = 25
+			add_popularity = { ideology = communism popularity = 0.10 }
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.10
+			}
+			unlock_decision_tooltip = PRC_Emphasize_revolutionary_spirit
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = PRC_wangjiaxiang_flag
+					}
+					add_ideas = PRC_shzywhjy
+				}
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_shzywhjy
+		}
+	}
+
+	focus = {#劳动最光荣
+		text_icon = IAR_focus_SOV
+		id = PRC_lao_dong_zui_guang_rong
+		icon = GFX_focus_CHI_BZLGQY
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_sxjcmz
+		prerequisite = { focus = PRC_sxjcmz }
+		completion_reward = {
+			add_political_power = 25
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			add_ideas = PRC_lao_dong_zui_guang_rong
+			country_event = PRC_zhuxian.37
+		}
+	}
+
+	focus = {#为了更美好的未来
+		text_icon = IAR_focus_SOV
+		id = PRC_wlgmhdwl
+		icon = GFX_focus_PRC_wlgmhdwl
+		cost = 4
+		x = 0
+		y = 4
+		relative_position_id = PRC_gfzfxbrmzf
+		prerequisite = { focus = PRC_scfjlx focus = PRC_lao_dong_zui_guang_rong }
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = PRC_wlgmhdwl
+		}
+	}
+
+	focus = {#要为真理而斗争
+		text_icon = IAR_focus_SOV
+		id = PRC_ywzledz
+		icon = LEC_yong_bu_ting_xi
+		cost = 5
+		x = 0
+		y = 1
+		relative_position_id = PRC_wlgmhdwl
+		prerequisite = { focus = PRC_wlgmhdwl }
+		completion_reward = {
+			add_research_slot = 1
+			add_political_power = 100
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.10
+			}
+			hidden_effect = {
+				if = {
+				    limit = {
+					    has_idea = PRC_hongsexinrenmin
+				    }
+				    swap_ideas = {
+						remove_idea = PRC_hongsexinrenmin
+						add_idea = PRC_yaoweizhenli
+					}
+			    } 
+			}
+			custom_effect_tooltip = PRC_idea_ywzledz
+		}
+	}
+
+	focus = {#工农革命的先锋队
+		text_icon = IAR_focus_SOV
+		id = PRC_gngmdxfd
+		icon = GFX_focus_PRC_gngmdxfd
+		cost = 5
+		x = -1
+		y = 1
+		relative_position_id = PRC_ywzledz
+		mutually_exclusive = { focus = PRC_yxdzgrm }
+		prerequisite = { focus = PRC_ywzledz }
+		prerequisite = { focus = PRC_shzywhjy }
+		completion_reward = {
+			add_research_slot = 1
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.10
+			}
+			add_ideas = PRC_gngmdxfd
+			custom_effect_tooltip = PRC_xxzh_tt
+			add_to_variable = { CPC_xxzh_stability_weekly = 0.001 tooltip = stability_weekly_tt }
+			add_to_variable = { CPC_xxzh_war_support_weekly = 0.001 tooltip = war_support_weekly_tt }
+			add_to_variable = { CPC_xxzh_communism_drift = 0.02 tooltip = communism_drift_tt }
+			add_to_variable = { CPC_xxzh_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { CPC_xxzh_army_morale_factor = 0.03 tooltip = army_morale_factor_tt }
+			add_to_variable = { CPC_xxzh_army_strength_factor = 0.03 tooltip = army_strength_factor_tt }
+			add_to_variable = { CPC_xxzh_land_reinforce_rate = 0.01 tooltip = land_reinforce_rate_tt }
+			add_to_variable = { CPC_xxzh_political_power_gain = 0.05 tooltip = political_power_gain_tt }
+			add_to_variable = { CPC_xxzh_weekly_manpower = 150 tooltip = weekly_manpower_tt }
+			add_to_variable = { CPC_xxzh_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_defence_factor = 0.015 tooltip = army_core_defence_factor_tt }
+			unlock_decision_tooltip = PRC_Mobilize_armed_people
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jiaoyu_right
+		}
+	}
+
+	focus = {#英雄的中国人民
+		text_icon = IAR_focus_SOV
+		id = PRC_yxdzgrm
+		icon = GFX_focus_PRC_gmrmzqpb
+		cost = 5
+		x = 1
+		y = 1
+		relative_position_id = PRC_ywzledz
+		mutually_exclusive = { focus = PRC_gngmdxfd }
+		prerequisite = { focus = PRC_ywzledz }
+		completion_reward = {
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+			add_ideas = PRC_yxdzgrm
+		}
+	}
+
+	focus = {#东方红，太阳升
+		text_icon = IAR_focus_SOV
+		id = PRC_dfh_tys
+		icon = GFX_focus_PRC_dfh_tys
+		cost = 4
+		x = -8
+		y = 8
+		relative_position_id = PRC_ge_ming_xin_pian_zhang
+		prerequisite = { focus = PRC_shzyhqx focus = PRC_xsdzgrm }
+	    prerequisite = { focus = PRC_gngmdxfd focus = PRC_yxdzgrm }
+		completion_reward = {
+			country_event = PRC_zhuxian.38
+			swap_ideas = {
+				remove_idea = PRC_ge_ming_qian_jing_2
+				add_idea = PRC_ge_ming_qian_jing_3
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_dongfanghong
+		}
+	}
+
+	focus = {#新民主主义经济
+		text_icon = IAR_focus_SOV
+		id = PRC_new_democratic_economy
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		icon = GFX_focus_PRC_new_democratic_economy
+		cost = 3
+		x = 9
+		y = 1
+		relative_position_id = PRC_ge_ming_xin_pian_zhang
+		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+		completion_reward = {
+			add_ideas = IAR_intervention_economy
+			add_ideas = PRC_new_democracy_economy_1
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {#生产资料集体所有
+		text_icon = IAR_focus_SOV
+		id = PRC_sczljtsy
+		icon = GFX_JAP_denounce_the_moderates
+		cost = 2
+		x = -4
+		y = 1
+		relative_position_id = PRC_new_democratic_economy
+		prerequisite = { focus = PRC_new_democratic_economy }
+		completion_reward = {
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes 
+				}
+			}
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = PRC_chen_yun
+			add_timed_idea = {
+				idea = CHI_angry_from_business_1
+				days = 90
+			}
+		}
+	}
+
+	focus = {#公私合营
+		text_icon = IAR_focus_SOV
+		id = PRC_gong_si_he_ying
+		icon = HNN_ming_zu_ping_deng
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_sczljtsy
+		prerequisite = { focus = PRC_sczljtsy }
+		completion_reward = {
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			hidden_effect = {
+				if = {
+				    limit = {
+					    has_country_flag = PRC_chenyun_flag
+				    }
+				    swap_ideas = {
+					    remove_idea = PRC_new_democracy_economy_1
+					    add_idea = PRC_new_democracy_economy_2
+				    }
+				    add_power_balance_value = {
+				        id = PRC_People_and_Revolution
+				        value = -0.05
+			        }
+			    }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_new_democracy_economy
+		}
+	}
+
+	focus = {#苏联援助工业建设
+		text_icon = IAR_focus_SOV
+		id = PRC_slyzgyjs
+		icon = GFX_focus_PRC_slyzgyjs
+		cost = 2
+		x = 4
+		y = 1
+		relative_position_id = PRC_new_democratic_economy
+		prerequisite = { focus = PRC_new_democratic_economy }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_slyzgyjs
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = industry
+			}
+			add_dynamic_modifier = { modifier = PRC_heavy_industry_Four_year_plan }
+			unlock_decision_category_tooltip = PRC_Four_year_plan_for_heavy_industry
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = PRC_gosproyektstroy_1
+
+			custom_effect_tooltip = tooltip_white_line
+
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = PRC_Joint_research
+			SOV = {
+				add_timed_idea = {
+					idea = PRC_yuanzhu_cpc
+					days = 365
+				}
+			}
+			hidden_effect = {
+				756 = { 
+                    add_resource = {
+                        type = coal
+                        amount = 1000
+                    }
+			    }
+			}
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = PRC_li_fuchun
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_xibei_four_year_plan
+		}
+	}
+
+	focus = {#大生产运动
+		text_icon = IAR_focus_SOV
+		id = PRC_da_sheng_chan_yun_dong
+		icon = GFX_focus_PRC_da_sheng_chan_yun_dong
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_sczljtsy
+		prerequisite = { focus = PRC_sczljtsy }
+		completion_reward = {
+			country_event = PRC_zhuxian.33
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			add_ideas = PRC_da_sheng_chan_yun_dong
+		}
+	}
+
+	focus = {#建立农业合作社
+		text_icon = IAR_focus_SOV
+		id = PRC_jlnyhzs
+		icon = HNN_er_ci_ge_ming
+		cost = 3
+		x = 6
+		y = 3
+		relative_position_id = PRC_gfzfxbrmzf
+		prerequisite = { focus = PRC_da_sheng_chan_yun_dong }
+		available = {
+			OR = {
+				has_completed_focus = PRC_chdfxb
+				has_completed_focus = PRC_fu_chi_zi_geng_nong
+			}
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.45
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					infrastructure < 3
+				}
+				add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					infrastructure < 3
+				}
+				add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_chenyun_flag
+				}
+				add_ideas = PRC_jlnyhzs_plus
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = -0.05
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_chenyun_flag } 
+				}
+				add_ideas = PRC_jlnyhzs
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = -0.02
+			    }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_jlnyhzs
+		}
+	}
+
+	focus = {#建立工商业合作社
+		text_icon = IAR_focus_SOV
+		id = PRC_jlgsyhzs
+		icon = HNN_kuai_shu_cheng_shi_hua
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_gong_si_he_ying
+		prerequisite = { focus = PRC_gong_si_he_ying }
+		completion_reward = {
+			country_event = PRC_zhuxian.46
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_chenyun_flag
+				}
+				add_ideas = PRC_jlgsyhzs_plus
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = -0.05
+			    }
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_chenyun_flag } 
+				}
+				add_ideas = PRC_jlgsyhzs
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = -0.02
+			    }
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_idea_jlnyhzs
+		}
+	}
+
+	focus = {#改组苏维埃银行
+		text_icon = IAR_focus_SOV
+		id = PRC_gzswayh
+		icon = GFX_focus_mex_privatisation
+		cost = 3
+		x = 1
+		y = 2
+		relative_position_id = PRC_da_sheng_chan_yun_dong
+		prerequisite = { focus = PRC_jlnyhzs }
+		prerequisite = { focus = PRC_jlgsyhzs }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_state_bank
+				add_idea = PRC_state_bank_cpc
+			}
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = PRC_peoples_bank_of_china
+		}
+	}
+
+	focus = {#军事财政优先
+		text_icon = IAR_focus_SOV
+		id = PRC_jsjjyx
+		icon = KPA_guarantee_life_insurance
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_gzswayh
+		prerequisite = { focus = PRC_gzswayh }
+		completion_reward = {
+			add_timed_idea = {
+				idea = PRC_jsjjyx
+				days = 365
+			}
+		}
+	}
+
+	focus = {#甘肃重工业局
+		text_icon = IAR_focus_SOV
+		id = PRC_gszgyj
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		icon = GFX_focus_PRC_gszgyj
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_slyzgyjs
+		prerequisite = { focus = PRC_slyzgyjs }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_gszgyj
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_gaogang_flag
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 6
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 6
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 3
+				    add_building_construction = {
+					    type = arms_factory
+					    level = 3
+					    instant_build = yes 
+				    }
+			    }
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = 0.05
+			    }
+				add_timed_idea = {
+					idea = PRC_gongyejianshe
+					days = 60
+				}
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_gaogang_flag } 
+				}
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 4
+				    add_building_construction = {
+					    type = industrial_complex
+					    level = 4
+					    instant_build = yes 
+				    }
+			    }
+				random_state = {
+				    limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+				    }
+				    add_extra_state_shared_building_slots = 2
+				    add_building_construction = {
+					    type = arms_factory
+					    level = 2
+					    instant_build = yes 
+				    }
+			    }
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = 0.02
+			    }
+				add_timed_idea = {
+					idea = PRC_gongyejianshe
+					days = 120
+				}
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_monthly_population = 0.05
+				tooltip = monthly_population_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_infrastructure_factor = 0.025
+				tooltip = production_speed_infrastructure_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_industrial_complex_factor = 0.025
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_arms_factory_factor = 0.025
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = PRC_xibei_construction_engineering_corporation
+
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_gaogang_idea
+		}
+	}
+
+	focus = {#西北机械制造厂
+		text_icon = IAR_focus_SOV
+		id = PRC_xbjxzzc
+		icon = GFX_focus_PRC_generic_syndicalism
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_slyzgyjs
+		prerequisite = { focus = PRC_slyzgyjs }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_xbjxzzc
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			if = {
+				limit = {
+					has_country_flag = PRC_gaogang_flag
+				}
+				add_tech_bonus = {
+					name = PRC_xbjxzzc
+					bonus = 1.5
+				    uses = 1
+				    category = cat_production
+				}
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = 0.05
+			    }
+				add_timed_idea = {
+					idea = PRC_yinjinjichuang
+					days = 60
+				}
+			}
+			else_if = {
+				limit = { 
+					NOT = { has_country_flag = PRC_gaogang_flag } 
+				}
+				add_power_balance_value = {
+				    id = PRC_People_and_Revolution
+				    value = 0.02
+			    }
+				add_timed_idea = {
+					idea = PRC_yinjinjichuang
+					days = 120
+				}
+			}
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = PRC_xibei_heavy_industry
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_yinjinjichuang_idea
+		}
+	}
+
+	focus = {#西北铁路局
+		text_icon = IAR_focus_SOV
+		id = PRC_xi_bei_tie_lu_jv
+		icon = GFX_focus_PRC_xi_bei_tie_lu_jv
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_xbjxzzc
+		prerequisite = { focus = PRC_xbjxzzc }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			build_railway = {
+				path = { 7971 2028 5100 12327 5057 1630 2022 556 1933 7911 }
+			}
+			build_railway = {
+				path = { 2022 4888 12732 10490 10750 12846 8018 }
+			}
+			build_railway = {
+				path = { 7911 12882 7397 4313 11448  }
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_production_speed_rail_way_factor = 0.15
+				tooltip = production_speed_rail_way_factor_tt
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_country_flag = PRC_lifuchun_flag
+					}
+					add_ideas = PRC_jianshetieluwang
+				}
+			}
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = PRC_railway_construction_corporation
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jianshetieluwang_idea
+		}
+	}
+
+	focus = {#石油开采局
+		text_icon = IAR_focus_SOV
+		id = PRC_shi_you_kai_cai_jv
+		icon = GFX_goal_generic_oil_refinery
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_gszgyj
+		prerequisite = { focus = PRC_gszgyj }
+		available = {
+			controls_state = 618
+			SIK = {
+				or = {
+					is_subject_of = PRC
+					exists = no
+				}
+			}
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			618 = {
+				add_resource = {
+					type = oil
+					amount = 780
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+				if = {
+					limit = {
+					    is_controlled_by = ROOT
+					    is_core_of = ROOT
+					    infrastructure < 5
+				    }
+				    add_building_construction = {
+					    type = infrastructure
+					    level = 1
+					    instant_build = yes 
+				    }
+				}
+			}
+			add_ideas = PRC_ranyoujinglian
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_local_resources_factor = 0.05
+				tooltip = local_resources_factor_tt
+			}
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = PRC_Xinjiang_Petroleum
+		}
+	}
+
+	focus = {#产业整合
+		text_icon = IAR_focus_SOV
+		id = PRC_gong_ye_xian_dai_hua
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		icon = GFX_focus_PRC_gong_ye_xian_dai_hua
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_shi_you_kai_cai_jv
+		prerequisite = { focus = PRC_shi_you_kai_cai_jv }
+		prerequisite = { focus = PRC_xi_bei_tie_lu_jv }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			add_ideas = PRC_gong_ye_xian_dai_hua
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_industrial_capacity_factory = 0.15
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				PRC_global_building_slots_factor = 0.05
+				tooltip = global_building_slots_factor_tt
+			}
+			add_to_variable = {
+				PRC_monthly_population = 0.05
+				tooltip = monthly_population_tt
+			}
+		}
+	}
+
+	focus = {#基建重点工程
+		text_icon = IAR_focus_SOV
+		id = PRC_jjzdgc
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		icon = GFX_focus_PRC_jjzdgc
+		cost = 5
+		x = 0
+		y = 2
+		relative_position_id = PRC_new_democratic_economy
+		prerequisite = { focus = PRC_sczljtsy }
+		prerequisite = { focus = PRC_slyzgyjs }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes 
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes 
+				}
+				set_state_category = city
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_production_speed_infrastructure_factor = 0.025
+				tooltip = production_speed_infrastructure_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_industrial_complex_factor = 0.025
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_arms_factory_factor = 0.025
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = steel
+					amount = 120
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = tungsten
+					amount = 80
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = chromium
+					amount = 80
+				}
+			}
+		}
+	}
+
+	focus = {#聘请苏联工程师
+		text_icon = IAR_focus_SOV
+		id = PRC_pqslgcs
+		icon = GFX_goal_SOV_progress_cult
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_jjzdgc
+		prerequisite = { focus = PRC_jjzdgc }
+		bypass = {
+			SOV = { has_war_with = GER }
+		}
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_pqslgcs
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			add_ideas = PRC_pqslgcs
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_research_speed_factor = 0.03
+				tooltip = research_speed_factor_tt
+			}
+		}
+	}
+
+	focus = {#培训技术工人
+		text_icon = IAR_focus_SOV
+		id = PRC_pxjsgr
+		icon = GRU_kommandowirtschaft
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_jjzdgc
+		prerequisite = { focus = PRC_jjzdgc }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_pxjsgr
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_monthly_population = 0.05
+				tooltip = monthly_population_tt
+			}
+			add_to_variable = {
+				PRC_industrial_capacity_factory = 0.10
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				PRC_production_factory_max_efficiency_factor = 0.10
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				PRC_research_speed_factor = 0.02
+				tooltip = research_speed_factor_tt
+			}
+		}
+	}
+
+	focus = {#扩建发电厂
+		text_icon = IAR_focus_SOV
+		id = PRC_kuo_jian_fa_dian_chang
+		icon = GFX_generic_food_processing
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_jjzdgc
+		prerequisite = { focus = PRC_jjzdgc }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_kuo_jian_fa_dian_chang
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_kuo_jian_fa_dian_chang
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_kuo_jian_fa_dian_chang
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_kuo_jian_fa_dian_chang
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_kuo_jian_fa_dian_chang
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_kuo_jian_fa_dian_chang
+				}
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_monthly_population = 0.05
+				tooltip = monthly_population_tt
+			}
+			add_to_variable = {
+				PRC_factory_energy_consumption = -0.50
+				tooltip = factory_energy_consumption_tt
+			}
+		}
+	}
+
+	focus = {#引进制造技术
+		text_icon = IAR_focus_SOV
+		id = PRC_yjzzjs
+		icon = GFX_focus_RUS_syndies
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_pqslgcs
+		prerequisite = { focus = PRC_pqslgcs }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			add_ideas = PRC_sulianjichuang
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_production_factory_start_efficiency_factor = 0.05
+				tooltip = production_factory_start_efficiency_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+		}
+	}
+
+	focus = {#建设铸造工业
+		text_icon = IAR_focus_SOV
+		id = PRC_jszzgy
+		icon = GFX_focus_SOV_merge_plants
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_pxjsgr
+		prerequisite = { focus = PRC_pxjsgr }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes 
+				}
+				add_resource = {
+					type = steel
+					amount = 188
+				}
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_production_speed_infrastructure_factor = 0.025
+				tooltip = production_speed_infrastructure_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_industrial_complex_factor = 0.025
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_arms_factory_factor = 0.025
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+		}
+	}
+
+	focus = {#国防建设委员会
+		text_icon = IAR_focus_SOV
+		id = PRC_gfjswyh
+		icon = GFX_focus_PRC_gfjswyh
+		cost = 3
+		x = 3
+		y = 3
+		relative_position_id = PRC_jjzdgc
+		prerequisite = { focus = PRC_gong_ye_xian_dai_hua }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes 
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes 
+				}
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_monthly_population = 0.05
+				tooltip = monthly_population_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_infrastructure_factor = 0.025
+				tooltip = production_speed_infrastructure_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_industrial_complex_factor = 0.025
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_speed_arms_factory_factor = 0.025
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+		}
+	}
+
+	focus = {#军备组织委员会
+		text_icon = IAR_focus_SOV
+		id = PRC_jbzzwyh
+		icon = GFX_GEA_focus_economy
+		cost = 3
+		x = -3
+		y = 1
+		relative_position_id = PRC_gfjswyh
+		prerequisite = { focus = PRC_gfjswyh focus = PRC_jsjjyx }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_mio_heavy_tank
+			custom_effect_tooltip = PRC_ziyuanzhenghe_trait
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				PRC_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			add_to_variable = {
+				PRC_production_factory_start_efficiency_factor = 0.05
+				tooltip = production_factory_start_efficiency_factor_tt
+			}
+			add_to_variable = {
+				PRC_line_change_production_efficiency_factor = 0.05
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+		}
+	}
+
+	focus = {#国防技术委员会
+		text_icon = IAR_focus_SOV
+		id = PRC_rmgfjswyh
+		icon = GFX_focus_PRC_rmgfjswyh
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_jbzzwyh
+		prerequisite = { focus = PRC_jbzzwyh }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_biaozhunhua_trait
+			add_research_slot = 1
+			if = {
+				limit = {
+					has_idea = PRC_Joint_research
+				}
+				swap_ideas = {
+					remove_idea = PRC_Joint_research
+					add_idea = PRC_china_research
+				}
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_research_speed_factor = 0.05
+				tooltip = research_speed_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_Joint_research_plus
+		}
+	}
+
+	focus = {#资源勘测委员会
+		text_icon = IAR_focus_SOV
+		id = PRC_zykcwyh
+		icon = GFX_focus_PRC_zykcwyh
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_jbzzwyh
+		prerequisite = { focus = PRC_jbzzwyh }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = steel
+					amount = 200
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = tungsten
+					amount = 120
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = chromium
+					amount = 120
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = aluminium
+					amount = 100
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = rubber
+					amount = 80
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = coal
+					amount = 500
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				add_resource = {
+					type = oil
+					amount = 90
+				}
+			}
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_local_resources_factor = 0.10
+				tooltip = local_resources_factor_tt
+			}
+		}
+	}
+
+	focus = {#西北第一坦克制造厂
+		text_icon = IAR_focus_SOV
+		id = PRC_xbdytkzzc
+		icon = GFX_focus_PRC_xbdytkzzc
+		cost = 3
+		x = 3
+		y = 1
+		relative_position_id = PRC_rmgfjswyh
+		prerequisite = { focus = PRC_rmgfjswyh }
+		prerequisite = { focus = PRC_zykcwyh }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_first_tank
+			mio:PRC_factory_617_organization = {
+				add_mio_size = 5
+				add_mio_funds = 1000
+			}
+		}
+	}
+
+	focus = {#中央军工总局
+		text_icon = IAR_focus_SOV
+		id = PRC_zyjgzj
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		icon = GFX_focus_PRC_zyjgzj
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_rmgfjswyh
+		prerequisite = { focus = PRC_rmgfjswyh }
+		prerequisite = { focus = PRC_zykcwyh }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+		}
+		completion_reward = {
+			mio:PRC_cmc_military_industry_bureau_organization = {
+				add_mio_size = 2
+				add_mio_funds = 1000
+			}
+			every_military_industrial_organization = {
+			    limit = {
+				    has_mio_trait = PRC_cmc_military_industry_bureau_zyjgzj
+			    }
+			    unlock_mio_trait_tooltip = PRC_cmc_military_industry_bureau_zyjgzj
+		    }
+		}
+	}
+
+	focus = {#军工复合体
+		text_icon = IAR_focus_SOV
+		id = PRC_xbbqgyjt
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		icon = GFX_focus_PRC_xbbqgyjt
+		cost = 5
+		x = 1
+		y = 1
+		relative_position_id = PRC_rmgfjswyh
+		prerequisite = { focus = PRC_rmgfjswyh }
+		prerequisite = { focus = PRC_zykcwyh }
+		available = {
+			custom_override_tooltip = {
+	            tooltip = {
+		            localization_key = PRC_gongye_locked
+	            }
+				NOT = {
+					OR = {
+					    has_completed_focus = PRC_wcgyhgz
+					    has_country_flag = PRC_four_year_plan_locked_flag
+				    }
+				}
+            }
+			if = {
+				limit = {
+					is_ai = no
+				}
+			    num_of_factories > 250
+			}
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				num_of_factories > 100
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_jungongfuheti_trait
+			add_ideas = PRC_xbbqgyjt
+		}
+	}
+
+	focus = {#完成工业化改造
+		text_icon = IAR_focus_SOV
+		id = PRC_wcgyhgz
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		icon = GFX_focus_PRC_wcgyhgz
+		cost = 1
+		x = 0
+		y = 1
+		relative_position_id = PRC_xbbqgyjt
+		allow_branch = {
+			has_completed_focus = PRC_clxbgfzf
+		}
+		available = {
+			has_completed_focus = PRC_sczljtsy
+			has_completed_focus = PRC_slyzgyjs
+			num_of_factories > 350
+		}
+		bypass = {
+			has_war_with = CHI
+		}
+		completion_reward = {
+			add_political_power = 100
+			if = {
+				limit = {
+					has_idea = PRC_xibei_heavy_industry
+				}
+				swap_ideas = {
+					remove_idea = PRC_xibei_heavy_industry
+					add_idea = PRC_center_heavy_industry
+				}
+			}
+			custom_effect_tooltip = PRC_xibei_heavy_industry_plus
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_heavy_industry_Four_year_plan_tt
+			add_to_variable = {
+				PRC_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_gongyejianshe_end
+		}
+	}
+
+	focus = {#中央保卫局
+		text_icon = IAR_focus_SOV
+		id = PRC_gjzzbwj
+		icon = LEC_wu_zhi_zhu_yi_de_you_dian
+		cost = 3
+		x = 17
+		y = 2
+		relative_position_id = PRC_ge_ming_xin_pian_zhang
+		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+		completion_reward = {
+			add_ideas = PRC_gjzzbwj
+		}
+	}
+
+	focus = {#中央社会部
+		text_icon = IAR_focus_SOV
+		id = PRC_zhong_yang_she_hui_bu
+		icon = GFX_focus_PRC_zhong_yang_she_hui_bu
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_gjzzbwj
+		prerequisite = { focus = PRC_gjzzbwj }
+		completion_reward = {
+			add_ideas = PRC_zhong_yang_she_hui_bu
+		}
+	}
+
+	focus = {#中央情报部
+		text_icon = IAR_focus_SOV
+		id = PRC_zhong_yang_qing_bao_bu
+		icon = GFX_focus_PRC_zytbgzwyh
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_gjzzbwj
+		prerequisite = { focus = PRC_gjzzbwj }
+		completion_reward = {
+			add_ideas = PRC_zhong_yang_qing_bao_bu
+		}
+	}
+
+	focus = {#中央特别工作委员会
+		text_icon = IAR_focus_SOV
+		id = PRC_zytbgzwyh
+		icon = GFX_focus_PRC_gan_bu_pei_xun
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_gjzzbwj
+		prerequisite = { focus = PRC_zhong_yang_she_hui_bu }
+		prerequisite = { focus = PRC_zhong_yang_qing_bao_bu }
+		completion_reward = {
+			add_ideas = PRC_zytbgzwyh
+		}
+	}
+
+	focus = {#西北人民政府安全总部
+		text_icon = IAR_focus_SOV
+		id = PRC_xbrmzfaqzb
+		icon = GFX_focus_PRC_xbrmzfaqzb
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_zytbgzwyh
+		prerequisite = { focus = PRC_zytbgzwyh }
+		completion_reward = {
+			hidden_effect = {
+				remove_ideas = PRC_gjzzbwj
+			    remove_ideas = PRC_zhong_yang_she_hui_bu
+			    remove_ideas = PRC_zhong_yang_qing_bao_bu
+			    remove_ideas = PRC_zytbgzwyh
+			}
+			add_ideas = PRC_xbrmzfaqzb
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_xbrmzfaqzb_idea
+		}
+	}
+
+	focus = {#中共中央革命军事委员会
+		text_icon = IAR_focus_SOV
+		id = PRC_zgzygmjswyh
+		icon = GFX_focus_PRC_qqjsgw
+		cost = 3
+		x = 14
+		y = 0
+		allow_branch = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		available = {
+			has_completed_focus = PRC_xhrzrj
+		}
+		relative_position_id = PRC_chong_zhen_hong_jun
+		completion_reward = {
+			set_technology = {
+				PRC_units_tech = 1
+			}
+			swap_ideas = {
+				remove_idea = military_commission_zhonggejunwei
+				add_idea = military_commission_ZHONGYANGJUNWEI
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_junshigaige
+		}
+	}
+
+	focus = {#发扬本土革命斗争理论
+		text_icon = IAR_focus_SOV
+		id = PRC_fybtgmdzll
+		icon = GFX_focus_PRC_fybtgmdzll
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = PRC_zgzygmjswyh
+		prerequisite = { focus = PRC_zgzygmjswyh }
+		completion_reward = {
+			complete_national_focus = PRC_yjzsll
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.025
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_morale_factor = 0.025
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.025
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			unlock_decision_category_tooltip = 	PRC_People_Revolutionary_Army
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_youjizhan
+		}
+	}
+
+	focus = {#学习现代化职业军队理论
+		text_icon = IAR_focus_SOV
+		id = PRC_xxxdhzyjdll
+		icon = GFX_goal_SOV_guards_armies
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = PRC_zgzygmjswyh
+		prerequisite = { focus = PRC_zgzygmjswyh }
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = PRC_xxxdhzyjdll
+				cost_reduction = 0.50
+				uses = 1
+				category = land_doctrine
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_speed_factor = 0.025
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_attack_factor = 0.025
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_defence_factor = 0.025
+				tooltip = army_defence_factor_tt
+			}
+			unlock_decision_category_tooltip = PRC_Modern_professional_military
+		}
+	}
+
+	focus = {#中国工农红军总参谋部
+		text_icon = IAR_focus_SOV
+		id = PRC_gfzfrmgmjswyh
+		icon = GFX_focus_PRC_gfzfrmgmjswyh
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_zgzygmjswyh
+		prerequisite = { focus = PRC_fybtgmdzll focus = PRC_xxxdhzyjdll }
+		completion_reward = {
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = PRC_liu_bocheng
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_planning_speed = 0.03
+				tooltip = planning_speed_tt
+			}
+			add_to_variable = {
+				PRA_max_planning = 0.015
+				tooltip = max_planning_tt
+			}
+			add_to_variable = {
+				PRA_terrain_penalty_reduction = 0.03
+				tooltip = terrain_penalty_reduction_tt
+			}
+			add_to_variable = {
+				PRA_cas_damage_reduction = 0.03
+				tooltip = cas_damage_reduction_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jungai
+		}
+	}
+
+	focus = {#中国工农红军军事学院
+		text_icon = IAR_focus_SOV
+		id = PRC_zggnhjjsxy
+		icon = GFX_focus_PRC_cjzhjg
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = PRC_gfzfrmgmjswyh
+		prerequisite = { focus = PRC_gfzfrmgmjswyh }
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = PRC_zggnhjjsxy
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+			add_daily_mastery = {
+				amount = 0.5
+				days = 100
+				name =  CHI_military_affairs_commission_sea
+				track = infantry	
+			}
+			add_daily_mastery = {
+				amount = 0.5
+				days = 100
+				name =  CHI_military_affairs_commission_sea
+				track = combat_support		
+			}
+			add_daily_mastery = {
+				amount = 0.5
+				days = 100
+				name =  CHI_military_affairs_commission_sea
+				track = armor	
+			}
+			add_daily_mastery = {
+				amount = 0.5
+				days = 100
+				name =  CHI_military_affairs_commission_se
+				track = operations		
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_experience_gain_army = 0.10
+				tooltip = experience_gain_army_tt
+			}
+			add_to_variable = {
+				PRA_experience_gain_army_unit_factor = 0.10
+				tooltip = experience_gain_army_unit_factor_tt
+			}
+			add_to_variable = {
+				PRA_experience_gain_factor = 0.15
+				tooltip = experience_gain_factor_tt
+			}
+		}
+	}
+
+	focus = {#人民武装部
+		text_icon = IAR_focus_SOV
+		id = PRC_ren_min_wu_zhuang_bu
+		icon = GFX_focus_PRC_ren_min_wu_zhuang_bu
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = PRC_gfzfrmgmjswyh
+		prerequisite = { focus = PRC_gfzfrmgmjswyh }
+		completion_reward = {
+			remove_ideas = PRC_peaples_militia
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_modifier_army_sub_unit_militia_attack_factor = 0.05
+				tooltip = modifier_army_sub_unit_militia_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_modifier_army_sub_unit_militia_defence_factor = 0.05
+				tooltip = modifier_army_sub_unit_militia_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_modifier_army_sub_unit_militia_max_org_factor = 0.05
+				tooltip = modifier_army_sub_unit_militia_max_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_modifier_army_sub_unit_irregular_infantry_attack_factor = 0.05
+				tooltip = modifier_army_sub_unit_irregular_infantry_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_modifier_army_sub_unit_irregular_infantry_defence_factor = 0.05
+				tooltip = modifier_army_sub_unit_irregular_infantry_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_modifier_army_sub_unit_irregular_infantry_max_org_factor = 0.05
+				tooltip = modifier_army_sub_unit_irregular_infantry_max_org_factor_tt
+			}
+		}
+	}
+
+	focus = {#野战军团
+		text_icon = IAR_focus_SOV
+		id = PRC_ye_zhan_jun
+		icon = GFX_goal_SOV_preserve_veteran_units
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_gfzfrmgmjswyh
+		prerequisite = { focus = PRC_gfzfrmgmjswyh }
+		completion_reward = {
+			set_technology = {
+				PRC_units_field_tech = 1
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.05
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_special_forces_attack_factor = 0.025
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_special_forces_defence_factor = 0.025
+				tooltip = special_forces_defence_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jungai
+		}
+	}
+
+	focus = {#拥抱现代战争
+		text_icon = IAR_focus_SOV
+		id = PRC_ybxdzz
+		icon = GFX_focus_generic_combined_arms
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_ye_zhan_jun
+		prerequisite = { focus = PRC_ye_zhan_jun }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_ybxdzz
+				bonus = 1
+				ahead_reduction = 1
+				uses = 1
+				category = infantry_weapons
+				category = artillery
+				category = cat_anti_tank
+				category = armor
+				category = support_tech
+				category = motorized_equipment
+				category = cat_mechanized_equipment
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_speed_factor = 0.01
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_attack_factor = 0.025
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_defence_factor = 0.025
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.025
+				tooltip = breakthrough_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jungai
+		}
+	}
+
+	focus = {#组建装甲部队
+		text_icon = IAR_focus_SOV
+		id = PRC_zjzjbd
+		icon = GFX_goal_SOV_ultimate_tank_evolution
+		cost = 3
+		x = -4
+		y = 1
+		relative_position_id = PRC_ybxdzz
+		prerequisite = { focus = PRC_ybxdzz }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_attack_speed_factor = 0.01
+				tooltip = army_attack_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_armor_attack_factor = 0.04
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_armor_defence_factor = 0.04
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_motorized_attack_factor = 0.015
+				tooltip = motorized_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_motorized_defence_factor = 0.015
+				tooltip = motorized_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_mechanized_attack_factor = 0.025
+				tooltip = mechanized_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_mechanized_defence_factor = 0.025
+				tooltip = mechanized_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#机械化改装
+		text_icon = IAR_focus_SOV
+		id = PRC_ji_xie_hua_gai_zhuang
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		icon = GFX_goal_generic_mechanized_infantry
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_zjzjbd
+		prerequisite = { focus = PRC_zjzjbd }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_ji_xie_hua_gai_zhuang
+				bonus = 1
+				uses = 1
+				category = cat_mechanized_equipment
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_attack_speed_factor = 0.01
+				tooltip = army_attack_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_org_factor = 0.10
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.05
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_org_loss_when_moving = -0.05
+				tooltip = org_loss_when_moving_tt
+			}
+			add_to_variable = {
+				PRA_motorized_attack_factor = 0.015
+				tooltip = motorized_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_motorized_defence_factor = 0.015
+				tooltip = motorized_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_mechanized_attack_factor = 0.075
+				tooltip = mechanized_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_mechanized_defence_factor = 0.075
+				tooltip = mechanized_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#自主坦克生产研发
+		text_icon = IAR_focus_SOV
+		id = PRC_zztkscyf
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		icon = GFX_focus_PRC_zztkscyf
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_zjzjbd
+		prerequisite = { focus = PRC_zjzjbd }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_zztkscyf
+				bonus = 2
+				uses = 1
+				category = armor
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_speed_factor = 0.025
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_armor_attack_factor = 0.04
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_armor_defence_factor = 0.04
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_mechanized_attack_factor = 0.05
+				tooltip = mechanized_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_mechanized_defence_factor = 0.05
+				tooltip = mechanized_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#装甲突破
+		text_icon = IAR_focus_SOV
+		id = PRC_zhuang_jia_tu_po
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		icon = GFX_goal_SOV_breakthrough_tanks
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_zjzjbd
+		prerequisite = { focus = PRC_ji_xie_hua_gai_zhuang }
+		prerequisite = { focus = PRC_zztkscyf }
+		mutually_exclusive = { focus = PRC_xue_zhan_dao_di }
+		mutually_exclusive = { focus = PRC_you_shi_huo_li }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_attack_speed_factor = 0.05
+				tooltip = army_attack_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_morale_factor = 0.10
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_armor_attack_factor = 0.10
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.10
+				tooltip = breakthrough_factor_tt
+			}
+			add_to_variable = {
+				PRA_org_loss_when_moving = -0.05
+				tooltip = org_loss_when_moving_tt
+			}
+			add_to_variable = {
+				PRA_terrain_penalty_reduction = 0.075
+				tooltip = terrain_penalty_reduction_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#现代化步兵部队
+		text_icon = IAR_focus_SOV
+		id = PRC_xdhbbbd
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		icon = GFX_goal_SOV_perfecting_of_the_infantry_core
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_ybxdzz
+		prerequisite = { focus = PRC_ybxdzz }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_speed_factor = 0.01
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_org_factor = 0.10
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_infantry_attack_factor = 0.05
+				tooltip = army_infantry_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_infantry_defence_factor = 0.05
+				tooltip = army_infantry_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_land_night_attack = 0.05
+				tooltip = land_night_attack_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			add_to_variable = {
+				PRA_dig_in_speed_factor = 0.04
+				tooltip = dig_in_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_max_dig_in_factor = 0.02
+				tooltip = max_dig_in_factor_tt
+			}
+		}
+	}
+
+	focus = {#完善三三制战术
+		text_icon = IAR_focus_SOV
+		id = PRC_wssszzs
+		icon = GFX_focus_prc_full_social_mobilization
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_xdhbbbd
+		prerequisite = { focus = PRC_xdhbbbd }
+		completion_reward = {
+			custom_effect_tooltip = Triangular_system_Tactics_tt
+			hidden_effect = {
+				set_technology = {
+				    Triangular_system_Tactics = 1
+				    popup = no
+			    }
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_speed_factor = 0.01
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_infantry_attack_factor = 0.02
+				tooltip = army_infantry_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_infantry_defence_factor = 0.02
+				tooltip = army_infantry_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+			add_to_variable = {
+				PRA_terrain_penalty_reduction = 0.05
+				tooltip = terrain_penalty_reduction_tt
+			}
+			add_to_variable = {
+				PRA_dig_in_speed_factor = 0.04
+				tooltip = dig_in_speed_factor_tt
+			}
+			add_to_variable = {
+				PRA_max_dig_in_factor = 0.02
+				tooltip = max_dig_in_factor_tt
+			}
+			add_to_variable = {
+				PRA_combat_width_factor = -0.10
+				tooltip = combat_width_factor_tt
+			}
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_jungai
+		}
+	}
+
+	focus = {#合成化步兵建设
+		text_icon = IAR_focus_SOV
+		id = PRC_hchbbjs
+		icon = GFX_focus_SOV_builder_of_the_red_army
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_xdhbbbd
+		prerequisite = { focus = PRC_xdhbbbd }
+		completion_reward = {
+			custom_effect_tooltip = PRC_jiesuo_jixingjun
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_special_forces_attack_factor = 0.025
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_special_forces_defence_factor = 0.025
+				tooltip = special_forces_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_org_factor = 0.075
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_morale_factor = 0.075
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.075
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_cas_damage_reduction = 0.025
+				tooltip = cas_damage_reduction_tt
+			}
+			add_to_variable = {
+				PRA_max_planning = 0.015
+				tooltip = max_planning_tt
+			}
+		}
+	}
+
+	focus = {#血战到底
+		text_icon = IAR_focus_SOV
+		id = PRC_xue_zhan_dao_di
+		icon = GFX_focus_PRC_xue_zhan_dao_di
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_xdhbbbd
+		prerequisite = { focus = PRC_wssszzs }
+		prerequisite = { focus = PRC_hchbbjs }
+		mutually_exclusive = { focus = PRC_zhuang_jia_tu_po }
+		mutually_exclusive = { focus = PRC_you_shi_huo_li }
+		completion_reward = {
+			custom_effect_tooltip = PRC_jiesuo_wuweichongfeng
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.10
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_org_loss_at_low_org_factor = -0.05
+				tooltip = org_loss_at_low_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_morale_factor = 0.10
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.10
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_terrain_penalty_reduction = 0.075
+				tooltip = terrain_penalty_reduction_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			add_to_variable = {
+				PRA_pocket_penalty = -0.05
+				tooltip = pocket_penalty_tt
+			}
+			add_to_variable = {
+				PRA_cas_damage_reduction = 0.05
+				tooltip = cas_damage_reduction_tt
+			}
+		}
+	}
+
+	focus = {#现代化炮兵部队
+		text_icon = IAR_focus_SOV
+		id = PRC_xdhpbbd
+		icon = GFX_focus_PRC_xdhpbbd
+		cost = 3
+		x = 4
+		y = 1
+		relative_position_id = PRC_ybxdzz
+		prerequisite = { focus = PRC_ybxdzz }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.01
+				tooltip = breakthrough_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_attack_factor = 0.05
+				tooltip = army_artillery_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_defence_factor = 0.05
+				tooltip = army_artillery_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_land_night_attack = 0.025
+				tooltip = land_night_attack_tt
+			}
+			add_to_variable = {
+				PRA_max_dig_in_factor = 0.05
+				tooltip = max_dig_in_factor_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#中国工农红军炮兵学校
+		text_icon = IAR_focus_SOV
+		id = PRC_cpc_army_pbxx
+		icon = GFX_focus_generic_military_academy
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_xdhpbbd
+		prerequisite = { focus = PRC_xdhpbbd }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.10
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.05
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_attack_factor = 0.075
+				tooltip = army_artillery_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_defence_factor = 0.075
+				tooltip = army_artillery_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#火炮现代化
+		text_icon = IAR_focus_SOV
+		id = PRC_huo_pao_xian_dai_hua
+		icon = HNN_fa_zhan_zhong_gong_ye
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_xdhpbbd
+		prerequisite = { focus = PRC_xdhpbbd }
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRC_huo_pao_xian_dai_hua
+				bonus = 1
+				uses = 1
+				category = artillery
+			}
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.01
+				tooltip = breakthrough_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_attack_factor = 0.075
+				tooltip = army_artillery_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_defence_factor = 0.075
+				tooltip = army_artillery_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_land_night_attack = 0.025
+				tooltip = land_night_attack_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#战争之神
+		text_icon = IAR_focus_SOV
+		id = PRC_you_shi_huo_li
+		icon = GEA_operation_cerberus
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_xdhpbbd
+		prerequisite = { focus = PRC_cpc_army_pbxx }
+		prerequisite = { focus = PRC_huo_pao_xian_dai_hua }
+		mutually_exclusive = { focus = PRC_zhuang_jia_tu_po }
+		mutually_exclusive = { focus = PRC_xue_zhan_dao_di }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.05
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_attack_factor = 0.15
+				tooltip = army_artillery_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_artillery_defence_factor = 0.15
+				tooltip = army_artillery_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_land_night_attack = 0.10
+				tooltip = land_night_attack_tt
+			}
+			add_to_variable = {
+				PRA_terrain_penalty_reduction = 0.075
+				tooltip = terrain_penalty_reduction_tt
+			}
+			add_to_variable = {
+				PRA_supply_consumption_factor = 0.02
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+
+	focus = {#现代化人民革命军队
+		text_icon = IAR_focus_SOV
+		id = PRC_xdhrmgmjd
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		icon = HNN_lao_bu_ke_po_de_dang
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_xue_zhan_dao_di
+		prerequisite = { focus = PRC_xue_zhan_dao_di focus = PRC_zhuang_jia_tu_po focus = PRC_you_shi_huo_li }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_morale_factor = 0.05
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_strength_factor = 0.05
+				tooltip = army_strength_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			add_to_variable = {
+				PRA_max_planning = 0.025
+				tooltip = max_planning_tt
+			}
+			add_to_variable = {
+				PRA_special_forces_attack_factor = 0.05
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_special_forces_defence_factor = 0.05
+				tooltip = special_forces_defence_factor_tt
+			}
+		}
+	}
+
+	focus = {#大漠风沙
+		text_icon = IAR_focus_SOV
+		id = PRC_da_mo_feng_sha
+		icon = GFX_focus_PRC_da_mo_feng_sha
+		cost = 1
+		x = 26
+		y = 1
+		relative_position_id = PRC_ge_ming_xin_pian_zhang
+		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+		completion_reward = {
+			add_political_power = 25
+			country_event = PRC_zhuxian.39
+		}
+	}
+
+	focus = {#放眼世界
+		text_icon = IAR_focus_SOV
+		id = PRC_fang_yan_shi_jie
+		icon = GFX_focus_PRC_fang_yan_shi_jie
+		cost = 3
+		x = -6
+		y = 2
+		relative_position_id = PRC_da_mo_feng_sha
+		prerequisite = { focus = PRC_da_mo_feng_sha }
+		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = PRC_new_china_establish
+				}
+				has_completed_focus = PRC_cpc_new_china
+			}
+		}
+		completion_reward = {
+			add_political_power = 25
+			unlock_decision_category_tooltip = PRC_motherland_global_perspective
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_xhzg_fysj
+		}
+	}
+
+	focus = {#与同志并肩作战
+		text_icon = IAR_focus_SOV
+		id = PRC_ytzbjzz
+		icon = GFX_focus_PRC_cqyzxd
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_fang_yan_shi_jie
+		prerequisite = { focus = PRC_fang_yan_shi_jie }
+		completion_reward = {
+			ENG = {
+				add_to_faction = PRC
+			}
+			country_event = PRC_zhuxian.94
+			hidden_effect = {
+				if = {
+					limit = { GER = { is_ai = yes } }
+					GER = {
+						add_ideas = GER_Counterattack_from_east
+					}
+				}
+			}
+		}
+	}
+
+	focus = {#世界人民的反法西斯斗争
+		text_icon = IAR_focus_SOV
+		id = PRC_sjrmdffxsdz
+		icon = GFX_focus_PRC_njgmsx
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_ytzbjzz
+		prerequisite = { focus = PRC_ytzbjzz }
+		available = {
+			or = {
+				has_war_with = GER
+				has_war_with = ITA
+			}
+		}
+		bypass = {
+			has_global_flag = IAR_super_event_Imperial_ambition
+		}
+		completion_reward = {
+			every_country = {
+				limit = {
+					or = {
+						original_tag = PRC
+						original_tag = USA
+						original_tag = ENG
+						original_tag = SOV
+						is_in_faction_with = PRC
+						is_in_faction_with = USA
+						is_in_faction_with = ENG
+						is_in_faction_with = SOV
+					}
+				}
+				add_ideas = PRC_sjrmdffxsdz
+			}
+		}
+	}
+
+	focus = {#西北革命战略方针
+		text_icon = IAR_focus_SOV
+		id = PRC_xbgmzlfz
+		icon = GFX_goal_SOV_formation_ssr
+		cost = 2
+		x = -2
+		y = 1
+		relative_position_id = PRC_da_mo_feng_sha
+		prerequisite = { focus = PRC_da_mo_feng_sha }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_fazhanfangzhen
+				add_idea = gemingzhanlue
+			}
+			activate_mission = PRC_Forge_revolutionary_stronghold_western_China_1
+		}
+	}
+
+	focus = {#解放新疆
+		text_icon = IAR_focus_SOV
+		id = PRC_jie_fang_xin_jiang
+		icon = GFX_focus_sik_sinkiang_tank_warfare
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_xbgmzlfz
+		prerequisite = { focus = PRC_xbgmzlfz }
+		available = {
+			hidden_trigger = {
+				is_ai = no
+			}
+		}
+		bypass = {
+			SIK = { exists = no }
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.42
+		}
+	}
+
+	focus = {#解放西藏
+		text_icon = IAR_focus_SOV
+		id = PRC_jie_fang_xi_zang
+		icon = GFX_focus_PRC_jie_fang_xi_zang
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_xbgmzlfz
+		prerequisite = { focus = PRC_xbgmzlfz }
+		available = {
+			hidden_trigger = {
+				is_ai = no
+			}
+		}
+		bypass = {
+			TIB = { exists = no }
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.43
+		}
+	}
+
+	focus = {#赤旗升扬喜马拉雅
+		text_icon = IAR_focus_SOV
+		id = PRC_cqsyxmly
+		icon = GFX_focus_SMB_a_land_of_mountains
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_jie_fang_xin_jiang
+		prerequisite = { focus = PRC_jie_fang_xi_zang }
+		available = {
+			is_subject = no
+			or = {
+				NEP = {
+					exists = yes
+				}
+				NEP = {
+					has_capitulated = no
+				}
+			}
+            or = {
+				BHU = {
+					exists = yes
+				}
+				BHU = {
+					has_capitulated = no
+				}
+			}
+			hidden_trigger = {
+				is_ai = no
+			}
+		}
+		completion_reward = {
+			puppet = {
+				target = NEP
+				end_wars = no
+			}
+			puppet = {
+				target = BHU
+				end_wars = no
+			}
+		}
+	}
+
+	focus = {#向中亚输出革命
+		text_icon = IAR_focus_SOV
+		id = PRC_xzyscgm
+		icon = GFX_focus_generic_attack_iran
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_jie_fang_xin_jiang
+		prerequisite = { focus = PRC_jie_fang_xin_jiang }
+		available = {
+            or = {
+				PER = {
+					exists = yes
+				}
+				PER = {
+					has_capitulated = no
+				}
+			}
+			or = {
+				AFG = {
+					exists = yes
+				}
+				AFG = {
+					has_capitulated = no
+				}
+			}
+			hidden_trigger = {
+				is_ai = no
+			}
+		}
+		completion_reward = {
+			create_wargoal = { target = AFG type = puppet_wargoal_focus }
+			create_wargoal = { target = PER type = puppet_wargoal_focus } 
+		}
+	}
+
+	focus = {#与南京宿敌决战
+		text_icon = IAR_focus_SOV
+		id = PRC_War_of_Liberation
+		icon = GFX_focus_PRC_War_of_Liberation
+		cost = 10
+		x = 0
+		y = 1
+		relative_position_id = PRC_da_mo_feng_sha
+		prerequisite = { focus = PRC_da_mo_feng_sha }
+		available = {
+			custom_override_tooltip = {
+				tooltip = {
+					localization_key = PRC_juezhan
+				}
+				always = no
+			}
+		}
+		completion_reward = {
+			create_wargoal = { target = CHI type = annex_everything }
+			custom_effect_tooltip = PRC_jiefangzhanzheng
+		}
+	}
+
+	focus = {#西康事务
+		text_icon = IAR_focus_SOV
+		id = PRC_xi_kang_shi_wu
+		icon = GFX_focus_PRC_xi_kang_shi_wu
+		cost = 2
+		x = 0
+		y = 3
+		relative_position_id = PRC_da_mo_feng_sha
+		prerequisite = { focus = PRC_jie_fang_xi_zang }
+		available = {
+			hidden_trigger = {
+				is_ai = no
+			}
+		}
+		completion_reward = {
+			country_event = { id = PRC_zhuxian.44 days = 3 }
+		}
+	}
+
+	focus = {#策划起义
+		text_icon = IAR_focus_SOV
+		id = PRC_ce_hua_qi_yi
+		icon = GFX_focus_generic_provoke_border_clashes
+		cost = 0
+		x = 0
+		y = 1
+		relative_position_id = PRC_xi_kang_shi_wu
+		prerequisite = { focus = PRC_xi_kang_shi_wu }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_qiyijihua
+			hidden_effect = {
+				annex_country = {
+				    target = XIK
+				    transfer_troops = yes
+			    }
+				PRC = { transfer_state = 753 }
+				country_event = { id = PRC_zhuxian.59 days = 14 }
+				CHI = {
+					country_event = { id = CHI_flavor.80 days = 14 }
+				}
+			}
+		}
+	}
+
+	focus = {#联络乌兰巴托
+		text_icon = IAR_focus_SOV
+		id = PRC_llwlbt
+		icon = GFX_focus_PRC_llwlbt
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = PRC_da_mo_feng_sha
+		prerequisite = { focus = PRC_da_mo_feng_sha }
+		available = {
+			has_completed_focus = PRC_xbgmzlfz
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.47
+		}
+	}
+
+	focus = {#中蒙革命同盟
+		text_icon = IAR_focus_SOV
+		id = PRC_zmgmtm
+		icon = GFX_focus_PRC_zmgmtm
+		cost = 1
+		x = 1
+		y = 1
+		relative_position_id = PRC_llwlbt
+		prerequisite = { focus = PRC_llwlbt }
+		available = {
+			has_country_flag = PRC_agree_on_national_equality_and_autonomy
+			has_country_flag = PRC_negotiate_government_integration_with_mongolia
+		}
+		completion_reward = {
+			unlock_decision_tooltip = PRC_finalize_sino_mongolian_union_treaty
+		}
+	}
+
+	focus = {#邀请莫斯科代表
+		text_icon = IAR_focus_SOV
+		id = PRC_yqmskdb
+		icon = GFX_focus_SOV_the_comecon
+		cost = 1
+		x = 3
+		y = 1
+		relative_position_id = PRC_llwlbt
+		prerequisite = { focus = PRC_llwlbt }
+		available = {
+			has_completed_focus = PRC_zmgmtm
+		}
+		completion_reward = {
+			unlock_decision_tooltip = PRC_Convene_Mongolian_People_Congress
+		}
+	}
+
+	focus = {#泛蒙古人民代表大会
+		text_icon = IAR_focus_SOV
+		id = PRC_fmgrmdbdh
+		icon = GFX_focus_PRC_fmgrmdbdh
+		cost = 0
+		x = 1
+		y = 1
+		relative_position_id = PRC_zmgmtm
+		prerequisite = { focus = PRC_zmgmtm }
+		prerequisite = { focus = PRC_yqmskdb }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			country_event = PRC_zhuxian.53
+		}
+	}
+
+	focus = {#人民政府联邦
+		text_icon = IAR_focus_SOV
+		id = PRC_rmzflb
+		icon = GFX_focus_PRC_rmzflb
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = PRC_fmgrmdbdh
+		prerequisite = { focus = PRC_fmgrmdbdh }
+		completion_reward = {
+			annex_country = {
+				target = MON
+				transfer_troops = no
+			}
+			MON = {
+				every_core_state = {
+					add_core_of = PRC
+				}
+			}
+		}
+	}
+
+	focus = {#支援内蒙古的同志
+		text_icon = IAR_focus_SOV
+		id = PRC_zynmgdtz
+		icon = GFX_focus_PRC_cooperate_with_ulanhu
+		cost = 0
+		x = -1
+		y = 1
+		allow_branch = {
+			has_completed_focus = PRC_clxbgfzf
+		}
+		available = {
+			always = no
+		}
+		relative_position_id = PRC_llwlbt
+		completion_reward = {
+			
+		}
+	}
+
+	focus = {#反击国统区围剿
+		text_icon = IAR_focus_SOV
+		id = PRC_fjgtqwj
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		cost = 0
+		x = 1
+		y = 1
+		relative_position_id = PRC_zynmgdtz
+		prerequisite = { focus = PRC_zynmgdtz }
+		available = {
+			always = no
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_fjgtqwj_tt
+		}
+	}
+
+	focus = {#回归中央
+		text_icon = IAR_focus_SOV
+		id = PRC_hui_gui_zhong_yang
+		icon = GFX_focus_PRC_hui_gui_zhong_yang
+		cost = 1
+		x = 0
+		y = 1
+		relative_position_id = PRC_fjgtqwj
+		prerequisite = { focus = PRC_fjgtqwj }
+		available = {
+			any_country_with_original_tag = {
+				original_tag_to_check = MEN
+				is_subject_of = PRC
+			}
+		}
+		completion_reward = {
+			every_country_with_original_tag = {
+                original_tag_to_check = MEN
+                limit = {
+                    exists = yes
+                    is_subject_of = ROOT
+                }
+				every_core_state = {
+					add_core_of = ROOT
+				}
+                ROOT = {
+                    annex_country = {
+                        target = PREV
+                        transfer_troops = no
+                    }
+                }
+            }
+		}
+	}
+
+	focus = {#共产主义是我们的理想
+		text_icon = IAR_focus_SOV
+		id = PRC_communist_ideal
+		icon = GFX_focus_PRC_wlgczyfdzs
+		cost = 3
+		x = 0
+		y = 1
+		allow_branch = {
+			has_completed_focus = PRC_dfh_tys
+	    }
+		available = {
+			always = no
+		}
+		relative_position_id = PRC_dfh_tys
+		completion_reward = {
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	focus = {#人民革命之征程
+		text_icon = IAR_focus_SOV
+		id = PRC_rmgmzzc
+		icon = CHI_focus_Unify_the_Chinese_cultural_circle
+		cost = 4
+		x = -4
+		y = 1
+		relative_position_id = PRC_communist_ideal
+		prerequisite = { focus = PRC_communist_ideal }
+		completion_reward = {
+			country_event = PRC_zhuxian.98
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.10
+			}
+		}
+	}
+
+	focus = {#为了所有人而战
+		text_icon = IAR_focus_SOV
+		id = PRC_wlsyrez
+		icon = GFX_focus_PRC_wlsyrez
+		cost = 4
+		x = -1
+		y = 2
+		relative_position_id = PRC_rmgmzzc
+		prerequisite = { focus = PRC_rmgmzzc }
+		mutually_exclusive = { focus = PRC_wlsybypdrez }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				PRA_experience_loss_factor = -0.05
+				tooltip = experience_loss_factor_tt
+			}
+			add_ideas = PRC_wlsyrez
+		}
+	}
+
+	focus = {#为了所有被压迫的人而战
+		text_icon = IAR_focus_SOV
+		id = PRC_wlsybypdrez
+		icon = GFX_focus_PRC_wlsybypdrez
+		cost = 4
+		x = 1
+		y = 2
+		relative_position_id = PRC_rmgmzzc
+		prerequisite = { focus = PRC_rmgmzzc }
+		mutually_exclusive = { focus = PRC_wlsyrez }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_army_morale_factor = 0.10
+				tooltip = army_morale_factor_tt
+			}
+			add_to_variable = {
+				PRA_breakthrough_factor = 0.05
+				tooltip = breakthrough_factor_tt
+			}
+			add_ideas = PRC_wlsybypdrez
+		}
+	}
+
+	focus = {#巩固新民主主义经济
+		text_icon = IAR_focus_SOV
+		id = PRC_ggxmzzyjj
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		icon = HNN_ke_ji_di_yi
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_communist_ideal
+		prerequisite = { focus = PRC_communist_ideal }
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					is_core_of = ROOT
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {#好人好马上三线，备战备荒为人民
+		text_icon = IAR_focus_SOV
+		id = PRC_beizhanbeihuang
+		icon = GFX_Goal_PRC_beizhanbeihuang
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_ggxmzzyjj
+		prerequisite = { focus = PRC_ggxmzzyjj }
+		completion_reward = {
+			mio:PRC_cmc_military_industry_bureau_organization = {
+				add_mio_funds = 500
+			}
+			mio:PRC_ordenance_bureau_organization = {
+				add_mio_funds = 500
+			}
+			mio:PRC_factory_617_organization = {
+				add_mio_funds = 500
+			}
+			mio:PRC_first_tractor_company_organization = {
+				add_mio_funds = 500
+			}
+			add_ideas = PRC_sanxianjianshe
+		}
+	}
+
+	focus = {#以阶级斗争为纲
+		text_icon = IAR_focus_SOV
+		id = PRC_jie_ji_dou_zheng
+		icon = GFX_focus_PRC_jie_ji_dou_zheng
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_communist_ideal
+		prerequisite = { focus = PRC_communist_ideal }
+		completion_reward = {
+			add_ideas = PRC_jie_ji_dou_zheng
+		}
+	}
+
+	focus = {#军爱民，民拥军
+		text_icon = IAR_focus_SOV
+		id = PRC_jun_min_tuan_jie
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		icon = GFX_focus_PRC_zhan_lue_xiang_chi
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_jie_ji_dou_zheng
+		prerequisite = { focus = PRC_jie_ji_dou_zheng }
+		completion_reward = {
+			add_manpower = 100000
+			set_country_flag = PRC_jun_min_tuan_jie_complete
+			custom_effect_tooltip = PRC_dynamic_army_people
+		}
+	}
+
+	focus = {#为了共产主义奋斗终身
+		text_icon = IAR_focus_SOV
+		id = PRC_wlgczyfdzs
+		icon = GFX_focus_PRC_communist_ideal
+		cost = 5
+		x = -1
+		y = 1
+		relative_position_id = PRC_jun_min_tuan_jie
+		prerequisite = { focus = PRC_jie_ji_dou_zheng }
+		prerequisite = { focus = PRC_ggxmzzyjj }
+		completion_reward = {
+			add_ideas = PRC_wlgczyfdzs
+		}
+	}
+
+	focus = {#将革命进行到底
+		text_icon = IAR_focus_SOV
+		id = PRC_jgmjxdd
+		icon = GFX_focus_PRC_socialist_agriculture
+		cost = 4
+		x = 4
+		y = 1
+		relative_position_id = PRC_communist_ideal
+		prerequisite = { focus = PRC_communist_ideal }
+		completion_reward = {
+			add_research_slot = 1
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.10
+			}
+		}
+	}
+
+	focus = {#向最终的胜利……
+		text_icon = IAR_focus_SOV
+		id = PRC_xzzdsl
+		icon = GFX_focus_PRC_xzzdsl
+		cost = 4
+		x = -1
+		y = 1
+		relative_position_id = PRC_jgmjxdd
+		prerequisite = { focus = PRC_jgmjxdd }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_special_forces_attack_factor = 0.015
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_special_forces_defence_factor = 0.015
+				tooltip = special_forces_defence_factor_tt
+			}
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {#……向全国的解放
+		text_icon = IAR_focus_SOV
+		id = PRC_xqgdjf
+		icon = GFX_focus_PRC_xqgdjf
+		cost = 4
+		x = 1
+		y = 1
+		relative_position_id = PRC_jgmjxdd
+		prerequisite = { focus = PRC_jgmjxdd }
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_special_forces_attack_factor = 0.015
+				tooltip = special_forces_attack_factor_tt
+			}
+			add_to_variable = {
+				PRA_special_forces_defence_factor = 0.015
+				tooltip = special_forces_defence_factor_tt
+			}
+			add_power_balance_value = {
+				id = PRC_People_and_Revolution
+				value = 0.05
+			}
+		}
+	}
+
+	focus = {#战无不胜的毛泽东思想万岁
+		text_icon = IAR_focus_SOV
+		id = PRC_mao_ze_dong_si_xiang
+		icon = GFX_focus_PRC_mao_ze_dong_si_xiang
+		cost = 4
+		x = 1
+		y = 1
+		relative_position_id = PRC_xzzdsl
+		prerequisite = { focus = PRC_xzzdsl }
+		prerequisite = { focus = PRC_xqgdjf }
+		completion_reward = {
+			if = {
+				limit = {
+					has_country_leader = {
+		                character = PRC_mao_zedong
+		                ruling_only = yes
+	                }
+				}
+				PRC_mao_zedong = {
+				    add_country_leader_trait = PRC_military_political_leader
+			    }
+			}
+		}
+	}
+
+	focus = {#梨树花开
+		text_icon = IAR_focus_SOV
+		id = PRC_li_shu_hua_kai
+		icon = GFX_focus_PRC_li_shu_hua_kai
+		cost = 5
+		x = 0
+		y = 1
+		relative_position_id = PRC_wlgczyfdzs
+		prerequisite = { focus = PRC_wlgczyfdzs }
+		prerequisite = { focus = PRC_mao_ze_dong_si_xiang }
+		prerequisite = { focus = PRC_wlsyrez focus = PRC_wlsybypdrez }
+		completion_reward = {
+			country_event = PRC_zhuxian.100
+			add_ideas = PRC_li_shu_hua_kai
+			custom_effect_tooltip = tooltip_white_line
+			custom_effect_tooltip = PRC_li_shu_hua_kai_tt
+		}
+	}
+
+	focus = {#两种命运的对决
+		text_icon = IAR_focus_SOV
+		id = PRC_guo_gong_nei_zhan
+		icon = GFX_focus_PRC_guo_gong_nei_zhan
+		cost = 3
+		x = 0
+		y = 5
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			always = no
+		}
+		relative_position_id = PRC_wcgyhgz
+		completion_reward = {
+			add_ideas = PRC_xfdpkh_1
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	focus = {#人民战争
+		text_icon = IAR_focus_SOV
+		id = PRC_ren_min_zhan_zheng
+		icon = GFX_focus_PRC_ren_min_zhan_zheng
+		cost = 2
+		x = -6
+		y = 1
+		relative_position_id = PRC_guo_gong_nei_zhan
+		prerequisite = { focus = PRC_guo_gong_nei_zhan }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_manpower = 500000
+		}
+	}
+
+	focus = {#全民总动员
+		text_icon = IAR_focus_SOV
+		id = PRC_quan_min_zong_dong_yuan
+		icon = GEA_well_prepared
+		cost = 2
+		x = -1
+		y = 1
+		relative_position_id = PRC_ren_min_zhan_zheng
+		prerequisite = { focus = PRC_ren_min_zhan_zheng }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_ideas = PRC_quan_min_zong_dong_yuan
+		}
+	}
+
+	focus = {#战时配给
+		text_icon = IAR_focus_SOV
+		id = PRC_zhan_shi_pei_ji
+		icon = GFX_CHI_money
+		cost = 2
+		x = 1
+		y = 1
+		relative_position_id = PRC_ren_min_zhan_zheng
+		prerequisite = { focus = PRC_ren_min_zhan_zheng }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_ideas = PRC_zhan_shi_pei_ji
+		}
+	}
+
+	focus = {#扩大兵员征召
+		text_icon = IAR_focus_SOV
+		id = PRC_kdbyzz
+		icon = GFX_focus_PRC_kdbyzz
+		cost = 2
+		x = 0
+		y = 2
+		relative_position_id = PRC_ren_min_zhan_zheng
+		prerequisite = { focus = PRC_quan_min_zong_dong_yuan focus = PRC_zhan_shi_pei_ji }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_manpower = 750000
+		}
+	}
+
+	focus = {#扩大地方人民武装
+		text_icon = IAR_focus_SOV
+		id = PRC_kddfrmwz
+		icon = GFX_focus_generic_spur_communist_revolutions
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_kdbyzz
+		prerequisite = { focus = PRC_quan_min_zong_dong_yuan }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			division_template = {
+				name = "人民民兵"
+				regiments = {
+					militia = { x = 0 y = 0 }
+					militia = { x = 0 y = 1 }
+					militia = { x = 0 y = 2 }
+					militia = { x = 0 y = 3 }
+					militia = { x = 0 y = 4 }
+
+					militia = { x = 1 y = 0 }
+					militia = { x = 1 y = 1 }
+					militia = { x = 1 y = 2 }
+					militia = { x = 1 y = 3 }
+					militia = { x = 1 y = 4 }
+
+					militia = { x = 2 y = 0 }
+					militia = { x = 2 y = 1 }
+					militia = { x = 2 y = 2 }
+					militia = { x = 2 y = 3 }
+					militia = { x = 2 y = 4 }
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				create_unit = {
+					division = "division_template =\"人民民兵\" start_experience_factor = 0.2 start_equipment_factor = 1"
+					owner = ROOT
+					count = 5
+				}
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				create_unit = {
+					division = "division_template =\"人民民兵\" start_experience_factor = 0.2 start_equipment_factor = 1"
+					owner = ROOT
+					count = 5
+				}
+			}
+		}
+	}
+
+	focus = {#敌后根据地作战
+		text_icon = IAR_focus_SOV
+		id = PRC_dhgjdzz
+		icon = GFX_focus_PRC_fyyjct
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_kdbyzz
+		prerequisite = { focus = PRC_zhan_shi_pei_ji }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_ideas = PRC_dhgjdzz
+		}
+	}
+
+	focus = {#存人失地
+		text_icon = IAR_focus_SOV
+		id = PRC_cun_ren_shi_di
+		icon = ETS_jian_shou_fan_ji
+		cost = 2
+		x = 0
+		y = 1
+		relative_position_id = PRC_guo_gong_nei_zhan
+		prerequisite = { focus = PRC_guo_gong_nei_zhan }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_manpower = 100000
+			add_ideas = PRC_cun_ren_shi_di
+			if = {
+				limit = {
+					PRC = { is_ai = no }
+					CHI = { is_ai = yes }
+				}
+				add_timed_idea = {
+					idea = PRC_din_dian_fang_yu
+					days = 90
+				}
+			}
+		}
+	}
+
+	focus = {#空间换时间
+		text_icon = IAR_focus_SOV
+		id = PRC_kong_jian_huan_shi_jian
+		icon = GFX_focus_PRC_kong_jian_huan_shi_jian
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_cun_ren_shi_di
+		prerequisite = { focus = PRC_cun_ren_shi_di }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRC_cun_ren_shi_di
+				add_idea = PRC_kong_jian_huan_shi_jian
+			}
+		}
+	}
+
+	focus = {#为了解放事业
+		text_icon = IAR_focus_SOV
+		id = PRC_wljfsy
+		icon = GFX_r56_goal_SOV_ussr_revolt
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = PRC_cun_ren_shi_di
+		prerequisite = { focus = PRC_cun_ren_shi_di }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+		}
+	}
+
+	focus = {#为革命留下火种
+		text_icon = IAR_focus_SOV
+		id = PRC_wgmlxhz
+		icon = GFX_focus_PRC_jgmjxdd
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = PRC_cun_ren_shi_di
+		prerequisite = { focus = PRC_cun_ren_shi_di }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_manpower = 100000
+			custom_effect_tooltip = PRC_PRA_red_army_tt
+			add_to_variable = {
+				PRA_army_strength_factor = 0.05
+				tooltip = army_strength_factor_tt
+			}
+		}
+	}
+
+	focus = {#战略相持
+		text_icon = IAR_focus_SOV
+		id = PRC_zhan_lue_xiang_chi
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		icon = GFX_focus_PRC_xue_zhan_dao_di
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_kong_jian_huan_shi_jian
+		prerequisite = { focus = PRC_kong_jian_huan_shi_jian focus = PRC_wljfsy focus = PRC_wgmlxhz }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			always = no
+		}
+		completion_reward = {
+
+		}
+	}
+
+	focus = {#人民子弟兵
+		text_icon = IAR_focus_SOV
+		id = PRC_ren_min_zi_di_bing
+		icon = GFX_focus_PRC_ren_min_zi_di_bing
+		cost = 3
+		x = -2
+		y = 1
+		relative_position_id = PRC_zhan_lue_xiang_chi
+		prerequisite = { focus = PRC_zhan_lue_xiang_chi }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_country_flag = PRC_jfzz_2
+			has_war = yes
+		}
+		completion_reward = {
+			add_manpower = 750000
+		}
+	}
+
+	focus = {#人民支前运动
+		text_icon = IAR_focus_SOV
+		id = PRC_ren_min_zhi_qian
+		icon = GFX_focus_PRC_ren_min_zhi_qian
+		cost = 3
+		x = 2
+		y = 1
+		relative_position_id = PRC_zhan_lue_xiang_chi
+		prerequisite = { focus = PRC_zhan_lue_xiang_chi }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_ideas = PRC_ren_min_zhi_qian
+		}
+	}
+
+	focus = {#战略进攻
+		text_icon = IAR_focus_SOV
+		id = PRC_zhan_lue_jin_gong
+		icon = GFX_focus_PRC_rmzzdwydh
+		cost = 3
+		x = 6
+		y = 1
+		relative_position_id = PRC_guo_gong_nei_zhan
+		prerequisite = { focus = PRC_guo_gong_nei_zhan }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_xxzh_tt
+			add_to_variable = { CPC_xxzh_army_core_attack_factor = 0.025 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_defence_factor = 0.025 tooltip = army_core_defence_factor_tt }
+		}
+	}
+
+	focus = {#持久攻势
+		text_icon = IAR_focus_SOV
+		id = PRC_chi_jiu_gong_shi
+		icon = GFX_focus_PRC_jjfwjjy
+		cost = 3
+		x = -1
+		y = 1
+		relative_position_id = PRC_zhan_lue_jin_gong
+		prerequisite = { focus = PRC_zhan_lue_jin_gong }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			custom_effect_tooltip = PRC_xxzh_tt
+			add_to_variable = { CPC_xxzh_army_core_attack_factor = 0.025 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { CPC_xxzh_army_core_defence_factor = 0.025 tooltip = army_core_defence_factor_tt }
+		}
+	}
+	
+	focus = {#一切为了前线，一切为了胜利
+		text_icon = IAR_focus_SOV
+		id = PRC_yi_qie_wei_sheng_li
+		icon = GFX_focus_PRC_yi_qie_wei_sheng_li
+		cost = 3
+		x = 1
+		y = 1
+		relative_position_id = PRC_zhan_lue_jin_gong
+		prerequisite = { focus = PRC_zhan_lue_jin_gong }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = PRC_yi_qie_wei_sheng_li
+				days = 365
+			}
+		}
+	}
+
+	focus = {#发起晋绥攻势
+		text_icon = IAR_focus_SOV
+		id = PRC_fqjsgs
+		icon = GFX_focus_PRC_fqjsgs
+		cost = 3
+		x = -2
+		y = 2
+		relative_position_id = PRC_zhan_lue_jin_gong
+		prerequisite = { focus = PRC_zhan_lue_jin_gong }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_country_flag = PRC_jfzz_3
+			has_war = yes
+		}
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					or = {
+						state = 746
+					    state = 621
+					    state = 1084
+					    state = 615
+					    state = 1046
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_strategic_offensive
+					days = 120
+					scope = PRC
+				}
+			}
+		}
+	}
+
+	focus = {#挺进川陕盆地
+		text_icon = IAR_focus_SOV
+		id = PRC_tjcspd
+		icon = GFX_focus_PRC_tjcspd
+		cost = 3
+		x = 2
+		y = 2
+		relative_position_id = PRC_zhan_lue_jin_gong
+		prerequisite = { focus = PRC_zhan_lue_jin_gong }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_country_flag = PRC_jfzz_3
+			has_war = yes
+		}
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					or = {
+						state = 622
+					    state = 1032
+					    state = 1038
+					    state = 744
+					    state = 605
+					    state = 1037
+					    state = 1041
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_strategic_offensive
+					days = 120
+					scope = PRC
+				}
+			}
+		}
+	}
+
+	focus = {#向华北进军
+		text_icon = IAR_focus_SOV
+		id = PRC_xiang_hua_bei_jin_jun
+		icon = GFX_focus_PRC_xiang_hua_bei_jin_jun
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_zhan_lue_jin_gong
+		prerequisite = { focus = PRC_zhan_lue_jin_gong }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_country_flag = PRC_jfzz_3
+			has_war = yes
+		}
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					or = {
+						state = 608
+					    state = 614
+					    state = 1038
+					    state = 597
+					    state = 1082
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_strategic_offensive
+					days = 120
+					scope = PRC
+				}
+			}
+		}
+	}
+
+	focus = {#打过长江去
+		text_icon = IAR_focus_SOV
+		id = PRC_da_guo_chang_jiang_qv
+		icon = GFX_focus_PRC_da_guo_chang_jiang_qv
+		cost = 3
+		x = 0
+		y = 1
+		relative_position_id = PRC_xiang_hua_bei_jin_jun
+		prerequisite = { focus = PRC_xiang_hua_bei_jin_jun }
+		prerequisite = { focus = PRC_tjcspd }
+		prerequisite = { focus = PRC_fqjsgs }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_country_flag = PRC_jfzz_3
+			has_war = yes
+		}
+		completion_reward = {
+			every_core_state = {
+				limit = {
+					or = {
+						state = 1034
+					    state = 1035
+					    state = 613
+					    state = 1036
+					    state = 749
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = PRC_strategic_offensive
+					days = 120
+					scope = PRC
+				}
+			}
+		}
+	}
+
+	focus = {#解放全中国
+		text_icon = IAR_focus_SOV
+		id = PRC_jie_fang_quan_zhong_guo
+		icon = CHI_one_china_policy_KMT
+		cost = 3
+		x = 0
+		y = 2
+		relative_position_id = PRC_zhan_lue_xiang_chi
+		prerequisite = { focus = PRC_kddfrmwz }
+		prerequisite = { focus = PRC_dhgjdzz }
+		prerequisite = { focus = PRC_ren_min_zi_di_bing }
+		prerequisite = { focus = PRC_ren_min_zhi_qian }
+		prerequisite = { focus = PRC_da_guo_chang_jiang_qv }
+		allow_branch = {
+			has_war_with = CHI
+		    NOT = { has_country_flag = IAR_China_cpc_win }
+	    }
+		available = {
+			has_war = yes
+		}
+		completion_reward = {
+
+		}
+	}
+
+	focus = {#宣告人民共和国
+		text_icon = IAR_focus_SOV
+		id = PRC_cpc_new_china
+		icon = GFX_focus_prc_proclaim_the_peoples_republic
+		cost = 3
+		x = 0
+		y = 2
+		allow_branch = {
+		    has_country_flag = PRC_Forge_revolutionary_stronghold_western_China_7_completed
+	    }
+		relative_position_id = PRC_wcgyhgz
+		completion_reward = {
+			set_cosmetic_tag = PRC_proclaimed_communism
+			set_capital = {
+				state = 608
+				remember_old_capital = no
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			set_province_name = { id = 9843 name = PRC_beijing_capital_name }
+			608 = {
+				set_state_name = PRC_beijing_capital_name
+			}
+			swap_ideas = {
+			    remove_idea = PRC_ge_ming_qian_jing_4
+			    add_idea = PRC_ge_ming_qian_jing_5
+		    }
+			hidden_effect = {
+				remove_ideas = NOT_join_SOV
+				country_event = { id = PRC_zhuxian.97 days = 9 }
+			}
+		}
+	}
+}

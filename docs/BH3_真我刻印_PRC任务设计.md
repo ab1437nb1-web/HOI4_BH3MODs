@@ -1,4 +1,4 @@
-# 【真我】刻印：PRC 国家任务设计草案 v6
+# 【真我】刻印：PRC 国家任务设计草案 v7
 
 日期：2026-12-12
 状态：设计稿，待确认后实现
@@ -192,7 +192,16 @@
 3. 和平收回台湾
    - 复用/扩展原有 PRC_Claiming_against_Japan_taiwan 决策与 PRC_zhuxian.69/70 事件链；
    - 不通过战争，而是通过政治声索与同盟战后安排收回台湾。
-4. 参加世界反法西斯战争
+4. 直接完成 1941 年前的全部海空军科技
+   - 开启“远征”时一次性完成；
+   - 用于快速起步海空建设。
+5. 海军建设第 4 阶段解锁英美同款超级战舰科技
+   - eng_tech_super_battleships_units
+   - usa_tech_super_battleships_units
+   - eng_tech_super_carriers_units
+   - usa_tech_super_carriers_units
+   - 获得战列舰主炮、装甲、引擎与航母机库/甲板模块。
+6. 参加世界反法西斯战争
    - 对德国/意大利宣战；
    - 向同盟国派遣远征军；
    - 参与战后安排，而不是对日本反攻。
@@ -202,8 +211,18 @@
 - 由于 JAP 已转向同盟一方，任务不包含任何“对日本全面反攻”条件；
 - 海空建设用于提高 PRC 的国际地位与战后谈判筹码，而不是登陆日本。
 
-## 五、UI
+## 五、UI 与国策筛选
 
+- 核心圈美术复用 3800850717 的 PRC_ICF 国策图标；
+- 政治线成员链的普通国策加入 search_filters：
+  - FOCUS_FILTER_PRC_ZHOU
+  - FOCUS_FILTER_PRC_LIU_BOCHENG
+  - FOCUS_FILTER_PRC_ZHU_DE
+  - FOCUS_FILTER_PRC_PENG_DEHUAI
+  - FOCUS_FILTER_PRC_LIU_SHAOQI
+  - FOCUS_FILTER_PRC_DENG_XIAOPING
+  - FOCUS_FILTER_PRC_CHEN_YUN
+- 玩家可在国策筛选器中按成员线筛选对应国策链；
 - 核心圈：focus_inlay_window，7 席 + 毛泽东领袖位；
 - 显示成员肖像、当前阶段专属国策、自动链目标、35 天倒计时；
 - 专属国策未完成时显示“阶段锁定”，自动链暂停；
