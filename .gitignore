@@ -36,3 +36,6 @@ ehthumbs.db
 
 # 临时截图（工作用参考图，非资产）
 tools/_shot*.png
+
+# 帝国雄心拓展参考内容（本地参考，不入库）
+reference/

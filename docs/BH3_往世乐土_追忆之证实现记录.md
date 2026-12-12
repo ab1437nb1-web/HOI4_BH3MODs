@@ -306,3 +306,21 @@
   - 充能：极限闪避触发 +120，独立 18 天充能冷却；不随时间充能
   - 主动：BH3_UD 对敌全体 30% 伤害；每个交战国获得 10 天 army_speed_factor -90%
   - 新增 BH3_ER_sigil8_slow；移除 a_8；新增 BH3_ER_sigil_on_dodge 并在 setsuna dodge 中调用
+
+
+## 2026-12-12 暂时隐藏追忆之证系统
+
+因【真我】刻印开发优先，追忆之证系统暂时隐藏：
+
+- common/decisions/BH3_ER_signet_decisions.txt 中追忆之证决议块（从 [BH3_SIGIL_HIDDEN_BEGIN] 到 [BH3_SIGIL_HIDDEN_END]）已全部注释；
+- common/on_actions/BH3_ER_on_actions.txt 中 BH3_ER_sigil_daily = yes 已注释（标记 [BH3_SIGIL_HIDDEN]）；
+- 装备/主动技能/沉金如梦选点决议不再出现在游戏中；
+- common/scripted_effects/BH3_ER_sigil_effects.txt、ideas、dynamic_modifiers、operations、loc 文件保留，便于恢复。
+
+恢复方式：
+
+1. 删除决议块内每行行首的 #（保留 BEGIN/END 标记以便定位）；
+2. 取消 [BH3_SIGIL_HIDDEN] 行的注释；
+3. 重新加载游戏验证决议分类。
+
+参考内容：帝国雄心·拓展 mod（3672464695）的文本内容已拷贝到 reference/帝国雄心拓展_3672464695/，8 个可游玩国家为 CHI / PRC / GER / ITA / JAP / SOV / USA / ENG，详见 docs/帝国雄心拓展_内容参考说明.md。

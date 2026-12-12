@@ -37,7 +37,7 @@ on_actions = {
 				BH3_ER_if_daily = yes
 				BH3_ER_db_daily = yes
 				BH3_ER_st_daily = yes
-				BH3_ER_sigil_daily = yes
+				# [BH3_SIGIL_HIDDEN] BH3_ER_sigil_daily = yes
 				every_army_leader = {
 					if = { limit = { NOT = { has_trait = BH3_ER_fs_invincible_trait } } add_unit_leader_trait = BH3_ER_fs_invincible_trait }
 				}
