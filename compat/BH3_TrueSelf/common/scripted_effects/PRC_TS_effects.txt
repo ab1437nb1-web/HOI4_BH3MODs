@@ -26,7 +26,6 @@ PRC_TS_init = {
 	if = { limit = { NOT = { has_variable = PRC_TS_air_tier } } set_variable = { PRC_TS_air_tier = 0 } }
 	if = { limit = { NOT = { has_variable = PRC_TS_navy_tier } } set_variable = { PRC_TS_navy_tier = 0 } }
 	set_country_flag = BH3_TS_active
-	set_country_flag = BH3_TS_available
 	set_country_flag = PRC_TS_available
 }
 
