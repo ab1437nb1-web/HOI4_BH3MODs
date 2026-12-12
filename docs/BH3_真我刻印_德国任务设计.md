@@ -96,12 +96,15 @@
 
 - 解锁隐藏科技 BH3_GER_Z_carrier_deck_tech；
 - 启用特殊航母模块 GER_Z_special_carrier_deck：
-  - carrier_size = 3
+  - carrier_size = 4（与英美后期航母甲板齐平）
   - carrier_surface_detection = 24
   - carrier_sub_detection = 12
   - anti_air_attack = 20
-  - build_cost_ic = 2600
-  - manpower = 800
+  - armor_value = 3
+  - max_strength = 12
+  - build_cost_ic = 1600
+  - manpower = 500
+  - 钢 1
   - 航速 -5%
 - 奖励在登陆准备阶段发放，可直接用于海狮行动。
 

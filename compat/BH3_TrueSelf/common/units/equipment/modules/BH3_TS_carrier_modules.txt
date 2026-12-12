@@ -7,20 +7,25 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 
 		add_stats = {
-			carrier_size = 3
+			carrier_size = 4
 			carrier_surface_detection = 24
 			carrier_sub_detection = 12
 			anti_air_attack = 20
-			build_cost_ic = 2600
+			build_cost_ic = 1600
+			armor_value = 3
+			max_strength = 12
 		}
-		manpower = 800
+		manpower = 500
 		multiply_stats = {
 			naval_speed = -0.05
+		}
+		build_cost_resources = {
+			steel = 1
 		}
 		can_convert_from = {
 			module = ship_deck_space
 			convert_cost_ic = 2200
 		}
-		dismantle_cost_ic = 1300
+		dismantle_cost_ic = 4000
 	}
 }
