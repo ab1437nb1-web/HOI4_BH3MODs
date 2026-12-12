@@ -1,0 +1,439 @@
+PRC_TS_challenge_group = {
+
+	PRC_TS_task_1 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_done_1 = 0 }
+		}
+		available = {
+			PRC_TS_idle = yes
+			has_completed_focus = PRC_cpc_six_conference
+		}
+		complete_effect = { PRC_TS_start_1 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+
+	PRC_TS_task_2 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_done_1 = 1 }
+			check_variable = { PRC_TS_done_2 = 0 }
+		}
+		available = { PRC_TS_idle = yes }
+		complete_effect = { PRC_TS_start_2 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+
+	PRC_TS_task_3 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_done_2 = 1 }
+			check_variable = { PRC_TS_done_3 = 0 }
+		}
+		available = {
+			PRC_TS_idle = yes
+			date > 1940.1.1
+			date < 1941.6.1
+			NOT = { has_country_flag = PRC_TS_task3_failed }
+		}
+		complete_effect = { PRC_TS_start_3 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+
+	# ===== 核心圈成员安排 =====
+
+	PRC_TS_assign_1 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > 0 }
+			check_variable = { PRC_TS_member_assigned_1 = 0 }
+		}
+		available = { check_variable = { PRC_TS_assigned_count < PRC_TS_slots } }
+		complete_effect = { PRC_TS_do_assign_1 = yes }
+		ai_will_do = { factor = 100 }
+	}
+	PRC_TS_assign_2 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > 0 }
+			check_variable = { PRC_TS_member_assigned_2 = 0 }
+		}
+		available = { check_variable = { PRC_TS_assigned_count < PRC_TS_slots } }
+		complete_effect = { PRC_TS_do_assign_2 = yes }
+		ai_will_do = { factor = 100 }
+	}
+	PRC_TS_assign_3 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > 0 }
+			check_variable = { PRC_TS_member_assigned_3 = 0 }
+		}
+		available = { check_variable = { PRC_TS_assigned_count < PRC_TS_slots } }
+		complete_effect = { PRC_TS_do_assign_3 = yes }
+		ai_will_do = { factor = 100 }
+	}
+	PRC_TS_assign_4 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > 0 }
+			check_variable = { PRC_TS_member_assigned_4 = 0 }
+		}
+		available = { check_variable = { PRC_TS_assigned_count < PRC_TS_slots } }
+		complete_effect = { PRC_TS_do_assign_4 = yes }
+		ai_will_do = { factor = 100 }
+	}
+	PRC_TS_assign_5 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > 0 }
+			check_variable = { PRC_TS_member_assigned_5 = 0 }
+		}
+		available = { check_variable = { PRC_TS_assigned_count < PRC_TS_slots } }
+		complete_effect = { PRC_TS_do_assign_5 = yes }
+		ai_will_do = { factor = 100 }
+	}
+	PRC_TS_assign_6 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > 0 }
+			check_variable = { PRC_TS_member_assigned_6 = 0 }
+		}
+		available = { check_variable = { PRC_TS_assigned_count < PRC_TS_slots } }
+		complete_effect = { PRC_TS_do_assign_6 = yes }
+		ai_will_do = { factor = 100 }
+	}
+	PRC_TS_assign_7 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > 0 }
+			check_variable = { PRC_TS_member_assigned_7 = 0 }
+		}
+		available = { check_variable = { PRC_TS_assigned_count < PRC_TS_slots } }
+		complete_effect = { PRC_TS_do_assign_7 = yes }
+		ai_will_do = { factor = 100 }
+	}
+
+	PRC_TS_remove_1 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_1 = 1 } }
+		complete_effect = { PRC_TS_do_remove_1 = yes }
+	}
+	PRC_TS_remove_2 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_2 = 1 } }
+		complete_effect = { PRC_TS_do_remove_2 = yes }
+	}
+	PRC_TS_remove_3 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_3 = 1 } }
+		complete_effect = { PRC_TS_do_remove_3 = yes }
+	}
+	PRC_TS_remove_4 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_4 = 1 } }
+		complete_effect = { PRC_TS_do_remove_4 = yes }
+	}
+	PRC_TS_remove_5 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_5 = 1 } }
+		complete_effect = { PRC_TS_do_remove_5 = yes }
+	}
+	PRC_TS_remove_6 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_6 = 1 } }
+		complete_effect = { PRC_TS_do_remove_6 = yes }
+	}
+	PRC_TS_remove_7 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC check_variable = { PRC_TS_member_assigned_7 = 1 } }
+		complete_effect = { PRC_TS_do_remove_7 = yes }
+	}
+
+	# ===== 决战：策反 =====
+
+	PRC_TS_defect_1 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_defection_unlocked has_war_with = CHI }
+		available = {
+			has_war_with = CHI
+			check_variable = { PRC_TS_hold_days > 0 }
+			political_power > 74
+		}
+		days_re_enable = 90
+		complete_effect = {
+			add_political_power = -75
+			CHI = { transfer_units_fraction = { target = ROOT army_ratio = 0.03 stockpile_ratio = 0.1 air_ratio = 0 navy_ratio = 0 } }
+		}
+		ai_will_do = { factor = 500 }
+	}
+	PRC_TS_defect_2 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_defection_unlocked has_war_with = CHI }
+		available = {
+			has_war_with = CHI
+			controls_state = 622
+			controls_state = 1046
+			political_power > 99
+		}
+		days_re_enable = 120
+		complete_effect = {
+			add_political_power = -100
+			CHI = { transfer_units_fraction = { target = ROOT army_ratio = 0.05 stockpile_ratio = 0.1 air_ratio = 0 navy_ratio = 0 } }
+		}
+		ai_will_do = { factor = 500 }
+	}
+	PRC_TS_defect_3 = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_defection_unlocked has_war_with = CHI }
+		available = {
+			has_war_with = CHI
+			CHI = { surrender_progress > 0.3 }
+			political_power > 149
+		}
+		days_re_enable = 180
+		complete_effect = {
+			add_political_power = -150
+			CHI = { transfer_units_fraction = { target = ROOT army_ratio = 0.08 stockpile_ratio = 0.2 air_ratio = 0 navy_ratio = 0 } }
+		}
+		ai_will_do = { factor = 500 }
+	}
+
+	# ===== 远征：空军 =====
+
+	PRC_TS_air_1 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 0 } }
+		available = { check_variable = { PRC_TS_air_tier = 0 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_1 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_air_2 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 1 } }
+		available = { check_variable = { PRC_TS_air_tier = 1 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_2 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_air_3 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 2 } }
+		available = { check_variable = { PRC_TS_air_tier = 2 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_3 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_air_4 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 3 } }
+		available = { check_variable = { PRC_TS_air_tier = 3 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_4 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_air_5 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 4 } }
+		available = { check_variable = { PRC_TS_air_tier = 4 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_5 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_air_6 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 5 } }
+		available = { check_variable = { PRC_TS_air_tier = 5 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_6 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_air_7 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 6 } }
+		available = { check_variable = { PRC_TS_air_tier = 6 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_7 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_air_8 = {
+		icon = generic_air
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_air_unlocked check_variable = { PRC_TS_air_tier = 7 } }
+		available = { check_variable = { PRC_TS_air_tier = 7 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_air_finish_8 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+
+	# ===== 远征：海军 =====
+
+	PRC_TS_navy_1 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 0 } }
+		available = { check_variable = { PRC_TS_navy_tier = 0 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_1 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_navy_2 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 1 } }
+		available = { check_variable = { PRC_TS_navy_tier = 1 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_2 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_navy_3 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 2 } }
+		available = { check_variable = { PRC_TS_navy_tier = 2 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_3 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_navy_4 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 3 } }
+		available = { check_variable = { PRC_TS_navy_tier = 3 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_4 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_navy_5 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 4 } }
+		available = { check_variable = { PRC_TS_navy_tier = 4 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_5 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_navy_6 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 5 } }
+		available = { check_variable = { PRC_TS_navy_tier = 5 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_6 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_navy_7 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 6 } }
+		available = { check_variable = { PRC_TS_navy_tier = 6 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_7 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+	PRC_TS_navy_8 = {
+		icon = generic_navy
+		cost = 0
+		visible = { tag = PRC has_country_flag = PRC_TS_navy_unlocked check_variable = { PRC_TS_navy_tier = 7 } }
+		available = { check_variable = { PRC_TS_navy_tier = 7 } }
+		days_remove = 35
+		remove_effect = { PRC_TS_navy_finish_8 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+
+	# ===== 远征：台湾与反法西斯战争 =====
+
+	PRC_TS_reclaim_taiwan = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_taiwan_unlocked
+			JAP = { controls_state = 524 controls_state = 1114 }
+		}
+		available = {
+			NOT = { has_war_with = JAP }
+			political_power > 99
+		}
+		fire_only_once = yes
+		days_remove = 7
+		remove_effect = {
+			add_political_power = -100
+			transfer_state = 524
+			transfer_state = 1114
+			JAP = { remove_state_claim = 524 remove_state_claim = 1114 }
+			set_country_flag = PRC_TS_taiwan_recovered
+		}
+		ai_will_do = { factor = 1000 }
+	}
+
+	PRC_TS_join_anti_fascist = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_anti_fascist_unlocked
+			NOT = { has_war_with = GER }
+			NOT = { has_war_with = ITA }
+		}
+		available = {
+			political_power > 99
+			OR = { country_exists = GER country_exists = ITA }
+		}
+		fire_only_once = yes
+		complete_effect = {
+			add_political_power = -100
+			set_country_flag = PRC_TS_anti_fascist_joined
+			if = { limit = { country_exists = GER NOT = { has_war_with = GER } } declare_war_on = { target = GER type = annex_everything } }
+			if = { limit = { country_exists = ITA NOT = { has_war_with = ITA } } declare_war_on = { target = ITA type = annex_everything } }
+		}
+		ai_will_do = { factor = 1000 }
+	}
+}

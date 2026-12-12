@@ -5,9 +5,11 @@ on_actions = {
 				limit = {
 					OR = {
 						tag = GER
+						tag = PRC
 					}
 				}
-				BH3_TS_init = yes
+				if = { limit = { tag = GER } BH3_TS_init = yes }
+				if = { limit = { tag = PRC } PRC_TS_init = yes }
 			}
 		}
 	}
@@ -18,10 +20,12 @@ on_actions = {
 				limit = {
 					OR = {
 						tag = GER
+						tag = PRC
 					}
 					NOT = { has_country_flag = BH3_TS_active }
 				}
-				BH3_TS_init = yes
+				if = { limit = { tag = GER } BH3_TS_init = yes }
+				if = { limit = { tag = PRC } PRC_TS_init = yes }
 			}
 			every_country = {
 				limit = {
@@ -29,6 +33,13 @@ on_actions = {
 					has_country_flag = BH3_TS_active
 				}
 				BH3_TS_daily = yes
+			}
+			every_country = {
+				limit = {
+					tag = PRC
+					has_country_flag = BH3_TS_active
+				}
+				PRC_TS_daily = yes
 			}
 		}
 	}

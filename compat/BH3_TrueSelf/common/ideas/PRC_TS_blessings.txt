@@ -1,0 +1,133 @@
+ideas = {
+	country = {
+
+		BH3_TS_PRC_xinghuo_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = BH3_TS_PRC_xinghuo_blessing_tt }
+		}
+		BH3_TS_PRC_jingying_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = BH3_TS_PRC_jingying_blessing_tt }
+		}
+		BH3_TS_PRC_zhengfeng_blessing = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = BH3_TS_PRC_zhengfeng_blessing_tt }
+		}
+		BH3_TS_PRC_juezhan_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = BH3_TS_PRC_juezhan_blessing_tt }
+		}
+		BH3_TS_PRC_yuanzheng_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = BH3_TS_PRC_yuanzheng_blessing_tt }
+		}
+
+		BH3_TS_PRC_air_1 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_attack_factor = 0.05 }
+		}
+		BH3_TS_PRC_air_2 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_defence_factor = 0.05 }
+		}
+		BH3_TS_PRC_air_3 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_agility_factor = 0.05 }
+		}
+		BH3_TS_PRC_air_4 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_mission_efficiency = 0.05 }
+		}
+		BH3_TS_PRC_air_5 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_cas_present_factor = 0.05 }
+		}
+		BH3_TS_PRC_air_6 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_range_factor = 0.05 }
+		}
+		BH3_TS_PRC_air_7 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_ace_generation_chance_factor = 0.10 }
+		}
+		BH3_TS_PRC_air_8 = {
+			picture = generic_air
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { air_superiority_bonus_in_combat = 0.10 }
+		}
+
+		BH3_TS_PRC_navy_1 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { naval_damage_factor = 0.05 }
+		}
+		BH3_TS_PRC_navy_2 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { naval_morale_factor = 0.05 }
+		}
+		BH3_TS_PRC_navy_3 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { naval_coordination = 0.05 }
+		}
+		BH3_TS_PRC_navy_4 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { navy_org_factor = 0.05 }
+		}
+		BH3_TS_PRC_navy_5 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { naval_speed_factor = 0.05 }
+		}
+		BH3_TS_PRC_navy_6 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { navy_max_range_factor = 0.05 }
+		}
+		BH3_TS_PRC_navy_7 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { naval_doctrine_cost_factor = -0.10 }
+		}
+		BH3_TS_PRC_navy_8 = {
+			picture = generic_navy
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { naval_invasion_prep_speed = 0.10 }
+		}
+	}
+}

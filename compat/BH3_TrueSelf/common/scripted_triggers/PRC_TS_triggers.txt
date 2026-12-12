@@ -1,0 +1,8 @@
+PRC_TS_idle = {
+	has_country_flag = PRC_TS_available
+	check_variable = { PRC_TS_active_task = 0 }
+}
+
+PRC_TS_has_slots = {
+	check_variable = { PRC_TS_slots > 0 }
+}

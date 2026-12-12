@@ -1,0 +1,8 @@
+PRC_TS_challenge_group = {
+	icon = generic_propaganda
+	priority = 99985
+	allowed = { always = yes }
+	visible = {
+		has_country_flag = PRC_TS_available
+	}
+}

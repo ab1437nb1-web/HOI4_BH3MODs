@@ -112,3 +112,32 @@
 - 同盟路线要求美国退出战争，实际达成方式取决于和平会议/战争结果。
 - 特殊甲板模块需要改装旧航母或新建航母才能使用；数值已与英美后期航母甲板拉平（载机/装甲/HP），并保留德国的高探测与防空特色。
 - 尚未实现其余 7 国（CHI/PRC/ITA/JAP/SOV/USA/ENG）的任务。
+
+## 六、PRC 第一版实现（2026-12-12）
+
+已完成：
+- PRC 5 任务：星火 / 经营 / 整风 / 决战 / 远征
+- 核心圈 7 成员槽位，玩家通过决议安排/撤销
+- 自动完成普通国策固定 35 天/项，不修改手动时间
+- 政治线三阶段门控：PRC_zyzzjkdhy / PRC_mzddld / PRC_zheng_feng_yun_dong
+- 决战坚守要点：622 敦煌、1041 成都、746 鄂尔多斯、1046 榆林、283 甘肃，至少 3 个持续 90 天
+- 策反决议：transfer_units_fraction 转移 CHI 陆军
+- 远征：空军/海军各 8 阶段、和平收回台湾、对德/意反法西斯战争
+
+文件：
+- common/scripted_effects/PRC_TS_effects.txt
+- common/decisions/PRC_TS_challenges.txt
+- common/decisions/categories/PRC_TS_categories.txt
+- common/scripted_triggers/PRC_TS_triggers.txt
+- common/ideas/PRC_TS_blessings.txt
+- localisation/simp_chinese/PRC_TS_l_simp_chinese.yml
+- localisation/english/PRC_TS_l_english.yml
+
+测试重点：
+- PRC 决议分类是否出现；
+- 核心圈槽位解锁和成员安排；
+- 35 天自动完成是否生效；
+- 内战坚守 90 天是否正确计数；
+- 策反决议是否转移敌军；
+- 台湾和平声索与海空建设是否可用。
+
