@@ -59,19 +59,19 @@ PRC_TS_start_5 = {
 PRC_TS_finish_1 = {
 	set_variable = { PRC_TS_active_task = 0 }
 	set_variable = { PRC_TS_done_1 = 1 }
-	set_variable = { PRC_TS_slots = 2 }
+	complete_national_focus = PRC_TS_circle_stage_1
 	add_ideas = BH3_TS_PRC_xinghuo_blessing
 }
 PRC_TS_finish_2 = {
 	set_variable = { PRC_TS_active_task = 0 }
 	set_variable = { PRC_TS_done_2 = 1 }
-	set_variable = { PRC_TS_slots = 4 }
+	complete_national_focus = PRC_TS_circle_stage_2
 	add_ideas = BH3_TS_PRC_jingying_blessing
 }
 PRC_TS_finish_3 = {
 	set_variable = { PRC_TS_active_task = 0 }
 	set_variable = { PRC_TS_done_3 = 1 }
-	set_variable = { PRC_TS_slots = 7 }
+	complete_national_focus = PRC_TS_circle_stage_3
 	add_ideas = BH3_TS_PRC_zhengfeng_blessing
 }
 PRC_TS_fail_3 = {
@@ -338,7 +338,7 @@ PRC_TS_daily = {
 			PRC_TS_finish_5 = yes
 		}
 	}
-	if = { limit = { has_completed_focus = PRC_zyzzjkdhy }
+	if = { limit = { has_completed_focus = PRC_TS_circle_stage_1 }
 		if = { limit = { check_variable = { PRC_TS_member_assigned_1 = 1 } }
 			subtract_from_variable = { PRC_TS_timer_1 = 1 }
 			if = { limit = { check_variable = { PRC_TS_timer_1 < 1 } } PRC_TS_auto_1 = yes set_variable = { PRC_TS_timer_1 = 35 } }
@@ -348,7 +348,7 @@ PRC_TS_daily = {
 			if = { limit = { check_variable = { PRC_TS_timer_2 < 1 } } PRC_TS_auto_2 = yes set_variable = { PRC_TS_timer_2 = 35 } }
 		}
 	}
-	if = { limit = { has_completed_focus = PRC_mzddld }
+	if = { limit = { has_completed_focus = PRC_TS_circle_stage_2 }
 		if = { limit = { check_variable = { PRC_TS_member_assigned_3 = 1 } }
 			subtract_from_variable = { PRC_TS_timer_3 = 1 }
 			if = { limit = { check_variable = { PRC_TS_timer_3 < 1 } } PRC_TS_auto_3 = yes set_variable = { PRC_TS_timer_3 = 35 } }
@@ -358,7 +358,7 @@ PRC_TS_daily = {
 			if = { limit = { check_variable = { PRC_TS_timer_4 < 1 } } PRC_TS_auto_4 = yes set_variable = { PRC_TS_timer_4 = 35 } }
 		}
 	}
-	if = { limit = { has_completed_focus = PRC_zheng_feng_yun_dong }
+	if = { limit = { has_completed_focus = PRC_TS_circle_stage_3 }
 		if = { limit = { check_variable = { PRC_TS_member_assigned_5 = 1 } }
 			subtract_from_variable = { PRC_TS_timer_5 = 1 }
 			if = { limit = { check_variable = { PRC_TS_timer_5 < 1 } } PRC_TS_auto_5 = yes set_variable = { PRC_TS_timer_5 = 35 } }
