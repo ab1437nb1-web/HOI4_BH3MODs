@@ -22,6 +22,7 @@ focus_tree = {
 		x = 3
 		y = 0
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
 			always = no
 		}
 		completion_reward = { }
@@ -37,6 +38,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_jzdh
 		prerequisite = { focus = PRC_jzdh }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = 100
 			country_event = { id = PRC_zhuxian.18 days = 2 }
@@ -223,6 +228,7 @@ focus_tree = {
 		relative_position_id = PRC_jzdh
 		prerequisite = { focus = PRC_jzdh }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
 			has_completed_focus = PRC_hui_gui_wen_din
 		}
 		completion_reward = {
@@ -241,6 +247,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_llgcgj
 		prerequisite = { focus = PRC_llgcgj }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = -50
 			unlock_decision_category_tooltip = SOV_Support_PRC
@@ -257,6 +267,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_llgcgj
 		prerequisite = { focus = PRC_llgcgj }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = -50
 			add_ideas = PRC_su_lian_gu_wen
@@ -281,6 +295,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_qqwzyz
 		prerequisite = { focus = PRC_qqwzyz }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
+		}
 		completion_reward = {
 			756 = {
 				add_building_construction = {
@@ -305,6 +323,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_she_li_zhuan_yun_zhan
 		prerequisite = { focus = PRC_she_li_zhuan_yun_zhan }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
+		}
 		completion_reward = {
 			add_manpower = -200
 			remove_ideas = PRC_xi_bei_fei_huan
@@ -343,6 +365,10 @@ focus_tree = {
 		relative_position_id = PRC_llgcgj
 		prerequisite = { focus = PRC_qqwzyz }
 		prerequisite = { focus = PRC_qqjsgw }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_gan_bu_pei_xun
@@ -435,6 +461,10 @@ focus_tree = {
 		prerequisite = { focus = PRC_gan_bu_pei_xun }
 		prerequisite = { focus = PRC_qing_jiao_tu_fei }
 		prerequisite = { focus = PRC_cjzhjg }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
+		}
 		completion_reward = {
 			add_offsite_building = {
 				type = industrial_complex
@@ -925,6 +955,7 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
 			has_completed_focus = PRC_xhrzrj
 		}
 		relative_position_id = PRC_jzdh
@@ -1176,6 +1207,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_chong_zhen_hong_jun
 		prerequisite = { focus = PRC_chong_zhen_hong_jun }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = PRC_xu_guangda
@@ -1245,6 +1280,10 @@ focus_tree = {
 		relative_position_id = PRC_chong_zhen_hong_jun
 		prerequisite = { focus = PRC_chong_zhen_hong_jun }
 		prerequisite = { focus = PRC_xxzh_kyly }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			army_experience = 50
 			custom_effect_tooltip = PRC_PRA_red_army_tt
@@ -1320,6 +1359,7 @@ focus_tree = {
 		prerequisite = { focus = PRC_yqsljg }
 		prerequisite = { focus = PRC_zjbdll }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
 			num_of_factories > 50
 		}
 		completion_reward = {
@@ -1442,6 +1482,7 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
 			always = no
 		}
 		completion_reward = {
@@ -1461,6 +1502,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_quan_mian_kang_zhan
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
 			always = no
 		}
 		prerequisite = { focus = PRC_quan_mian_kang_zhan }
@@ -1643,6 +1685,7 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
 			always = no
 		}
 		relative_position_id = PRC_kdsqgjd
@@ -1692,6 +1735,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_yjzsll
 		prerequisite = { focus = PRC_yjzsll }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = {	PRC_gw_recon_factor = 0.05 tooltip = recon_factor_tt }
@@ -1712,6 +1759,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_fyyjct
 		prerequisite = { focus = PRC_fyyjct }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_land_night_attack = 0.03 tooltip = land_night_attack_tt }
@@ -1732,6 +1783,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_fyyjct
 		prerequisite = { focus = PRC_fyyjct }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_army_org_factor = 0.03 tooltip = army_org_factor_tt }
@@ -1752,6 +1807,10 @@ focus_tree = {
 		relative_position_id = PRC_fyyjct
 		prerequisite = { focus = PRC_zhan_shu_chuan_cha }
 		prerequisite = { focus = PRC_san_san_zhi_zhan_shu }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_org_loss_when_moving = -0.03 tooltip = org_loss_when_moving_tt }
@@ -1772,6 +1831,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_yjzsll
 		prerequisite = { focus = PRC_yjzsll }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_org_loss_when_moving = -0.04 tooltip = org_loss_when_moving_tt }
@@ -1791,6 +1854,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_yun_dong_zhan
 		prerequisite = { focus = PRC_yun_dong_zhan }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_out_of_supply_factor = -0.04 tooltip = out_of_supply_factor_tt }
@@ -1811,6 +1878,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_yun_dong_zhan
 		prerequisite = { focus = PRC_yun_dong_zhan }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_army_core_attack_factor = 0.015 tooltip = army_core_attack_factor_tt }
@@ -1832,6 +1903,10 @@ focus_tree = {
 		relative_position_id = PRC_yun_dong_zhan
 		prerequisite = { focus = PRC_you_di_shen_ru }
 		prerequisite = { focus = PRC_fang_yu_tai_shi }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_modifier_army_sub_unit_irregular_infantry_attack_factor = 0.10 tooltip = modifier_army_sub_unit_irregular_infantry_attack_factor_tt }
@@ -1930,6 +2005,10 @@ focus_tree = {
 		prerequisite = { focus = PRC_lyjcwl }
 		prerequisite = { focus = PRC_gcslzfz }
 		prerequisite = { focus = PRC_dyrmqz }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_Guerrilla_warfare_tt
 			add_to_variable = { PRC_gw_army_org_factor = 0.05 tooltip = army_org_factor_tt }
@@ -2000,6 +2079,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_ge_ming_xin_pian_zhang
 		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = 25
 			add_popularity = { ideology = communism popularity = 0.05 }
@@ -2021,6 +2104,10 @@ focus_tree = {
 		y = 10
 		relative_position_id = PRC_dhhy
 		prerequisite = { focus = PRC_rmdshzy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = 25
 			unlock_decision_tooltip = PRC_Land_reform
@@ -2059,6 +2146,7 @@ focus_tree = {
 		prerequisite = { focus = PRC_gfzftdggf }
 		mutually_exclusive = { focus = PRC_whtdzc }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
 			NOT = {
 				has_country_flag = PRC_minzumaodun
 			}
@@ -2179,6 +2267,7 @@ focus_tree = {
 		prerequisite = { focus = PRC_gfzftdggf }
 		mutually_exclusive = { focus = PRC_msdztd }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
 			NOT = {
 				has_country_flag = PRC_minzumaodun
 			}
@@ -2292,6 +2381,7 @@ focus_tree = {
 		relative_position_id = PRC_msdztd
 		prerequisite = { focus = PRC_msdztd }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
 			NOT = {
 				has_country_flag = PRC_minzumaodun
 			}
@@ -2380,6 +2470,7 @@ focus_tree = {
 		relative_position_id = PRC_whtdzc
 		prerequisite = { focus = PRC_whtdzc }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
 			NOT = {
 				has_country_flag = PRC_minzumaodun
 			}
@@ -2664,6 +2755,10 @@ focus_tree = {
 		y = 2
 		relative_position_id = PRC_ge_ming_xin_pian_zhang
 		prerequisite = { focus = PRC_rmdshzy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_research_slot = 1
 			CHI_improve_illiterate_populace_effect = yes
@@ -2698,6 +2793,10 @@ focus_tree = {
 		relative_position_id = PRC_kzsmyd
 		prerequisite = { focus = PRC_kzsmyd }
 		mutually_exclusive = { focus = PRC_yi_wu_jiao_yu }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = 25
 			add_tech_bonus = {
@@ -2724,6 +2823,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_zxqzjy
 		prerequisite = { focus = PRC_zxqzjy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_power_balance_value = {
 				id = PRC_People_and_Revolution
@@ -2757,6 +2860,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_zxqzjy
 		prerequisite = { focus = PRC_zxqzjy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = 25
 			add_power_balance_value = {
@@ -2796,6 +2903,10 @@ focus_tree = {
 		relative_position_id = PRC_zxqzjy
 		prerequisite = { focus = PRC_jcqzbf }
 		prerequisite = { focus = PRC_chuang_ban_ye_xiao }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_power_balance_value = {
 				id = PRC_People_and_Revolution
@@ -2952,6 +3063,10 @@ focus_tree = {
 		relative_position_id = PRC_gfzfxbrmzf
 		prerequisite = { focus = PRC_gfzfxbrmzf }
 		prerequisite = { focus = PRC_new_democratic_economy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = 25
 			add_power_balance_value = {
@@ -3186,6 +3301,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_xbgnlmzgh
 		prerequisite = { focus = PRC_xbgnlmzgh }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
+		}
 		completion_reward = {
 			random_state = {
 				limit = {
@@ -3273,6 +3392,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_fzjswyh
 		prerequisite = { focus = PRC_fzjswyh }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
+		}
 		completion_reward = {
 			add_power_balance_value = {
 				id = PRC_People_and_Revolution
@@ -3411,6 +3534,10 @@ focus_tree = {
 		prerequisite = { focus = PRC_kzsmyd }
 		prerequisite = { focus = PRC_jflkdz }
 		mutually_exclusive = { focus = PRC_zxqzjy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_yi_wu_jiao_yu
@@ -3440,6 +3567,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_yi_wu_jiao_yu
 		prerequisite = { focus = PRC_yi_wu_jiao_yu }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_power_balance_value = {
 				id = PRC_People_and_Revolution
@@ -3463,6 +3594,10 @@ focus_tree = {
 		y = 2
 		relative_position_id = PRC_yi_wu_jiao_yu
 		prerequisite = { focus = PRC_pjcdjy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_sfjyzd
@@ -3486,6 +3621,10 @@ focus_tree = {
 		y = 2
 		relative_position_id = PRC_yi_wu_jiao_yu
 		prerequisite = { focus = PRC_pjcdjy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_tgjcqzsz
@@ -3516,6 +3655,10 @@ focus_tree = {
 		relative_position_id = PRC_tgjcqzsz
 		prerequisite = { focus = PRC_tgjcqzsz }
 		prerequisite = { focus = PRC_sfjyzd }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
+		}
 		completion_reward = {
 			add_political_power = 25
 			add_popularity = { ideology = communism popularity = 0.10 }
@@ -3690,6 +3833,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_ge_ming_xin_pian_zhang
 		prerequisite = { focus = PRC_ge_ming_xin_pian_zhang }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
+		}
 		completion_reward = {
 			add_ideas = IAR_intervention_economy
 			add_ideas = PRC_new_democracy_economy_1
@@ -3742,6 +3889,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_new_democratic_economy
 		prerequisite = { focus = PRC_new_democratic_economy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
+		}
 		completion_reward = {
 			random_state = {
 				limit = {
@@ -3864,6 +4015,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_new_democratic_economy
 		prerequisite = { focus = PRC_new_democratic_economy }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_slyzgyjs
@@ -4164,6 +4319,7 @@ focus_tree = {
 		relative_position_id = PRC_slyzgyjs
 		prerequisite = { focus = PRC_slyzgyjs }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -4294,6 +4450,7 @@ focus_tree = {
 		relative_position_id = PRC_slyzgyjs
 		prerequisite = { focus = PRC_slyzgyjs }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -4363,6 +4520,7 @@ focus_tree = {
 		relative_position_id = PRC_xbjxzzc
 		prerequisite = { focus = PRC_xbjxzzc }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -4416,6 +4574,7 @@ focus_tree = {
 		relative_position_id = PRC_gszgyj
 		prerequisite = { focus = PRC_gszgyj }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			controls_state = 618
 			SIK = {
 				or = {
@@ -4483,6 +4642,7 @@ focus_tree = {
 		prerequisite = { focus = PRC_shi_you_kai_cai_jv }
 		prerequisite = { focus = PRC_xi_bei_tie_lu_jv }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 has_country_flag = PRC_TS_auto_7 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -4525,6 +4685,7 @@ focus_tree = {
 		prerequisite = { focus = PRC_sczljtsy }
 		prerequisite = { focus = PRC_slyzgyjs }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -4888,6 +5049,7 @@ focus_tree = {
 		relative_position_id = PRC_jjzdgc
 		prerequisite = { focus = PRC_gong_ye_xian_dai_hua }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -5004,6 +5166,7 @@ focus_tree = {
 		relative_position_id = PRC_gfjswyh
 		prerequisite = { focus = PRC_gfjswyh focus = PRC_jsjjyx }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -5054,6 +5217,7 @@ focus_tree = {
 		relative_position_id = PRC_jbzzwyh
 		prerequisite = { focus = PRC_jbzzwyh }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -5099,6 +5263,7 @@ focus_tree = {
 		relative_position_id = PRC_jbzzwyh
 		prerequisite = { focus = PRC_jbzzwyh }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -5234,6 +5399,7 @@ focus_tree = {
 		prerequisite = { focus = PRC_rmgfjswyh }
 		prerequisite = { focus = PRC_zykcwyh }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -5272,6 +5438,7 @@ focus_tree = {
 		prerequisite = { focus = PRC_rmgfjswyh }
 		prerequisite = { focus = PRC_zykcwyh }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -5315,6 +5482,7 @@ focus_tree = {
 			has_completed_focus = PRC_clxbgfzf
 		}
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			has_completed_focus = PRC_sczljtsy
 			has_completed_focus = PRC_slyzgyjs
 			num_of_factories > 350
@@ -5436,6 +5604,7 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
 			has_completed_focus = PRC_xhrzrj
 		}
 		relative_position_id = PRC_chong_zhen_hong_jun
@@ -5462,6 +5631,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_zgzygmjswyh
 		prerequisite = { focus = PRC_zgzygmjswyh }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
+		}
 		completion_reward = {
 			complete_national_focus = PRC_yjzsll
 			custom_effect_tooltip = PRC_PRA_red_army_tt
@@ -5497,6 +5670,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_zgzygmjswyh
 		prerequisite = { focus = PRC_zgzygmjswyh }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
+		}
 		completion_reward = {
 			add_doctrine_cost_reduction = {
 				name = PRC_xxxdhzyjdll
@@ -5531,6 +5708,10 @@ focus_tree = {
 		y = 2
 		relative_position_id = PRC_zgzygmjswyh
 		prerequisite = { focus = PRC_fybtgmdzll focus = PRC_xxxdhzyjdll }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = PRC_liu_bocheng
@@ -5661,6 +5842,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_gfzfrmgmjswyh
 		prerequisite = { focus = PRC_gfzfrmgmjswyh }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
+		}
 		completion_reward = {
 			set_technology = {
 				PRC_units_field_tech = 1
@@ -5697,6 +5882,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_ye_zhan_jun
 		prerequisite = { focus = PRC_ye_zhan_jun }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 has_country_flag = PRC_TS_auto_3 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_ybxdzz
@@ -5743,6 +5932,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_ybxdzz
 		prerequisite = { focus = PRC_ybxdzz }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_PRA_red_army_tt
 			add_to_variable = {
@@ -5790,6 +5983,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_zjzjbd
 		prerequisite = { focus = PRC_zjzjbd }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_ji_xie_hua_gai_zhuang
@@ -5847,6 +6044,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_zjzjbd
 		prerequisite = { focus = PRC_zjzjbd }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_zztkscyf
@@ -5899,6 +6100,10 @@ focus_tree = {
 		prerequisite = { focus = PRC_zztkscyf }
 		mutually_exclusive = { focus = PRC_xue_zhan_dao_di }
 		mutually_exclusive = { focus = PRC_you_shi_huo_li }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_PRA_red_army_tt
 			add_to_variable = {
@@ -5942,6 +6147,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_ybxdzz
 		prerequisite = { focus = PRC_ybxdzz }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_PRA_red_army_tt
 			add_to_variable = {
@@ -6090,6 +6299,10 @@ focus_tree = {
 		prerequisite = { focus = PRC_hchbbjs }
 		mutually_exclusive = { focus = PRC_zhuang_jia_tu_po }
 		mutually_exclusive = { focus = PRC_you_shi_huo_li }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_jiesuo_wuweichongfeng
 			custom_effect_tooltip = PRC_PRA_red_army_tt
@@ -6138,6 +6351,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_ybxdzz
 		prerequisite = { focus = PRC_ybxdzz }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_PRA_red_army_tt
 			add_to_variable = {
@@ -6262,6 +6479,10 @@ focus_tree = {
 		prerequisite = { focus = PRC_huo_pao_xian_dai_hua }
 		mutually_exclusive = { focus = PRC_zhuang_jia_tu_po }
 		mutually_exclusive = { focus = PRC_xue_zhan_dao_di }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
+		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_PRA_red_army_tt
 			add_to_variable = {
@@ -6929,6 +7150,10 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_communist_ideal
 		prerequisite = { focus = PRC_communist_ideal }
+
+		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
+		}
 		completion_reward = {
 			every_core_state = {
 				limit = {
@@ -7777,4 +8002,151 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = PRC_TS_circle_zhou
+		icon = GFX_PRC_ICF_appoint_zhou_enlai
+		x = -6
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_zyzzjkdhy }
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		available = {
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > PRC_TS_assigned_count }
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			PRC_TS_do_assign_1 = yes
+			set_country_flag = PRC_TS_auto_1
+		}
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_liu_bocheng
+		icon = GFX_PRC_ICF_appoint_liu_bocheng
+		x = -4
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_zyzzjkdhy }
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		available = {
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > PRC_TS_assigned_count }
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			PRC_TS_do_assign_2 = yes
+			set_country_flag = PRC_TS_auto_2
+		}
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_zhu_de
+		icon = GFX_PRC_ICF_appoint_zhu_de
+		x = -2
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_zyzzjkdhy }
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		available = {
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > PRC_TS_assigned_count }
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			PRC_TS_do_assign_3 = yes
+			set_country_flag = PRC_TS_auto_3
+		}
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_peng_dehuai
+		icon = GFX_PRC_ICF_appoint_peng_dehuai
+		x = 0
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_zyzzjkdhy }
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		available = {
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > PRC_TS_assigned_count }
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			PRC_TS_do_assign_4 = yes
+			set_country_flag = PRC_TS_auto_4
+		}
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_liu_shaoqi
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
+		x = 2
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_zyzzjkdhy }
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		available = {
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > PRC_TS_assigned_count }
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			PRC_TS_do_assign_5 = yes
+			set_country_flag = PRC_TS_auto_5
+		}
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_deng_xiaoping
+		icon = GFX_PRC_ICF_appoint_deng_xiaoping
+		x = 4
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_zyzzjkdhy }
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		available = {
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > PRC_TS_assigned_count }
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			PRC_TS_do_assign_6 = yes
+			set_country_flag = PRC_TS_auto_6
+		}
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_chen_yun
+		icon = GFX_PRC_ICF_appoint_chen_yun
+		x = 6
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_zyzzjkdhy }
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		available = {
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_slots > PRC_TS_assigned_count }
+		}
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			PRC_TS_do_assign_7 = yes
+			set_country_flag = PRC_TS_auto_7
+		}
+	}
+
 }
