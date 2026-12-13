@@ -300,4 +300,137 @@ PRC_TS_challenge_group = {
 		}
 		ai_will_do = { factor = 1000 }
 	}
+
+	PRC_TS_dismiss_zhou = {
+		icon = GFX_PRC_ICF_appoint_zhou
+		cost = 0
+		visible = {
+			tag = PRC
+			check_variable = { PRC_TS_member_assigned_1 = 1 }
+		}
+		complete_effect = {
+			PRC_TS_remove_1 = yes
+			clr_country_flag = PRC_TS_auto_1
+			uncomplete_national_focus = {
+				focus = PRC_TS_circle_zhou
+				uncomplete_children = no
+				refund_political_power = no
+			}
+		}
+	}
+
+
+	PRC_TS_dismiss_liu_bocheng = {
+		icon = GFX_PRC_ICF_appoint_liu_bocheng
+		cost = 0
+		visible = {
+			tag = PRC
+			check_variable = { PRC_TS_member_assigned_2 = 1 }
+		}
+		complete_effect = {
+			PRC_TS_remove_2 = yes
+			clr_country_flag = PRC_TS_auto_2
+			uncomplete_national_focus = {
+				focus = PRC_TS_circle_liu_bocheng
+				uncomplete_children = no
+				refund_political_power = no
+			}
+		}
+	}
+
+
+	PRC_TS_dismiss_zhu_de = {
+		icon = GFX_PRC_ICF_appoint_zhu_de
+		cost = 0
+		visible = {
+			tag = PRC
+			check_variable = { PRC_TS_member_assigned_3 = 1 }
+		}
+		complete_effect = {
+			PRC_TS_remove_3 = yes
+			clr_country_flag = PRC_TS_auto_3
+			uncomplete_national_focus = {
+				focus = PRC_TS_circle_zhu_de
+				uncomplete_children = no
+				refund_political_power = no
+			}
+		}
+	}
+
+
+	PRC_TS_dismiss_peng_dehuai = {
+		icon = GFX_PRC_ICF_appoint_peng_dehuai
+		cost = 0
+		visible = {
+			tag = PRC
+			check_variable = { PRC_TS_member_assigned_4 = 1 }
+		}
+		complete_effect = {
+			PRC_TS_remove_4 = yes
+			clr_country_flag = PRC_TS_auto_4
+			uncomplete_national_focus = {
+				focus = PRC_TS_circle_peng_dehuai
+				uncomplete_children = no
+				refund_political_power = no
+			}
+		}
+	}
+
+
+	PRC_TS_dismiss_liu_shaoqi = {
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
+		cost = 0
+		visible = {
+			tag = PRC
+			check_variable = { PRC_TS_member_assigned_5 = 1 }
+		}
+		complete_effect = {
+			PRC_TS_remove_5 = yes
+			clr_country_flag = PRC_TS_auto_5
+			uncomplete_national_focus = {
+				focus = PRC_TS_circle_liu_shaoqi
+				uncomplete_children = no
+				refund_political_power = no
+			}
+		}
+	}
+
+
+	PRC_TS_dismiss_deng_xiaoping = {
+		icon = GFX_PRC_ICF_appoint_deng_xiaoping
+		cost = 0
+		visible = {
+			tag = PRC
+			check_variable = { PRC_TS_member_assigned_6 = 1 }
+		}
+		complete_effect = {
+			PRC_TS_remove_6 = yes
+			clr_country_flag = PRC_TS_auto_6
+			uncomplete_national_focus = {
+				focus = PRC_TS_circle_deng_xiaoping
+				uncomplete_children = no
+				refund_political_power = no
+			}
+		}
+	}
+
+
+	PRC_TS_dismiss_chen_yun = {
+		icon = GFX_PRC_ICF_appoint_chen_yun
+		cost = 0
+		visible = {
+			tag = PRC
+			check_variable = { PRC_TS_member_assigned_7 = 1 }
+		}
+		complete_effect = {
+			PRC_TS_remove_7 = yes
+			clr_country_flag = PRC_TS_auto_7
+			uncomplete_national_focus = {
+				focus = PRC_TS_circle_chen_yun
+				uncomplete_children = no
+				refund_political_power = no
+			}
+		}
+	}
+
 }
