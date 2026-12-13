@@ -8006,8 +8006,8 @@ focus_tree = {
 	focus = {
 		id = PRC_TS_circle_zhou
 		icon = GFX_PRC_ICF_appoint_zhou_enlai
-		x = -6
-		y = 2
+		x = 10
+		y = 3
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8027,8 +8027,8 @@ focus_tree = {
 	focus = {
 		id = PRC_TS_circle_liu_bocheng
 		icon = GFX_PRC_ICF_appoint_liu_bocheng
-		x = -4
-		y = 2
+		x = 10
+		y = 4
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8048,8 +8048,8 @@ focus_tree = {
 	focus = {
 		id = PRC_TS_circle_zhu_de
 		icon = GFX_PRC_ICF_appoint_zhu_de
-		x = -2
-		y = 2
+		x = 10
+		y = 5
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8069,8 +8069,8 @@ focus_tree = {
 	focus = {
 		id = PRC_TS_circle_peng_dehuai
 		icon = GFX_PRC_ICF_appoint_peng_dehuai
-		x = 0
-		y = 2
+		x = 10
+		y = 6
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8090,8 +8090,8 @@ focus_tree = {
 	focus = {
 		id = PRC_TS_circle_liu_shaoqi
 		icon = GFX_PRC_ICF_appoint_liu_shaoqi
-		x = 2
-		y = 2
+		x = 10
+		y = 7
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8111,8 +8111,8 @@ focus_tree = {
 	focus = {
 		id = PRC_TS_circle_deng_xiaoping
 		icon = GFX_PRC_ICF_appoint_deng_xiaoping
-		x = 4
-		y = 2
+		x = 10
+		y = 8
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8132,8 +8132,8 @@ focus_tree = {
 	focus = {
 		id = PRC_TS_circle_chen_yun
 		icon = GFX_PRC_ICF_appoint_chen_yun
-		x = 6
-		y = 2
+		x = 10
+		y = 9
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
