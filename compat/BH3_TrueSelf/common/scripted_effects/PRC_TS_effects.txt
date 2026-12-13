@@ -287,6 +287,10 @@ PRC_TS_auto_7 = {
 }
 
 PRC_TS_daily = {
+	if = { limit = { has_completed_focus = PRC_zheng_feng_yun_dong } set_variable = { PRC_TS_slots = 7 } }
+	else_if = { limit = { has_completed_focus = PRC_mzddld } set_variable = { PRC_TS_slots = 4 } }
+	else_if = { limit = { has_completed_focus = PRC_zyzzjkdhy } set_variable = { PRC_TS_slots = 2 } }
+	else = { set_variable = { PRC_TS_slots = 0 } }
 	if = { limit = { check_variable = { PRC_TS_active_task = 1 } }
 		if = { limit = { has_completed_focus = PRC_zyzzjkdhy } PRC_TS_finish_1 = yes }
 	}
