@@ -8003,11 +8003,41 @@ focus_tree = {
 		}
 	}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	focus = {
 		id = PRC_TS_circle_zhou
-		icon = GFX_PRC_ICF_appoint_zhou_enlai
-		x = 16
-		y = 3
+		icon = GFX_PRC_ICF_appoint_zhou
+		x = 12
+		y = 2
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8025,9 +8055,51 @@ focus_tree = {
 
 
 	focus = {
+		id = PRC_TS_circle_zhou_stage_1
+		icon = GFX_PRC_ICF_appoint_zhou
+		x = 17
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_zhou }
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		available = { has_country_flag = PRC_TS_stage_unlocked_1 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_zhou_stage_2
+		icon = GFX_PRC_ICF_appoint_zhou
+		x = 22
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_zhou_stage_1 }
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		available = { has_country_flag = PRC_TS_stage_unlocked_2 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_zhou_stage_3
+		icon = GFX_PRC_ICF_appoint_zhou
+		x = 27
+		y = 2
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_zhou_stage_2 }
+		search_filters = { FOCUS_FILTER_PRC_ZHOU }
+		available = { has_country_flag = PRC_TS_stage_unlocked_3 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
 		id = PRC_TS_circle_liu_bocheng
 		icon = GFX_PRC_ICF_appoint_liu_bocheng
-		x = 16
+		x = 12
 		y = 4
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
@@ -8046,10 +8118,52 @@ focus_tree = {
 
 
 	focus = {
+		id = PRC_TS_circle_liu_bocheng_stage_1
+		icon = GFX_PRC_ICF_appoint_liu_bocheng
+		x = 17
+		y = 4
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_liu_bocheng }
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		available = { has_country_flag = PRC_TS_stage_unlocked_1 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_liu_bocheng_stage_2
+		icon = GFX_PRC_ICF_appoint_liu_bocheng
+		x = 22
+		y = 4
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_liu_bocheng_stage_1 }
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		available = { has_country_flag = PRC_TS_stage_unlocked_2 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_liu_bocheng_stage_3
+		icon = GFX_PRC_ICF_appoint_liu_bocheng
+		x = 27
+		y = 4
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_liu_bocheng_stage_2 }
+		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
+		available = { has_country_flag = PRC_TS_stage_unlocked_3 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
 		id = PRC_TS_circle_zhu_de
 		icon = GFX_PRC_ICF_appoint_zhu_de
-		x = 16
-		y = 5
+		x = 12
+		y = 6
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8067,10 +8181,52 @@ focus_tree = {
 
 
 	focus = {
+		id = PRC_TS_circle_zhu_de_stage_1
+		icon = GFX_PRC_ICF_appoint_zhu_de
+		x = 17
+		y = 6
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_zhu_de }
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		available = { has_country_flag = PRC_TS_stage_unlocked_1 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_zhu_de_stage_2
+		icon = GFX_PRC_ICF_appoint_zhu_de
+		x = 22
+		y = 6
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_zhu_de_stage_1 }
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		available = { has_country_flag = PRC_TS_stage_unlocked_2 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_zhu_de_stage_3
+		icon = GFX_PRC_ICF_appoint_zhu_de
+		x = 27
+		y = 6
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_zhu_de_stage_2 }
+		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
+		available = { has_country_flag = PRC_TS_stage_unlocked_3 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
 		id = PRC_TS_circle_peng_dehuai
 		icon = GFX_PRC_ICF_appoint_peng_dehuai
-		x = 16
-		y = 6
+		x = 12
+		y = 8
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8088,10 +8244,52 @@ focus_tree = {
 
 
 	focus = {
+		id = PRC_TS_circle_peng_dehuai_stage_1
+		icon = GFX_PRC_ICF_appoint_peng_dehuai
+		x = 17
+		y = 8
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_peng_dehuai }
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		available = { has_country_flag = PRC_TS_stage_unlocked_1 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_peng_dehuai_stage_2
+		icon = GFX_PRC_ICF_appoint_peng_dehuai
+		x = 22
+		y = 8
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_peng_dehuai_stage_1 }
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		available = { has_country_flag = PRC_TS_stage_unlocked_2 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_peng_dehuai_stage_3
+		icon = GFX_PRC_ICF_appoint_peng_dehuai
+		x = 27
+		y = 8
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_peng_dehuai_stage_2 }
+		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
+		available = { has_country_flag = PRC_TS_stage_unlocked_3 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
 		id = PRC_TS_circle_liu_shaoqi
 		icon = GFX_PRC_ICF_appoint_liu_shaoqi
-		x = 16
-		y = 7
+		x = 12
+		y = 10
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8109,10 +8307,52 @@ focus_tree = {
 
 
 	focus = {
+		id = PRC_TS_circle_liu_shaoqi_stage_1
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
+		x = 17
+		y = 10
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_liu_shaoqi }
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		available = { has_country_flag = PRC_TS_stage_unlocked_1 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_liu_shaoqi_stage_2
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
+		x = 22
+		y = 10
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_liu_shaoqi_stage_1 }
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		available = { has_country_flag = PRC_TS_stage_unlocked_2 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_liu_shaoqi_stage_3
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
+		x = 27
+		y = 10
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_liu_shaoqi_stage_2 }
+		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
+		available = { has_country_flag = PRC_TS_stage_unlocked_3 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
 		id = PRC_TS_circle_deng_xiaoping
 		icon = GFX_PRC_ICF_appoint_deng_xiaoping
-		x = 16
-		y = 8
+		x = 12
+		y = 12
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8130,10 +8370,52 @@ focus_tree = {
 
 
 	focus = {
+		id = PRC_TS_circle_deng_xiaoping_stage_1
+		icon = GFX_PRC_ICF_appoint_deng_xiaoping
+		x = 17
+		y = 12
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_deng_xiaoping }
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		available = { has_country_flag = PRC_TS_stage_unlocked_1 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_deng_xiaoping_stage_2
+		icon = GFX_PRC_ICF_appoint_deng_xiaoping
+		x = 22
+		y = 12
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_deng_xiaoping_stage_1 }
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		available = { has_country_flag = PRC_TS_stage_unlocked_2 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
+		id = PRC_TS_circle_deng_xiaoping_stage_3
+		icon = GFX_PRC_ICF_appoint_deng_xiaoping
+		x = 27
+		y = 12
+		relative_position_id = PRC_zyzzjkdhy
+		cost = 0.1
+		prerequisite = { focus = PRC_TS_circle_deng_xiaoping_stage_2 }
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
+		available = { has_country_flag = PRC_TS_stage_unlocked_3 }
+		ai_will_do = { factor = 100 }
+	}
+
+
+	focus = {
 		id = PRC_TS_circle_chen_yun
 		icon = GFX_PRC_ICF_appoint_chen_yun
-		x = 16
-		y = 9
+		x = 12
+		y = 14
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
 		prerequisite = { focus = PRC_zyzzjkdhy }
@@ -8151,49 +8433,44 @@ focus_tree = {
 
 
 	focus = {
-		id = PRC_TS_circle_stage_1
-		icon = GFX_PRC_ICF_zhuxi_yuanze
-		x = 12
-		y = 2
+		id = PRC_TS_circle_chen_yun_stage_1
+		icon = GFX_PRC_ICF_appoint_chen_yun
+		x = 17
+		y = 14
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
-		prerequisite = { focus = PRC_zyzzjkdhy }
+		prerequisite = { focus = PRC_TS_circle_chen_yun }
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		available = { has_country_flag = PRC_TS_stage_unlocked_1 }
 		ai_will_do = { factor = 100 }
-		completion_reward = {
-			set_country_flag = PRC_TS_stage_1
-		}
 	}
 
 
 	focus = {
-		id = PRC_TS_circle_stage_2
-		icon = GFX_PRC_ICF_wan_zhong_yi_xin
-		x = 12
-		y = 6
+		id = PRC_TS_circle_chen_yun_stage_2
+		icon = GFX_PRC_ICF_appoint_chen_yun
+		x = 22
+		y = 14
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
-		prerequisite = { focus = PRC_TS_circle_stage_1 }
-		prerequisite = { focus = PRC_mzddld }
+		prerequisite = { focus = PRC_TS_circle_chen_yun_stage_1 }
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		available = { has_country_flag = PRC_TS_stage_unlocked_2 }
 		ai_will_do = { factor = 100 }
-		completion_reward = {
-			set_country_flag = PRC_TS_stage_2
-		}
 	}
 
 
 	focus = {
-		id = PRC_TS_circle_stage_3
-		icon = GFX_PRC_ICF_appoint_liu_shaoqi
-		x = 12
-		y = 10
+		id = PRC_TS_circle_chen_yun_stage_3
+		icon = GFX_PRC_ICF_appoint_chen_yun
+		x = 27
+		y = 14
 		relative_position_id = PRC_zyzzjkdhy
 		cost = 0.1
-		prerequisite = { focus = PRC_TS_circle_stage_2 }
-		prerequisite = { focus = PRC_zheng_feng_yun_dong }
+		prerequisite = { focus = PRC_TS_circle_chen_yun_stage_2 }
+		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
+		available = { has_country_flag = PRC_TS_stage_unlocked_3 }
 		ai_will_do = { factor = 100 }
-		completion_reward = {
-			set_country_flag = PRC_TS_stage_3
-		}
 	}
 
 }
