@@ -51,7 +51,24 @@
 - 专属国策未完成时，该阶段成员计时器暂停，不推进普通国策。
 - 不修改国策原始完成时间。
 
-## 四、五个任务
+
+## 四、自动链基准（按国策树分支）
+
+核心圈自动链不再跨分支随意抓取，改为按国策树的主干/子树顺序推进：
+
+| 成员 | 负责分支 | 代表国策 |
+|---|---|---|
+| 周恩来 | 敦煌/外援/统战线 | PRC_jzdh → PRC_dhhy → PRC_llgcgj → PRC_qqwzyz → PRC_qqjsgw |
+| 彭德怀 | 全面抗战/游击运动战线 | PRC_quan_mian_kang_zhan → PRC_chi_jiu_kang_zhan → PRC_yjzsll → PRC_yun_dong_zhan |
+| 刘伯承 | 红军重建/装甲线 | PRC_chong_zhen_hong_jun → PRC_zjbdll → PRC_yrsstkjs → PRC_zjzjbd → PRC_zhuang_jia_tu_po |
+| 朱德 | 军委/野战军正规化线 | PRC_zgzygmjswyh → PRC_gfzfrmgmjswyh → PRC_ye_zhan_jun → PRC_xdhbbbd |
+| 刘少奇 | 土地/教育线 | PRC_rmdshzy → PRC_gfzftdggf → 土地路线 → 教育路线 |
+| 邓小平 | 新民主主义经济/工业线 | PRC_new_democratic_economy → PRC_sczljtsy → PRC_jjzdgc → PRC_gong_ye_xian_dai_hua |
+| 陈云 | 国防工业/军工线 | PRC_fzjswyh → PRC_gfjswyh → PRC_rmgfjswyh → PRC_zyjgzj → PRC_xbbqgyjt |
+
+互斥节点集中在刘少奇线（土地、教育）和刘伯承线（军队路线），通过弹窗事件选择。
+
+## 五、五个任务
 
 | # | 任务 | 开启条件 | 完成条件 | 奖励 |
 |---|---|---|---|---|
@@ -210,7 +227,7 @@
 - 由于 JAP 已转向同盟一方，任务不包含任何“对日本全面反攻”条件；
 - 海空建设用于提高 PRC 的国际地位与战后谈判筹码，而不是登陆日本。
 
-## 五、互斥国策路线事件
+## 六、互斥国策路线事件
 
 当自动国策链遇到互斥节点时，暂停该成员的自动推进，弹出国家事件让玩家选择路线：
 
@@ -235,7 +252,7 @@
 
 事件只在未选择路线时弹出一次；玩家选择后写入 PRC_TS_route_* 标记，自动链继续。
 
-## 六、UI 与国策筛选
+## 七、UI 与国策筛选
 
 - 核心圈美术复用 3800850717 的 PRC_ICF 国策图标；
 - 政治线成员链的普通国策加入 search_filters：
@@ -253,7 +270,7 @@
 - 决战阶段高亮策反决议；
 - 远征阶段显示空军/海军计划与台湾声索进度。
 
-## 七、实现位置
+## 八、实现位置
 
 全部放在 compat/BH3_TrueSelf：
 
@@ -271,7 +288,7 @@
 
 不改主 mod，不改 帝国雄心 的 PRC 国策文件。
 
-## 八、需要确认
+## 九、需要确认
 
 1. 前三个阶段的专属国策是否用：PRC_zyzzjkdhy / PRC_mzddld / PRC_zheng_feng_yun_dong？
 2. 第二个任务名是否用“经营”，还是你更偏好“统战 / 新局”？
