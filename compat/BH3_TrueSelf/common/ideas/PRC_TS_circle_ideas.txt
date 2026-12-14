@@ -1,0 +1,252 @@
+ideas = {
+	country = {
+
+		BH3_TS_PRC_circle_zhou_1 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_zhou_2 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+				war_support_factor = 0.05
+				opinion_gain_monthly_factor = 0.1
+			}
+		}
+
+		BH3_TS_PRC_circle_zhou_3 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.1
+				war_support_factor = 0.05
+				opinion_gain_monthly_factor = 0.15
+				improve_relations_maintain_cost_factor = -0.1
+			}
+		}
+
+		BH3_TS_PRC_circle_liu_1 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.03
+				army_core_attack_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_liu_2 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_org_factor = 0.03
+				army_core_attack_factor = 0.05
+				experience_gain_army_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_liu_3 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.07
+				army_defence_factor = 0.03
+				army_org_factor = 0.05
+				army_core_attack_factor = 0.07
+				experience_gain_army_factor = 0.08
+			}
+		}
+
+		BH3_TS_PRC_circle_zhu_1 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.03
+				army_morale_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_zhu_2 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.03
+				army_morale_factor = 0.05
+				army_defence_factor = 0.05
+				army_core_defence_factor = 0.05
+				land_reinforce_rate = 0.02
+			}
+		}
+
+		BH3_TS_PRC_circle_zhu_3 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				army_morale_factor = 0.07
+				army_defence_factor = 0.05
+				army_core_defence_factor = 0.07
+				land_reinforce_rate = 0.03
+				command_power_gain_mult = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_peng_1 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				army_morale_factor = 0.03
+			}
+		}
+
+		BH3_TS_PRC_circle_peng_2 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				army_morale_factor = 0.03
+				army_org_factor = 0.03
+				army_core_defence_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_peng_3 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.07
+				army_org_factor = 0.05
+				army_morale_factor = 0.05
+				supply_consumption_factor = -0.08
+			}
+		}
+
+		BH3_TS_PRC_circle_liu_shaoqi_1 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.02
+			}
+		}
+
+		BH3_TS_PRC_circle_liu_shaoqi_2 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.03
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		BH3_TS_PRC_circle_liu_shaoqi_3 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				war_support_factor = 0.05
+				conscription_factor = 0.05
+				weekly_manpower = 100
+				land_reinforce_rate = 0.02
+			}
+		}
+
+		BH3_TS_PRC_circle_deng_1 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_deng_2 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_industrial_complex_factor = 0.05
+				production_speed_buildings_factor = 0.05
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_deng_3 = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.07
+				production_speed_industrial_complex_factor = 0.07
+				production_speed_buildings_factor = 0.07
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_chen_1 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_chen_2 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.03
+				production_speed_arms_factory_factor = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_speed_dockyard_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_circle_chen_3 = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_arms_factory_factor = 0.07
+				industrial_capacity_dockyard = 0.07
+				production_speed_dockyard_factor = 0.07
+				production_factory_efficiency_gain_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+	}
+}

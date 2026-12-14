@@ -6,3 +6,59 @@ PRC_TS_idle = {
 PRC_TS_has_slots = {
 	check_variable = { PRC_TS_slots > 0 }
 }
+
+# 根据标注截图确定的核心圈开启最少前置（不含最终目标的 31 个国策）
+PRC_TS_core_circle_prereqs = {
+	has_completed_focus = PRC_jzdh
+	has_completed_focus = PRC_dhhy
+	has_completed_focus = PRC_llgcgj
+	has_completed_focus = PRC_jie_chu_qun_zhong
+	has_completed_focus = PRC_Emergency_Strategy
+	has_completed_focus = PRC_qqwzyz
+	has_completed_focus = PRC_qqjsgw
+	has_completed_focus = PRC_zheng_bian_hong_jun
+	has_completed_focus = PRC_jljcdzz
+	has_completed_focus = PRC_she_li_zhuan_yun_zhan
+	has_completed_focus = PRC_gan_bu_pei_xun
+	has_completed_focus = PRC_wu_qi_huan_zhuang
+	has_completed_focus = PRC_zsgmdw
+	has_completed_focus = PRC_qing_jiao_tu_fei
+	has_completed_focus = PRC_cjzhjg
+	has_completed_focus = PRC_lv_zhou_ken_huang
+	has_completed_focus = PRC_ggjczq
+	has_completed_focus = PRC_cqyzxd
+	has_completed_focus = PRC_hui_gui_wen_din
+	has_completed_focus = PRC_xie_tong_bing_jin
+	has_completed_focus = PRC_xhrzrj
+	has_completed_focus = PRC_xxzh_kyly
+	has_completed_focus = PRC_chong_zhen_hong_jun
+	has_completed_focus = PRC_kdsqgjd
+	has_completed_focus = PRC_jie_fang_xi_bei
+	has_completed_focus = PRC_xi_bei_de_sheng_li
+	has_completed_focus = PRC_zhu_dong_chu_ji
+	has_completed_focus = PRC_quan_mian_kang_zhan
+	has_completed_focus = PRC_shi_shi_nan_liao
+	has_completed_focus = PRC_clxbgfzf
+	has_completed_focus = PRC_cpc_six_conference
+}
+
+PRC_TS_core_circle_minimum = {
+	PRC_TS_core_circle_prereqs = yes
+	has_completed_focus = PRC_zyzzjkdhy
+}
+
+# 同时控制 622 敦煌 / 1041 成都 / 746 鄂尔多斯 / 1046 榆林 / 283 甘肃 中至少三个
+PRC_TS_holds_3_key_states = {
+	OR = {
+		AND = { controls_state = 622 controls_state = 1041 controls_state = 746 }
+		AND = { controls_state = 622 controls_state = 1041 controls_state = 1046 }
+		AND = { controls_state = 622 controls_state = 1041 controls_state = 283 }
+		AND = { controls_state = 622 controls_state = 746 controls_state = 1046 }
+		AND = { controls_state = 622 controls_state = 746 controls_state = 283 }
+		AND = { controls_state = 622 controls_state = 1046 controls_state = 283 }
+		AND = { controls_state = 1041 controls_state = 746 controls_state = 1046 }
+		AND = { controls_state = 1041 controls_state = 746 controls_state = 283 }
+		AND = { controls_state = 1041 controls_state = 1046 controls_state = 283 }
+		AND = { controls_state = 746 controls_state = 1046 controls_state = 283 }
+	}
+}

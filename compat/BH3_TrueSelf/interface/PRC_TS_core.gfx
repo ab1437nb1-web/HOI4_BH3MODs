@@ -43,4 +43,109 @@ spriteType = {
 		name = "GFX_PRC_ICF_wan_zhong_yi_xin"
 		texturefile = "gfx/interface/goals/prc/GFX_goal_PRC_Pan_national_unity_front.png"
 	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_zhou_1"
+		texturefile = "gfx/interface/goals/prc/CPC_1968_central_ministries.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_zhou_2"
+		texturefile = "gfx/interface/goals/prc/CPC_ease_the_relationship.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_zhou_3"
+		texturefile = "gfx/interface/goals/prc/goal_espionage_network.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_liu_1"
+		texturefile = "gfx/interface/goals/prc/GFX_Goal_PRC_jiefangjunjunshixueyuan.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_liu_2"
+		texturefile = "gfx/interface/goals/prc/PRC_CCW_pingjin_campaign.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_liu_3"
+		texturefile = "gfx/interface/goals/prc/GFX_focus_PRC_huininghuishi.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_zhu_1"
+		texturefile = "gfx/interface/goals/prc/GFX_goal_PRC_chongshensandajilv.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_zhu_2"
+		texturefile = "gfx/interface/goals/prc/renminzidibing.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_zhu_3"
+		texturefile = "gfx/interface/goals/prc/GFX_Goal_PRC_Red_Army_Recovery.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_peng_1"
+		texturefile = "gfx/interface/goals/prc/GFX_focus_PRC_ATTACK_KMT.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_peng_2"
+		texturefile = "gfx/interface/goals/chi/CHI_CCW_directing_our_operations.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_peng_3"
+		texturefile = "gfx/interface/goals/prc/PRC_CCW_passive_defense.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_liu_shaoqi_1"
+		texturefile = "gfx/interface/goals/prc/focus_PRC_presidium.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_liu_shaoqi_2"
+		texturefile = "gfx/interface/goals/prc/proletariat_first.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_liu_shaoqi_3"
+		texturefile = "gfx/interface/goals/chi/CHI_bureau_of_investigation_and_statistics.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_deng_1"
+		texturefile = "gfx/interface/goals/prc/ruralcommune.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_deng_2"
+		texturefile = "gfx/interface/goals/prc/GFX_focus_PRC_nationalize_industry_focus.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_deng_3"
+		texturefile = "gfx/interface/goals/prc/GFX_focus_PRC_huifuguominjingji.png"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_chen_1"
+		texturefile = "gfx/interface/goals/prc/PRC_50s_economic_recovery.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_chen_2"
+		texturefile = "gfx/interface/goals/chi/CHI_money.dds"
+	}
+
+	spriteType = {
+		name = "GFX_PRC_ICF_chen_3"
+		texturefile = "gfx/interface/goals/prc/GFX_goal_PRC_Five_year_plans_of_China.dds"
+	}
 }

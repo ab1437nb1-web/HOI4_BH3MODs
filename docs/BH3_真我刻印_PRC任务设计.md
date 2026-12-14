@@ -1,7 +1,7 @@
-# 【真我】刻印：PRC 国家任务设计草案 v7
+# 【真我】刻印：PRC 国家任务设计 v9
 
-日期：2026-12-12
-状态：设计稿，待确认后实现
+日期：2026-12-14
+状态：已按截图重排核心圈最少前置与成员链；核心圈采用参考 mod 的七列排版，成员阶段国策改为 70 天后台自动完成并带核心圈精神；待实机验证
 命名规范：任务统一为“XX”的挑战；祝福统一为“XX”的祝福
 
 ## 一、核心规则
@@ -12,7 +12,8 @@
    - 政治线国策解锁核心圈槽位；
    - 玩家通过核心圈专属国策自行任命成员；
    - 每个阶段有对应的“核心圈专属国策”；
-   - 专属国策未完成时，该阶段槽位的普通国策自动链不会推进。
+   - 专属阶段国策每个 70 天由核心圈后台自动完成，并升级该成员的核心圈精神；
+   - 专属阶段国策未完成时，该阶段槽位的普通国策自动链不会推进。
 4. 前三个刻印分别对应三个核心圈阶段的目标国策。
 5. 世界线修正：
    - CHI 速胜 JAP，PRC 在抗日战争中没有存在感；
@@ -36,72 +37,111 @@
 
 ## 三、政治线与核心圈阶段
 
-| 阶段 | 核心圈专属国策 | 解锁槽位 | 可安排成员 |
+| 阶段 | 核心圈阶段解锁条件 | 解锁槽位 | 解锁内容 |
 |---|---|---|---|
-| 1 | PRC_zyzzjkdhy（中央政治局扩大会议） | 2 个槽位 | 周恩来、刘伯承 |
-| 2 | PRC_mzddld（新的领导集体） | 4 个槽位 | 再开放朱德、彭德怀 |
-| 3 | PRC_zheng_feng_yun_dong（整风运动） | 7 个槽位 | 再开放刘少奇、邓小平、陈云 |
+| 1 | 完成 32 项最少前置并完成 PRC_zyzzjkdhy（中央政治局扩大会议）/“星火” | 2 个槽位 | 核心圈根国策完成；阶段 1 后台计时开启 |
+| 2 | PRC_mzddld（新的领导集体）完成 /“经营” | 4 个槽位 | 阶段 2 后台计时开启 |
+| 3 | PRC_zheng_feng_yun_dong（整风运动）完成 /“整风” | 7 个槽位 | 阶段 3 后台计时开启 |
 
 所有 7 名成员在槽位解锁后都可以被安排到任意空槽；玩家可以随时撤换。
 
 自动链规则：
 
 - 每位成员独立计时，每 35 天完成链中下一个可用的普通国策。
-- 每阶段成员只有在对应专属国策完成后才会开始推进。
-- 专属国策未完成时，该阶段成员计时器暂停，不推进普通国策。
-- 不修改国策原始完成时间。
+- 每名成员有 3 个专属阶段国策，以 70 天为一段由核心圈后台自动完成（不占国策栏）；每段都升级该成员的核心圈精神，并使其普通国策链计时器重置为 35 天。
+- 专属阶段国策未完成时，该阶段成员不推进普通国策；阶段 1/2/3 未通过对应任务解锁时，阶段计时器不会启动。
+- 不修改普通国策原始完成时间。
 
+## 四、独立核心圈国策簇（参考 3800850717 排版）
 
-## 四、独立核心圈国策簇
+- 整块核心圈专区放在主树最右侧（主树最右为 x=44），不与主政治线混排。
+- 根国策 `PRC_TS_circle_root` 位于 (58,8)；32 项最少前置完成后由 daily 自动完成，7 个成员任命国策以根国策为前置。
+- 根国策下方 7 列、列间距 2 格：x=52/54/56/58/60/62/64，依次对应周恩来、刘伯承、朱德、彭德怀、刘少奇、邓小平、陈云；y=10 为任命，y=11/12/13 为阶段 1/2/3。
+- 每名成员 1 个任命国策 + 3 个专属阶段国策。阶段国策 `cost=10`（70 天）、`available = { always = no }`，玩家不能手动点击，只由核心圈后台计时自动完成。
+- 阶段国策的 `completion_reward` 会升级该成员的核心圈精神（21 个三级精神，`BH3_TS_PRC_circle_<成员>_1..3`）并把普通国策链计时器重置为 35 天；初始 70 天计时由任命触发，未解锁阶段不启动。
+- 阶段图标使用参考 mod 同款：`GFX_PRC_ICF_zhou_1`…`GFX_PRC_ICF_chen_3`（纹理均来自 帝国雄心 3672464695）。
+- 原政治线国策决定槽位：PRC_zyzzjkdhy 2 槽、PRC_mzddld 4 槽、PRC_zheng_feng_yun_dong 7 槽。
 
-核心圈任命与阶段国策集中在政治线右侧的独立国策簇，避免与主政治线混排：
+## 五、核心圈最少前置与各成员自动链（2026-12-14 重排）
 
-- 原政治线国策决定槽位：
-  - PRC_zyzzjkdhy：2 槽
-  - PRC_mzddld：4 槽
-  - PRC_zheng_feng_yun_dong：7 槽
-- 每名成员拥有 3 个专属阶段国策：
-  - 阶段 1 门控其自动链第一段
-  - 阶段 2 门控第二段
-  - 阶段 3 门控第三段
-- 任务完成只解锁阶段 1/2/3 的可用性，不再直接提供槽位或自动完成全链；
-- 玩家完成某成员阶段国策后，该成员的对应自动链段才会推进。
+按标注截图，从开局到完成 `PRC_zyzzjkdhy`（中央政治局扩大会议）的最少前置共 **32 个国策**。
+`PRC_TS_core_circle_prereqs` 检查除 `PRC_zyzzjkdhy` 外的 31 项，`PRC_TS_core_circle_minimum` 再加上 `PRC_zyzzjkdhy`。
+“星火”挑战在 31 项前置完成、可点击时开启；完成 `PRC_zyzzjkdhy` 后完成“星火”。核心圈槽位只在 32 项全部完成后开始计数。
 
-## 五、自动链基准（按国策树分支）
+### 5.1 最少前置分工（32 项）
 
-核心圈自动链不再跨分支随意抓取，改为按国策树的主干/子树顺序推进：
+| 成员 | 最少前置（按链内顺序） |
+|---|---|
+| ZHOU | `PRC_jzdh` → `PRC_dhhy` → `PRC_llgcgj` → `PRC_xie_tong_bing_jin` → `PRC_xhrzrj` → `PRC_xxzh_kyly` → `PRC_cpc_six_conference` → `PRC_zyzzjkdhy` |
+| LIU_BOCHENG | `PRC_chong_zhen_hong_jun` → `PRC_kdsqgjd` → `PRC_zhu_dong_chu_ji` → `PRC_jie_fang_xi_bei` → `PRC_xi_bei_de_sheng_li` |
+| ZHU_DE | `PRC_Emergency_Strategy` → `PRC_zheng_bian_hong_jun` → `PRC_zsgmdw` → `PRC_cjzhjg` |
+| PENG_DEHUAI | `PRC_qing_jiao_tu_fei` → `PRC_quan_mian_kang_zhan` → `PRC_shi_shi_nan_liao` → `PRC_clxbgfzf` |
+| LIU_SHAOQI | `PRC_jie_chu_qun_zhong` → `PRC_jljcdzz` → `PRC_ggjczq` → `PRC_lv_zhou_ken_huang` → `PRC_hui_gui_wen_din` |
+| DENG_XIAOPING | `PRC_she_li_zhuan_yun_zhan` → `PRC_qqwzyz` → `PRC_cqyzxd` |
+| CHEN_YUN | `PRC_qqjsgw` → `PRC_gan_bu_pei_xun` → `PRC_wu_qi_huan_zhuang` |
 
-| 成员 | 负责分支 | 代表国策 |
-|---|---|---|
-| 周恩来 | 敦煌/外援/统战线 | PRC_jzdh → PRC_dhhy → PRC_llgcgj → PRC_qqwzyz → PRC_qqjsgw |
-| 彭德怀 | 全面抗战/游击运动战线 | PRC_quan_mian_kang_zhan → PRC_chi_jiu_kang_zhan → PRC_yjzsll → PRC_yun_dong_zhan |
-| 刘伯承 | 红军重建/装甲线 | PRC_chong_zhen_hong_jun → PRC_zjbdll → PRC_yrsstkjs → PRC_zjzjbd → PRC_zhuang_jia_tu_po |
-| 朱德 | 军委/野战军正规化线 | PRC_zgzygmjswyh → PRC_gfzfrmgmjswyh → PRC_ye_zhan_jun → PRC_xdhbbbd |
-| 刘少奇 | 土地/教育线 | PRC_rmdshzy → PRC_gfzftdggf → 土地路线 → 教育路线 |
-| 邓小平 | 新民主主义经济/工业线 | PRC_new_democratic_economy → PRC_sczljtsy → PRC_jjzdgc → PRC_gong_ye_xian_dai_hua |
-| 陈云 | 国防工业/军工线 | PRC_fzjswyh → PRC_gfjswyh → PRC_rmgfjswyh → PRC_zyjgzj → PRC_xbbqgyjt |
+### 5.2 各成员自动链（阶段 1/2/3）
 
-互斥节点集中在刘少奇线（土地、教育）和刘伯承线（军队路线），通过弹窗事件选择。
+阶段 1 由“星火”完成解锁，阶段 2 由“经营”完成解锁，阶段 3 由“整风”完成解锁。阶段 1 先列最少前置、再列其后的本线国策；阶段 1/2/3 由该成员对应的专属阶段国策门控。阶段国策本身改为 70 天后台自动完成并附带核心圈精神升级（见 §4）。
+
+- **ZHOU**
+  - 阶段 1：`PRC_jzdh` → `PRC_dhhy` → `PRC_llgcgj` → `PRC_xie_tong_bing_jin` → `PRC_xhrzrj` → `PRC_xxzh_kyly` → `PRC_cpc_six_conference` → `PRC_zyzzjkdhy` → `PRC_mzddld` → `PRC_cpc_shi_wu` → `PRC_gmtyzx` → `PRC_zxqgdz` → `PRC_tzxcgz` → `PRC_dang_ling_dao_yi_qie` → `PRC_mzjzzyz`
+  - 阶段 2：`PRC_sjlymdl` → `PRC_lcjgmdz` → `PRC_gzwmdxx` → `PRC_zdddzf` → `PRC_zheng_feng_yun_dong`
+  - 阶段 3：`PRC_dlswtdrgjy`
+- **LIU_BOCHENG**
+  - 阶段 1：`PRC_chong_zhen_hong_jun` → `PRC_kdsqgjd` → `PRC_zhu_dong_chu_ji` → `PRC_jie_fang_xi_bei` → `PRC_xi_bei_de_sheng_li` → `PRC_zjbdll` → `PRC_yqsljg`
+  - 阶段 2：`PRC_yrsstkjs` → `PRC_ybxdzz` → `PRC_zjzjbd`
+  - 阶段 3：`PRC_ji_xie_hua_gai_zhuang` → `PRC_zztkscyf`
+- **ZHU_DE**
+  - 阶段 1：`PRC_Emergency_Strategy` → `PRC_zheng_bian_hong_jun` → `PRC_zsgmdw` → `PRC_cjzhjg` → `PRC_zgzygmjswyh` → `PRC_fybtgmdzll` → `PRC_xxxdhzyjdll`
+  - 阶段 2：`PRC_gfzfrmgmjswyh` → `PRC_ye_zhan_jun` → `PRC_ybxdzz`
+  - 阶段 3：`PRC_xdhbbbd` → `PRC_xdhpbbd`
+- **PENG_DEHUAI**
+  - 阶段 1：`PRC_qing_jiao_tu_fei` → `PRC_quan_mian_kang_zhan` → `PRC_shi_shi_nan_liao` → `PRC_clxbgfzf` → `PRC_yjzsll` → `PRC_fyyjct`
+  - 阶段 2：`PRC_zhan_shu_chuan_cha` → `PRC_san_san_zhi_zhan_shu` → `PRC_gcslzfz` → `PRC_yun_dong_zhan`
+  - 阶段 3：`PRC_you_di_shen_ru` → `PRC_fang_yu_tai_shi` → `PRC_dyrmqz` → `PRC_rmzzdwydh`
+- **LIU_SHAOQI**
+  - 阶段 1：`PRC_jie_chu_qun_zhong` → `PRC_jljcdzz` → `PRC_ggjczq` → `PRC_lv_zhou_ken_huang` → `PRC_hui_gui_wen_din` → `PRC_rmdshzy` → `PRC_gfzftdggf`
+  - 阶段 2：触发 `PRC_TS.1` → 二选一：彻底土地革命 `PRC_msdztd` → `PRC_pjfptd`；温和土地政策 `PRC_whtdzc` → `PRC_jian_zu_jian_xi` → 公共后续 `PRC_kzsmyd` → `PRC_jflkdz`
+  - 阶段 3：触发 `PRC_TS.3` → 二选一：群众教育 `PRC_zxqzjy` → `PRC_jcqzbf` → `PRC_chuang_ban_ye_xiao` → `PRC_lao_dong_yu_zhi_shi`；正规义务教育 `PRC_yi_wu_jiao_yu` → `PRC_pjcdjy` → `PRC_sfjyzd` → `PRC_tgjcqzsz` → `PRC_shzywhjy`
+- **DENG_XIAOPING**
+  - 阶段 1：`PRC_she_li_zhuan_yun_zhan` → `PRC_qqwzyz` → `PRC_cqyzxd` → `PRC_new_democratic_economy` → `PRC_sczljtsy` → `PRC_slyzgyjs` → `PRC_jjzdgc`
+  - 阶段 2：`PRC_gszgyj` → `PRC_shi_you_kai_cai_jv` → `PRC_xbjxzzc` → `PRC_xi_bei_tie_lu_jv`
+  - 阶段 3：`PRC_gong_ye_xian_dai_hua` → `PRC_wcgyhgz` → `PRC_ggxmzzyjj`
+- **CHEN_YUN**
+  - 阶段 1：`PRC_qqjsgw` → `PRC_gan_bu_pei_xun` → `PRC_wu_qi_huan_zhuang` → `PRC_fzjswyh` → `PRC_pyjsrc` → `PRC_gong_ye_xian_dai_hua`
+  - 阶段 2：`PRC_gfjswyh` → `PRC_jbzzwyh` → `PRC_rmgfjswyh`
+  - 阶段 3：`PRC_zykcwyh` → `PRC_zyjgzj` → `PRC_xbbqgyjt`
+
+补充规则：
+
+- 周恩来的阶段 2 国策受原国策日期条件约束（`PRC_sjlymdl` 1937.8 后、`PRC_lcjgmdz` 1938.6 后、`PRC_gzwmdxx` 1939.9 后、`PRC_zdddzf` 1940.1 后），`PRC_zheng_feng_yun_dong` 只在“整风”挑战激活时自动完成。
+- 彭德怀线不再自动推进 `PRC_chi_jiu_kang_zhan`（与已完成的 `PRC_shi_shi_nan_liao` 互斥）。
+- 刘伯承线阶段 3 完成后触发 `PRC_TS.2`，用弹窗选择装甲突破 / 优势火力 / 血战到底。
+- 刘少奇线的土地、教育路线与原先相同，用 `PRC_TS.1` / `PRC_TS.3` 弹窗选择。
 
 ## 六、五个任务
 
 | # | 任务 | 开启条件 | 完成条件 | 奖励 |
 |---|---|---|---|---|
-| 1 | “星火”的挑战 | PRC_cpc_six_conference（苏区会议）完成 | PRC_zyzzjkdhy（中央政治局扩大会议）完成 | 解锁 2 个核心圈槽位 |
+| 1 | “星火”的挑战 | 完成 32 项最少前置中的前 31 项（§5） | PRC_zyzzjkdhy（中央政治局扩大会议）完成 | 解锁 2 个核心圈槽位 |
 | 2 | “经营”的挑战 | 完成“星火” | PRC_mzddld（新的领导集体）完成 | 解锁 4 个核心圈槽位 |
-| 3 | “整风”的挑战 | 完成“经营”，1940 后 | PRC_zheng_feng_yun_dong（整风运动）完成，且必须在 1941.6 前 | 解锁全部 7 个核心圈槽位 |
+| 3 | “整风”的挑战 | 完成“经营”，1940 后 | PRC_zheng_feng_yun_dong（整风运动）完成，且必须在 1941.6.1 前；逾期失败并冷却 90 天可重试 | 解锁全部 7 个核心圈槽位 |
 | 4 | “决战”的挑战 | 1941.6 后与 CHI 交战 | 在内战初期坚守至少 3 个要点州 90 天 | 解锁内战策反敌军决议 |
 | 5 | “远征”的挑战 | 内战结束/PRC 建国 | 完成海空建设并和平收回台湾、参与反法西斯战争 | 开局即解锁海空建设与远征机制，完成时给最终祝福 |
+
+> 实现说明：槽位不是任务额外发放，而是 `PRC_TS_daily` 按 `PRC_zyzzjkdhy` / `PRC_mzddld` / `PRC_zheng_feng_yun_dong` 的完成状态重算（并以 32 项最少前置为门槛）；表中的“解锁槽位”指该节点完成后的直接结果。
 
 ### 1. “星火”的挑战
 
 开启：
 
-- 完成 PRC_cpc_six_conference（苏区会议）。
+- 完成截图标注的 31 项核心圈最少前置（即 §5.1 中除 PRC_zyzzjkdhy 外的全部国策）。
 
 完成：
 
 - 完成 PRC_zyzzjkdhy（中央政治局扩大会议）。
+- 全部 32 项最少前置完成后，才满足核心圈槽位计数条件。
 
 奖励：“星火”的祝福
 
@@ -285,21 +325,28 @@
 - 决战阶段高亮策反决议；
 - 远征阶段显示空军/海军计划与台湾声索进度。
 
-## 九、实现位置
+## 九、实现位置（截至 2026-12-14）
 
-全部放在 compat/BH3_TrueSelf：
+全部放在 `compat/BH3_TrueSelf`：
 
-- common/decisions/PRC_TS_challenges.txt
-- common/decisions/PRC_TS_defection.txt
-- common/decisions/PRC_TS_air_program.txt
-- common/decisions/PRC_TS_navy_program.txt
-- common/scripted_effects/PRC_TS_effects.txt
-- common/scripted_triggers/PRC_TS_triggers.txt
-- common/on_actions（追加 PRC daily/monthly）
-- common/focus_inlay_windows/PRC_TS_inner_circle.txt
-- interface/PRC_TS_inner_circle.gui
-- common/ideas/BH3_TS_blessings.txt（追加 PRC 祝福）
-- localisation/...
+已实现：
+- `common/national_focus/prc.txt`（含核心圈根国策 + 28 个核心圈专属国策、成员链筛选器与锁定）
+- `common/decisions/PRC_TS_challenges.txt`
+- `common/scripted_effects/PRC_TS_effects.txt`
+- `common/scripted_triggers/PRC_TS_triggers.txt`
+- `common/on_actions/BH3_TS_on_actions.txt`
+- `events/PRC_TS_events.txt`
+- `common/ideas/PRC_TS_blessings.txt`、`common/ideas/PRC_TS_circle_ideas.txt`（21 个核心圈成员精神）
+- `common/technologies/PRC_TS_naval_super.txt`
+- `common/units/equipment/modules/PRC_TS_super_ships.txt`
+- `interface/PRC_TS_core.gfx`
+- `localisation/simp_chinese/PRC_TS_l_simp_chinese.yml`、`localisation/english/PRC_TS_l_english.yml`
+
+尚未实现（设计目标）：
+- 独立 `PRC_TS_defection` 决议分类（当前三档策反与任务决议同在 `PRC_TS_challenge_group`）；
+- `common/focus_inlay_windows/PRC_TS_inner_circle.txt`、`interface/PRC_TS_inner_circle.gui` 及成员面板/倒计时/进度 UI；
+- 空军/海军建设计划的机场、航空工业、海岸州、船坞、海军基地等建筑前置；
+- 远征军派遣的具体校验。
 
 不改主 mod，不改 帝国雄心 的 PRC 国策文件。
 
