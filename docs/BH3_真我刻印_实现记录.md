@@ -56,14 +56,14 @@
   - 精神定义：`common/ideas/PRC_TS_circle_ideas.txt`，`BH3_TS_PRC_circle_<成员>_1..3` 共 21 个；第 1 个 `add_ideas`，第 2/3 个用 `swap_ideas` 换代。
   - 第 3 个专属国策额外 `add_ideas = BH3_TS_PRC_legacy_<成员>`（7 个专长精神），只提供特色加成，不再解锁国策链。
   - 图标：`interface/PRC_TS_core.gfx` 新增 21 个 `GFX_PRC_ICF_*` sprite（纹理来自 3672464695）。
-- 7 名成员的自动链现为 **109** 个去重目标 = 两段式基础链 74 项 + 东方红组 14 项 + 战时组（非根）21 项。第 1 段从第 1 个专属国策完成后开始；旧阶段 2、3 已合并为第 2 段。基础链见设计稿 §5.2，两组后期国策见 §5.3–5.4。
+- 7 名成员的自动链现为 **160** 个去重目标（162 次调用，2 个跨成员共享节点）：第四轮在 f9a0ef5 的 109 项上移除周恩来政治线 13 项，补入 64 项漏项，共 109-13+64=160。3 条军队路线保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定，由 `PRC_TS.2` 选线事件完成，不计入自动目标。第 1 段从第 1 个专属国策完成后开始；旧阶段 2、3 已合并为第 2 段。基础链见设计稿 §5.2，两组后期国策见 §5.3–5.4，决议门控见 §5.7。
 - 已任命成员的自动链在国策树中锁定，不能手动点；可通过“免除核心圈”决议解除任命。
 
 ### 3.3 互斥路线与任务判定
 
-- 刘伯承第 2 段后弹 `PRC_TS.2`，选装甲突破 / 优势火力 / 血战到底（第 2 段末尾加三条路线已完成守卫）；
+- 刘伯承第 2 段后弹 `PRC_TS.2`，选装甲突破 / 优势火力 / 血战到底：事件只完成所选路线，另两条互斥路线不补齐；三条路线仍保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定。`PRC_xdhrmgmjd` 按原版单个 prerequisite 块的 OR 语义，在三条路线任一完成后由朱德链自动完成；
 - 刘少奇土地路线 `PRC_TS.1`、教育路线 `PRC_TS.3`；
-- 任务 2“整风”：`PRC_TS_task_2` 在完成“星火”后可见；`PRC_TS_daily` 在 `PRC_TS_active_task = 2` 且 `has_completed_focus = PRC_zheng_feng_yun_dong` 时结束任务；`PRC_TS_auto_1` 只在 `PRC_sjlymdl` / `PRC_lcjgmdz` / `PRC_gzwmdxx` / `PRC_zdddzf` 均有完成且任务 2 激活时才自动完成整风，避免早期开始任务 2 时越过日期门；原 1940/1941.6.1 时间门槛、`PRC_TS_fail_3` 与 90 天重试已移除。
+- 任务 2“整风”：`PRC_TS_task_2` 在完成“星火”后可见、须玩家先点击启动；`PRC_TS_daily` 在 `PRC_TS_active_task = 2` 且 `has_completed_focus = PRC_zheng_feng_yun_dong` 时结束任务。第四轮起，`PRC_mzddld`→`PRC_dlswtdrgjy` 的 13 个右上政治线国策已从周恩来自动链释放、改回玩家手动，`PRC_TS_auto_1` 内旧 `PRC_TS_active_task = 2` 日期门控已删除；原 1940/1941.6.1 时间门槛、`PRC_TS_fail_3` 与 90 天重试仍保持移除。
 - 任务 3“经营”：`PRC_TS_task_3` 的 `available` 要 `num_of_civilian_factories > 249`；`PRC_TS_daily` 在 `PRC_TS_active_task = 3`、`PRC_four_year_plan_completed` 且 `num_of_military_factories > 400` 时结束任务。
 - `PRC_zyzzjkdhy` / `PRC_zheng_feng_yun_dong` 仍分别作为任务 1 / 2 的完成目标；原任务 2 的 `PRC_mzddld` 不再作为任务目标。
 - 工业链：`PRC_pqslgcs`、`PRC_pxjsgr` 纳入邓小平自动链（并加筛选/锁定）；`PRC_wcgyhgz` 自动完成要求 `PRC_four_year_plan_completed`；`PRC_ggxmzzyjj` 与 `PRC_beizhanbeihuang` 等待 `PRC_wcgyhgz`，避免提前完成触发原版四年计划的 `cancel_trigger`。原版四年计划第 3 阶段还需陈云第 2 段的 `PRC_gfjswyh`，第 4 阶段需 `PRC_xbjxzzc`、`PRC_gong_ye_xian_dai_hua`；自动推进“经营”需邓小平、陈云均被任命。
@@ -71,8 +71,8 @@
 
 ### 3.4 东方红后续组（14 项）
 
-- 完成 `PRC_dfh_tys` 后，原版 `PRC_zhuxian.38` 完成根 `PRC_communist_ideal`；其后 13 项分别接在周恩来（含根共 8 项）、刘少奇（4 项）、邓小平（2 项）的基础第 2 段之后。
-- 周恩来链在 `PRC_dlswtdrgjy` 之后先检查 `PRC_dfh_tys`，再兜底完成 `PRC_communist_ideal`，随后 `PRC_rmgmzzc` → `PRC_wlsyrez` / `PRC_wlsybypdrez` → `PRC_jgmjxdd` → `PRC_xzzdsl` / `PRC_xqgdjf` → `PRC_mao_ze_dong_si_xiang`。原版互斥的两项 `PRC_wlsyrez` / `PRC_wlsybypdrez` 依次完成（参考 380 自动聚焦顺序）。
+- 完成 `PRC_dfh_tys` 后，原版 `PRC_zhuxian.38` 完成根 `PRC_communist_ideal`；其后 13 项分别接在周恩来（含根共 8 项）、刘少奇（4 项）、邓小平（2 项）的基础第 2 段之后。第四轮补齐刘少奇/邓小平的 DFH 原树前置链（刘少奇 18 项、邓小平 `PRC_da_sheng_chan_yun_dong` 等），否则 `PRC_dfh_tys` 实际无法点出。
+- 周恩来链进入第 2 段后（不再要求 `PRC_dlswtdrgjy`）先检查 `PRC_dfh_tys`，再兜底完成 `PRC_communist_ideal`，随后 `PRC_rmgmzzc` → `PRC_wlsyrez` / `PRC_wlsybypdrez` → `PRC_jgmjxdd` → `PRC_xzzdsl` / `PRC_xqgdjf` → `PRC_mao_ze_dong_si_xiang`。原版互斥的两项 `PRC_wlsyrez` / `PRC_wlsybypdrez` 依次完成（参考 380 自动聚焦顺序）。
 - 刘少奇：`PRC_jie_ji_dou_zheng` → `PRC_jun_min_tuan_jie` → `PRC_wlgczyfdzs` → `PRC_li_shu_hua_kai`；需等 `PRC_ggxmzzyjj`（邓小平）、`PRC_mao_ze_dong_si_xiang` 及 `PRC_wlsyrez` / `PRC_wlsybypdrez` 完成。
 - 邓小平：现有 `PRC_ggxmzzyjj` 改为受 `PRC_communist_ideal` 门控，随后 `PRC_beizhanbeihuang`。这些节点均加了 `PRC_TS_auto_1/5/6` 锁定和对应 `search_filters`。
 
@@ -82,6 +82,7 @@
 - 新增脚本触发器 `PRC_TS_war_group_active`（`has_war_with = CHI` 且未持 `IAR_China_cpc_win`）；战时自动链的所有新步骤都要求它，战后暂停。
 - `PRC_ren_min_zi_di_bing` 等 `PRC_jfzz_2`；`PRC_fqjsgs` 等 `PRC_jfzz_3`；`PRC_jie_fang_quan_zhong_guo` 等五个跨线前提全部完成才执行。
 - 陈云未新增该组；`PRC_cpc_new_china` 等战后节点不在本组。21 个新目标均加 `PRC_TS_auto_2/3/4` 锁定和对应筛选器。
+- 第四轮：彭德怀理论前置 `PRC_jjfwjjy`→`PRC_ghzsll`→`PRC_lyjcwl`、朱德 16 项军事补全与 `PRC_xdhrmgmjd` 放在战时组条件之后补全（战时组优先，不延迟战时起步）；刘少奇补全的 DFH 前置同样使用 `complete_national_focus`，因此会同时完成 `PRC_shzyhqx`/`PRC_xsdzgrm` 等原版互斥分支。
 
 ### 3.6 土地改革首次取消与顾问效果
 
@@ -106,7 +107,7 @@
 
 PRC 文件：
 - `common/national_focus/prc.txt`
-- `common/decisions/PRC_TS_challenges.txt`、`common/decisions/categories/PRC_TS_categories.txt`
+- `common/decisions/PRC_TS_challenges.txt`、`common/decisions/PRC_TS_westward_decisions.txt`、`common/decisions/categories/PRC_TS_categories.txt`
 - `common/scripted_effects/PRC_TS_effects.txt`、`common/scripted_triggers/PRC_TS_triggers.txt`
 - `common/on_actions/BH3_TS_on_actions.txt`、`events/PRC_TS_events.txt`
 - `common/ideas/PRC_TS_blessings.txt`、`common/ideas/PRC_TS_circle_ideas.txt`
@@ -125,11 +126,12 @@ PRC 文件：
 2026-12-19 静态检查通过：
 - 括号平衡：`PRC_TS_effects.txt`、`prc.txt`、`PRC_TS_circle_ideas.txt`、`PRC_TS_core.gfx`；
 - `prc.txt` 共 253 个 focus、ID 唯一、绝对坐标无碰撞；29 个 `PRC_TS_` 核心圈国策；
-- 32 项开启前置在 `PRC_TS_auto_*` / `search_filters` / 自动锁定中均为 0；7 条自动链的 **109** 个去重目标（111 次调用）归属与筛选器/锁定一致；筛选器另外包含 28 个核心圈专属国策和 4 个路线国策（共 141 项）；
-- 新组 36 项中，`PRC_communist_ideal` 已纳入周恩来链兜底，`PRC_guo_gong_nei_zhan` 由事件完成、不进自动链，其余 34 项均在自动链中；`PRC_TS_war_group_active` 被 21 个战时新步骤引用；
+- 32 项开启前置在 `PRC_TS_auto_*` / `search_filters` / 自动锁定中均为 0；7 条自动链的 **160** 个去重目标（162 次调用）归属与筛选器/锁定一致；筛选器并集 **200**（自动 160 + 核心圈专属 28 + 5 个西部战略门控 + 4 个原事件门控 + 3 条军队路线），不含 32 项开启前置；
+- 新组 36 项中，`PRC_communist_ideal` 仍纳入周恩来链兜底，`PRC_guo_gong_nei_zhan` 由事件完成、不进自动链，其余 34 项仍在自动链中；`PRC_TS_war_group_active` 被 21 个战时新步骤引用；
 - 10 个顾问条件已统一为强分支；`PRC_TS.1` 已加原版土改事件门槛；
 - 21 个核心圈精神 + 7 个专长精神定义、引用、中英文 key 齐全；30 个核心圈 sprite 均有定义且纹理存在；
-- 中英文 localisation 各 271 个 key（不含文件语言头行），集合一致。
+- 中英文 localisation 各 283 个 key（不含文件语言头行；第四轮新增 12 个 westward 决议 key），集合一致；新增决议 5 个、分类 1 个的 key 均存在。
+- 第四轮：移除 13 项周政治线和 `PRC_chi_jiu_kang_zhan` 的过滤/锁定；79 个漏项中 73 个新增过滤（79 项内余下 4 个手动根 + 2 个不可达子节点；另 `PRC_chi_jiu_kang_zhan` 原已筛选、一并移除），其中 64 个新增自动目标；5 个门控决议存在且只引用合法 focus。
 
 尚未进行游戏内实机验证；实机清单见进度看板。
 
@@ -145,5 +147,6 @@ PRC 文件：
 - **2026-12-19**：把 32 项核心圈开启前置从成员链、筛选器和自动锁定中剥离；整理进度、设计与实现文档。
 - **2026-12-19（追加）**：纳入东方红后续组 14 项与战时组 22 项；保留土改首次取消门槛；10 个顾问分支统一取强效果。
 - **2026-12-19（第三轮）**：前三个任务奖励统一为核心圈槽位；任务 2/3 改名为“整风”/“经营”，任务 2 完成整风运动，任务 3 需 250 民用工厂、四年重工业计划及 400 军用工厂；三段式自动链并为两段，第 3 专属国策改为成员特色专长；工业链补入 `PRC_pqslgcs` / `PRC_pxjsgr` 并以四年计划完成门控 `PRC_wcgyhgz`。
+- **2026-12-19（第四轮）**：补齐 32 前置外 79 个漏项中的 73 个；周恩来 13 项政治线释放给玩家、改接情报/外交/扩张；新 `PRC_TS_westward_group` 五决议门控；`PRC_xdhrmgmjd` 改为三路线任一完成（原版 OR）；未选路线不补齐；自动目标 160、筛选器并集 200。
 - **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动专属国策（当时为三阶段）与核心圈精神；修复免除任命、军队路线事件等断点（整风重试已在第三轮移除）。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。

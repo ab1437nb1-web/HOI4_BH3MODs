@@ -6,3 +6,21 @@ PRC_TS_challenge_group = {
 		has_country_flag = PRC_TS_available
 	}
 }
+PRC_TS_westward_group = {
+	icon = generic_propaganda
+	priority = 99984
+	allowed = { original_tag = PRC }
+	visible = {
+		has_country_flag = PRC_TS_auto_1
+		has_completed_focus = PRC_da_mo_feng_sha
+		NOT = {
+			AND = {
+				has_completed_focus = PRC_xbgmzlfz
+				has_completed_focus = PRC_jie_fang_xin_jiang
+				has_completed_focus = PRC_jie_fang_xi_zang
+				has_completed_focus = PRC_llwlbt
+				has_completed_focus = PRC_xi_kang_shi_wu
+			}
+		}
+	}
+}
