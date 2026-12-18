@@ -17,7 +17,7 @@ PRC_TS_challenge_group = {
 	}
 
 	PRC_TS_task_2 = {
-		icon = GFX_PRC_ICF_wan_zhong_yi_xin
+		icon = GFX_PRC_ICF_appoint_liu_shaoqi
 		cost = 0
 		visible = {
 			tag = PRC
@@ -31,7 +31,7 @@ PRC_TS_challenge_group = {
 	}
 
 	PRC_TS_task_3 = {
-		icon = GFX_PRC_ICF_appoint_liu_shaoqi
+		icon = GFX_PRC_ICF_wan_zhong_yi_xin
 		cost = 0
 		visible = {
 			tag = PRC
@@ -41,10 +41,7 @@ PRC_TS_challenge_group = {
 		}
 		available = {
 			PRC_TS_idle = yes
-			date > 1940.1.1
-			NOT = { has_country_flag = PRC_TS_task3_failed }
-			OR = { date < 1941.6.1 has_country_flag = PRC_TS_task3_retry }
-			OR = { NOT = { has_war_with = CHI } has_country_flag = PRC_TS_task3_retry }
+			num_of_civilian_factories > 249
 		}
 		complete_effect = { PRC_TS_start_3 = yes }
 		ai_will_do = { factor = 1000 }

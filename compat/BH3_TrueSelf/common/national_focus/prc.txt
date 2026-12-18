@@ -4770,6 +4770,7 @@ focus_tree = {
 	focus = {#聘请苏联工程师
 		text_icon = IAR_focus_SOV
 		id = PRC_pqslgcs
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
 		icon = GFX_goal_SOV_progress_cult
 		cost = 3
 		x = -1
@@ -4780,6 +4781,7 @@ focus_tree = {
 			SOV = { has_war_with = GER }
 		}
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -4811,6 +4813,7 @@ focus_tree = {
 	focus = {#培训技术工人
 		text_icon = IAR_focus_SOV
 		id = PRC_pxjsgr
+		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
 		icon = GRU_kommandowirtschaft
 		cost = 3
 		x = 1
@@ -4818,6 +4821,7 @@ focus_tree = {
 		relative_position_id = PRC_jjzdgc
 		prerequisite = { focus = PRC_jjzdgc }
 		available = {
+			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
 			custom_override_tooltip = {
 	            tooltip = {
 		            localization_key = PRC_gongye_locked
@@ -8221,6 +8225,7 @@ focus_tree = {
 				}
 			}
 			else = { add_ideas = BH3_TS_PRC_circle_zhou_3 }
+			add_ideas = BH3_TS_PRC_legacy_zhou
 			set_variable = { PRC_TS_timer_1 = 35 }
 		}
 	}
@@ -8306,6 +8311,7 @@ focus_tree = {
 				}
 			}
 			else = { add_ideas = BH3_TS_PRC_circle_liu_3 }
+			add_ideas = BH3_TS_PRC_legacy_liu
 			set_variable = { PRC_TS_timer_2 = 35 }
 		}
 	}
@@ -8391,6 +8397,7 @@ focus_tree = {
 				}
 			}
 			else = { add_ideas = BH3_TS_PRC_circle_zhu_3 }
+			add_ideas = BH3_TS_PRC_legacy_zhu
 			set_variable = { PRC_TS_timer_3 = 35 }
 		}
 	}
@@ -8476,6 +8483,7 @@ focus_tree = {
 				}
 			}
 			else = { add_ideas = BH3_TS_PRC_circle_peng_3 }
+			add_ideas = BH3_TS_PRC_legacy_peng
 			set_variable = { PRC_TS_timer_4 = 35 }
 		}
 	}
@@ -8561,6 +8569,7 @@ focus_tree = {
 				}
 			}
 			else = { add_ideas = BH3_TS_PRC_circle_liu_shaoqi_3 }
+			add_ideas = BH3_TS_PRC_legacy_liu_shaoqi
 			set_variable = { PRC_TS_timer_5 = 35 }
 		}
 	}
@@ -8646,6 +8655,7 @@ focus_tree = {
 				}
 			}
 			else = { add_ideas = BH3_TS_PRC_circle_deng_3 }
+			add_ideas = BH3_TS_PRC_legacy_deng
 			set_variable = { PRC_TS_timer_6 = 35 }
 		}
 	}
@@ -8731,6 +8741,7 @@ focus_tree = {
 				}
 			}
 			else = { add_ideas = BH3_TS_PRC_circle_chen_3 }
+			add_ideas = BH3_TS_PRC_legacy_chen
 			set_variable = { PRC_TS_timer_7 = 35 }
 		}
 	}

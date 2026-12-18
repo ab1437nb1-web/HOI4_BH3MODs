@@ -24,8 +24,8 @@
 | 模块 | 内容 |
 |---|---|
 | 德国 5 任务 | 铁血 / 闪电 / 公海 / 东方 / 同盟 |
-| PRC 5 任务 | 星火 / 经营 / 整风 / 决战 / 远征 |
-| PRC 核心圈 | 32 项开启前置 + 根国策 + 7 名成员七列排版 + 21 个 70 天自动阶段国策 + 21 个核心圈精神 |
+| PRC 5 任务 | 星火 / 整风 / 经营 / 决战 / 远征 |
+| PRC 核心圈 | 32 项开启前置 + 根国策 + 7 名成员七列排版 + 21 个 70 天专属国策 + 21 个核心圈精神 + 7 个专长精神 |
 | PRC 后期新组 | 东方红后续组 14 项 + 战时组 22 项（按分支线归属成员） |
 | PRC 互斥路线 | 土地政策 / 军队建设 / 教育 |
 | PRC 远征 | 空军 8 段、海军 8 段、和平收回台湾、反法西斯战争 |
@@ -38,7 +38,8 @@
   - `PRC_TS_core_circle_prereqs` 检查 31 项开启前置（不含 `PRC_zyzzjkdhy`）；
   - `PRC_TS_core_circle_minimum` 再加 `PRC_zyzzjkdhy`，共 32 项；
   - `PRC_TS_holds_3_key_states` 检查 5 个要点州任取 3 个（10 种组合）。
-- “星火”的 `available` 用 31 项门槛；32 项全完成后 `PRC_TS_daily` 自动 `complete_national_focus = PRC_TS_circle_root`，并开始槽位计数（`PRC_TS_slots` = 2/4/7，取决于 `PRC_zyzzjkdhy` / `PRC_mzddld` / `PRC_zheng_feng_yun_dong`）。
+- “星火”的 `available` 用 31 项门槛；32 项全完成后 `PRC_TS_daily` 自动 `complete_national_focus = PRC_TS_circle_root`。
+- **前三个任务的奖励统一为槽位**：`PRC_TS_slots` 在 `PRC_TS_daily` 中按任务完成变量 `PRC_TS_done_3` → 7、`PRC_TS_done_2` → 4、`PRC_TS_done_1` → 2 重算；不再按 `PRC_zyzzjkdhy` / `PRC_mzddld` / `PRC_zheng_feng_yun_dong` 的完成状态。
 - 32 项是**独立开启门槛**：不分配成员，不进 `search_filters`，不挂自动锁定；`PRC_TS_auto_1..7` 中也没有它们。
   - 其中 `PRC_jzdh`、`PRC_cpc_six_conference`、`PRC_quan_mian_kang_zhan`、`PRC_shi_shi_nan_liao` 原树是 `always = no`，由原 mod 的 `PRC_zhuxian.13/.23/.102` 等事件完成；兼容层不改这些事件。
   - 其余前置保持原树的正常完成方式。
@@ -46,41 +47,45 @@
 ### 3.2 核心圈国策簇
 
 - 新增根国策 `PRC_TS_circle_root`，位置 `(58,8)`，`available = { always = no }`，由 daily 自动完成。
-- 7 名成员的任命国策以根国策为前置；七列 x=52/54/56/58/60/62/64，依次为周恩来、刘伯承、朱德、彭德怀、刘少奇、邓小平、陈云；y=10 任命，y=11/12/13 阶段 1/2/3。
-- 21 个阶段国策 `cost=10`、`available = { always = no }`：
+- 7 名成员的任命国策以根国策为前置；七列 x=52/54/56/58/60/62/64，依次为周恩来、刘伯承、朱德、彭德怀、刘少奇、邓小平、陈云；y=10 任命，y=11/12/13 第 1/2/3 个专属国策。
+- 21 个专属国策 `cost=10`、`available = { always = no }`，按成员特色命名：
   - 由 `PRC_TS_stage_timer_1..7` 在 daily 中独立倒数 70 天，到期 `complete_national_focus`；
-  - 阶段 1/2/3 分别要求 `PRC_TS_stage_unlocked_1/2/3`（任务 1/2/3 完成时设置）；未解锁不倒数；
+  - 任命后直接启动第 1 个专属国策计时；第 1 个完成后自动进入第 2 个，第 2 个完成后进入第 3 个；**不再要求 `PRC_TS_stage_unlocked_*`（已移除），阶段进度与任务完成解绑**；
   - 任命时重置 70 天计时；任免/旧存档兜底在 `PRC_TS_init`、`PRC_TS_do_assign_*`、`PRC_TS_do_remove_*` 和 daily 顶部。
-- 阶段国策完成后：给对应成员升级核心圈精神，并把 `PRC_TS_timer_<N>` 重置为 35 天。
-  - 精神定义：`common/ideas/PRC_TS_circle_ideas.txt`，`BH3_TS_PRC_circle_<成员>_1..3` 共 21 个；阶段 1 `add_ideas`，阶段 2/3 用 `swap_ideas` 换代。
+- 专属国策完成后：给对应成员升级核心圈精神，并把 `PRC_TS_timer_<N>` 重置为 35 天。
+  - 精神定义：`common/ideas/PRC_TS_circle_ideas.txt`，`BH3_TS_PRC_circle_<成员>_1..3` 共 21 个；第 1 个 `add_ideas`，第 2/3 个用 `swap_ideas` 换代。
+  - 第 3 个专属国策额外 `add_ideas = BH3_TS_PRC_legacy_<成员>`（7 个专长精神），只提供特色加成，不再解锁国策链。
   - 图标：`interface/PRC_TS_core.gfx` 新增 21 个 `GFX_PRC_ICF_*` sprite（纹理来自 3672464695）。
-- 7 名成员的自动链现为 **107** 个去重目标 = 基础阶段链 72 项 + 东方红组 14 项 + 战时组（非根）21 项。阶段 1 从开启后的后续国策直接开始。基础链见设计稿 §5.2，两组后期国策见 §5.3–5.4。
+- 7 名成员的自动链现为 **109** 个去重目标 = 两段式基础链 74 项 + 东方红组 14 项 + 战时组（非根）21 项。第 1 段从第 1 个专属国策完成后开始；旧阶段 2、3 已合并为第 2 段。基础链见设计稿 §5.2，两组后期国策见 §5.3–5.4。
 - 已任命成员的自动链在国策树中锁定，不能手动点；可通过“免除核心圈”决议解除任命。
 
-### 3.3 互斥路线与失败重试
+### 3.3 互斥路线与任务判定
 
-- 刘伯承阶段 3 后弹 `PRC_TS.2`，选装甲突破 / 优势火力 / 血战到底（阶段 3 末尾加三条路线已完成守卫）；
+- 刘伯承第 2 段后弹 `PRC_TS.2`，选装甲突破 / 优势火力 / 血战到底（第 2 段末尾加三条路线已完成守卫）；
 - 刘少奇土地路线 `PRC_TS.1`、教育路线 `PRC_TS.3`；
-- 整风逾期：`PRC_TS_fail_3` 写入 90 天 `PRC_TS_task3_failed` 和持久 `PRC_TS_task3_retry`；重试不再受 1941.6.1 截止限制；
-- “决战”自动开始补 `date > 1941.6.1`；90 天坚守计数和策反地方部队条件都使用 `PRC_TS_holds_3_key_states`。
+- 任务 2“整风”：`PRC_TS_task_2` 在完成“星火”后可见；`PRC_TS_daily` 在 `PRC_TS_active_task = 2` 且 `has_completed_focus = PRC_zheng_feng_yun_dong` 时结束任务；`PRC_TS_auto_1` 只在 `PRC_sjlymdl` / `PRC_lcjgmdz` / `PRC_gzwmdxx` / `PRC_zdddzf` 均有完成且任务 2 激活时才自动完成整风，避免早期开始任务 2 时越过日期门；原 1940/1941.6.1 时间门槛、`PRC_TS_fail_3` 与 90 天重试已移除。
+- 任务 3“经营”：`PRC_TS_task_3` 的 `available` 要 `num_of_civilian_factories > 249`；`PRC_TS_daily` 在 `PRC_TS_active_task = 3`、`PRC_four_year_plan_completed` 且 `num_of_military_factories > 400` 时结束任务。
+- `PRC_zyzzjkdhy` / `PRC_zheng_feng_yun_dong` 仍分别作为任务 1 / 2 的完成目标；原任务 2 的 `PRC_mzddld` 不再作为任务目标。
+- 工业链：`PRC_pqslgcs`、`PRC_pxjsgr` 纳入邓小平自动链（并加筛选/锁定）；`PRC_wcgyhgz` 自动完成要求 `PRC_four_year_plan_completed`；`PRC_ggxmzzyjj` 与 `PRC_beizhanbeihuang` 等待 `PRC_wcgyhgz`，避免提前完成触发原版四年计划的 `cancel_trigger`。原版四年计划第 3 阶段还需陈云第 2 段的 `PRC_gfjswyh`，第 4 阶段需 `PRC_xbjxzzc`、`PRC_gong_ye_xian_dai_hua`；自动推进“经营”需邓小平、陈云均被任命。
+- “决战”在任务 2“整风”完成（`PRC_TS_done_2 = 1`）、`date > 1941.6.1` 且对 CHI 交战时自动开始，**不以任务 3“经营”为前置**（四年计划在内战期间会被锁定，避免错过战争窗口）；若此时 `PRC_TS_active_task = 3`（经营进行中），允许切换为任务 4，`done_3` 保持 0，战后再启动；任务 5 的自动开始同样允许从 active_task 3 抢占；90 天坚守计数和策反地方部队条件都使用 `PRC_TS_holds_3_key_states`。
 
 ### 3.4 东方红后续组（14 项）
 
-- 完成 `PRC_dfh_tys` 后，原版 `PRC_zhuxian.38` 完成根 `PRC_communist_ideal`；其后 13 项分别接在周恩来（含根共 8 项）、刘少奇（4 项）、邓小平（2 项）的基础阶段 3 之后。
+- 完成 `PRC_dfh_tys` 后，原版 `PRC_zhuxian.38` 完成根 `PRC_communist_ideal`；其后 13 项分别接在周恩来（含根共 8 项）、刘少奇（4 项）、邓小平（2 项）的基础第 2 段之后。
 - 周恩来链在 `PRC_dlswtdrgjy` 之后先检查 `PRC_dfh_tys`，再兜底完成 `PRC_communist_ideal`，随后 `PRC_rmgmzzc` → `PRC_wlsyrez` / `PRC_wlsybypdrez` → `PRC_jgmjxdd` → `PRC_xzzdsl` / `PRC_xqgdjf` → `PRC_mao_ze_dong_si_xiang`。原版互斥的两项 `PRC_wlsyrez` / `PRC_wlsybypdrez` 依次完成（参考 380 自动聚焦顺序）。
 - 刘少奇：`PRC_jie_ji_dou_zheng` → `PRC_jun_min_tuan_jie` → `PRC_wlgczyfdzs` → `PRC_li_shu_hua_kai`；需等 `PRC_ggxmzzyjj`（邓小平）、`PRC_mao_ze_dong_si_xiang` 及 `PRC_wlsyrez` / `PRC_wlsybypdrez` 完成。
 - 邓小平：现有 `PRC_ggxmzzyjj` 改为受 `PRC_communist_ideal` 门控，随后 `PRC_beizhanbeihuang`。这些节点均加了 `PRC_TS_auto_1/5/6` 锁定和对应 `search_filters`。
 
 ### 3.5 战时组（22 项）
 
-- `PRC_zhuxian.72`（内战开始）自动完成根 `PRC_guo_gong_nei_zhan`；根下的 21 项接在基础阶段 3 之后：彭德怀 6 项（人民战争分支）、刘伯承 7 项（存人失地/战略相持）、朱德 8 项（战略进攻 + 解放全中国）。
+- `PRC_zhuxian.72`（内战开始）自动完成根 `PRC_guo_gong_nei_zhan`；根下的 21 项接在基础第 2 段之后：彭德怀 6 项（人民战争分支）、刘伯承 7 项（存人失地/战略相持）、朱德 8 项（战略进攻 + 解放全中国）。
 - 新增脚本触发器 `PRC_TS_war_group_active`（`has_war_with = CHI` 且未持 `IAR_China_cpc_win`）；战时自动链的所有新步骤都要求它，战后暂停。
 - `PRC_ren_min_zi_di_bing` 等 `PRC_jfzz_2`；`PRC_fqjsgs` 等 `PRC_jfzz_3`；`PRC_jie_fang_quan_zhong_guo` 等五个跨线前提全部完成才执行。
 - 陈云未新增该组；`PRC_cpc_new_china` 等战后节点不在本组。21 个新目标均加 `PRC_TS_auto_2/3/4` 锁定和对应筛选器。
 
 ### 3.6 土地改革首次取消与顾问效果
 
-- `PRC_TS_auto_5` 的 `PRC_TS.1` 路线事件前加门控：必须已有 `PRC_Engage_deeply_people_lives_complete` 且无 `PRC_minzumaodun`。这等待原版 `PRC_zhuxian.41` 后出现的 5 个民族政策决议（`PRC_Engage_deeply_people_lives` → ... → `PRC_Respect_freedom_belief`，各 7 天）走完，避免绕过“第一次点土改路线会被取消”。
+- `PRC_TS_auto_5` 的 `PRC_TS.1` 路线事件前加门控：必须已有 `PRC_Engage_deeply_people_lives_complete` 且无 `PRC_minzumaodun`。这等待原版 `PRC_zhuxian.41` 后出现的 5 个民族政策决议（`PRC_Engage_deeply_people_lives` → ... → `PRC_Respect_freedom_belief`，各 7 天）走完，避免绕过“第一次点土改路线会被取消”。（该段现属刘少奇第 2 段。）
 - 10 个自动链国策的顾问条件奖励统一为强分支：`PRC_wangguanlan_flag`（`PRC_msdztd`、`PRC_pjfptd`、`PRC_whtdzc`、`PRC_jian_zu_jian_xi`）、`PRC_gaogang_flag`（`PRC_gszgyj`、`PRC_xbjxzzc`）、`PRC_pengzhen_flag`（`PRC_lao_dong_yu_zhi_shi`）、`PRC_wangjiaxiang_flag`（`PRC_shzywhjy`）、`PRC_lifuchun_flag`（`PRC_xi_bei_tie_lu_jv`）、`PRC_zhangwentian_flag`（`PRC_pyjsrc`）。在 `completion_reward` 中把该 flag 条件改成 `always = yes`。`PRC_dlswtdrgjy` 的毛泽东领袖条件未改。
 
 ## 四、德国实现摘要
@@ -120,11 +125,11 @@ PRC 文件：
 2026-12-19 静态检查通过：
 - 括号平衡：`PRC_TS_effects.txt`、`prc.txt`、`PRC_TS_circle_ideas.txt`、`PRC_TS_core.gfx`；
 - `prc.txt` 共 253 个 focus、ID 唯一、绝对坐标无碰撞；29 个 `PRC_TS_` 核心圈国策；
-- 32 项开启前置在 `PRC_TS_auto_*` / `search_filters` / 自动锁定中均为 0；7 条自动链的 **107** 个去重目标（109 次调用）归属与筛选器/锁定一致；筛选器另外包含 28 个核心圈专属国策和 4 个路线国策（共 139 项）；
+- 32 项开启前置在 `PRC_TS_auto_*` / `search_filters` / 自动锁定中均为 0；7 条自动链的 **109** 个去重目标（111 次调用）归属与筛选器/锁定一致；筛选器另外包含 28 个核心圈专属国策和 4 个路线国策（共 141 项）；
 - 新组 36 项中，`PRC_communist_ideal` 已纳入周恩来链兜底，`PRC_guo_gong_nei_zhan` 由事件完成、不进自动链，其余 34 项均在自动链中；`PRC_TS_war_group_active` 被 21 个战时新步骤引用；
 - 10 个顾问条件已统一为强分支；`PRC_TS.1` 已加原版土改事件门槛；
-- 21 个核心圈精神定义、引用、中英文 key 齐全；30 个核心圈 sprite 均有定义且纹理存在；
-- 中英文 localisation 各 257 个 key（不含文件语言头行），集合一致。
+- 21 个核心圈精神 + 7 个专长精神定义、引用、中英文 key 齐全；30 个核心圈 sprite 均有定义且纹理存在；
+- 中英文 localisation 各 271 个 key（不含文件语言头行），集合一致。
 
 尚未进行游戏内实机验证；实机清单见进度看板。
 
@@ -139,5 +144,6 @@ PRC 文件：
 
 - **2026-12-19**：把 32 项核心圈开启前置从成员链、筛选器和自动锁定中剥离；整理进度、设计与实现文档。
 - **2026-12-19（追加）**：纳入东方红后续组 14 项与战时组 22 项；保留土改首次取消门槛；10 个顾问分支统一取强效果。
-- **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动阶段国策与核心圈精神；修复整风重试、免除任命、军队路线事件等断点。
+- **2026-12-19（第三轮）**：前三个任务奖励统一为核心圈槽位；任务 2/3 改名为“整风”/“经营”，任务 2 完成整风运动，任务 3 需 250 民用工厂、四年重工业计划及 400 军用工厂；三段式自动链并为两段，第 3 专属国策改为成员特色专长；工业链补入 `PRC_pqslgcs` / `PRC_pxjsgr` 并以四年计划完成门控 `PRC_wcgyhgz`。
+- **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动专属国策（当时为三阶段）与核心圈精神；修复免除任命、军队路线事件等断点（整风重试已在第三轮移除）。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。

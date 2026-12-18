@@ -248,5 +248,85 @@ ideas = {
 				research_speed_factor = 0.03
 			}
 		}
+
+		# 第三专属国策的成员特色专长（不再解锁新的国策链）
+		BH3_TS_PRC_legacy_zhou = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+				opinion_gain_monthly_factor = 0.1
+			}
+		}
+
+		BH3_TS_PRC_legacy_liu = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_core_attack_factor = 0.05
+				experience_gain_army_factor = 0.1
+			}
+		}
+
+		BH3_TS_PRC_legacy_zhu = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				army_morale_factor = 0.05
+				land_reinforce_rate = 0.02
+				conscription_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_legacy_peng = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				supply_consumption_factor = -0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_legacy_liu_shaoqi = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.05
+				weekly_manpower = 100
+			}
+		}
+
+		BH3_TS_PRC_legacy_deng = {
+			picture = generic_political_discourse
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = 0.05
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		BH3_TS_PRC_legacy_chen = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.05
+				production_speed_arms_factory_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				research_speed_factor = 0.02
+			}
+		}
 	}
 }
