@@ -53,7 +53,7 @@
 3. **五个扩张国策改决议门控**：`PRC_xbgmzlfz`、`PRC_jie_fang_xin_jiang`、`PRC_jie_fang_xi_zang`、`PRC_llwlbt`、`PRC_xi_kang_shi_wu` 不自动完成；`PRC_TS_westward_group` 在 `PRC_TS_auto_1` + `PRC_da_mo_feng_sha` 后出现，五决议各调用 `complete_national_focus`，原版事件生效后 `PRC_TS_auto_1` 才继续其后续国策。未点决议只会等待相关分支，不会死锁。
 4. **32 前置之外 79 个漏项**：73 个进入过滤/自动补全（刘少奇 19、邓小平 9、陈云 1、朱德 17、彭德怀 3、周恩来 24）；79 项内余下 4 个玩家/事件根（`PRC_dfh_tys`、`PRC_War_of_Liberation`、`PRC_guo_gong_nei_zhan`、`PRC_cpc_new_china`）及 2 个不可达子节点 `PRC_ygmdjq` / `PRC_chtyzx` 不纳入；另把原先已筛选但不可达的 `PRC_chi_jiu_kang_zhan` 一并移除。合计 3 个不可达旧互斥枝不再筛选/锁定。
 5. **修复东方红前置死链**：刘少奇补 18 项（`PRC_ge_ming_xin_pian_zhang` 起，含 `fa_dong_qun_zhong`、`chdfxb`、`shzyhqx`、`xsdzgrm`、`wlglmhdwl` 等）；邓小平补 9 项（`gong_si_he_ying`、`da_sheng_chan_yun_dong` 等）、陈云补 `PRC_xbdytkzzc`；朱德/彭德怀补其漏项。`PRC_shzyhqx` / `PRC_xsdzgrm` 等原版互斥条通过 `complete_national_focus` 依次完成（既有约定）。
-6. **军队路线保持互斥**：保留 `PRC_TS.2` 三选一，事件只完成所选路线；另两条互斥路线不补齐，三条路线保留筛选器与 `PRC_TS_auto_2` 锁定。原版 `PRC_xdhrmgmjd` 的 prerequisite 是单个块内三选一（OR），由朱德链在任一路线完成后自动完成（不要求三条都做）。
+6. **军队路线保持互斥且前置先行**：`PRC_TS.2` 不再在刘伯承第 2 段提前弹；三条最终路线的 8 项前置（`PRC_ji_xie_hua_gai_zhuang`、`PRC_zztkscyf`；`PRC_xdhbbbd` → `PRC_wssszzs`、`PRC_hchbbjs`；`PRC_xdhpbbd` → `PRC_cpc_army_pbxx`、`PRC_huo_pao_xian_dai_hua`）全部完成后，才由朱德链在 stage2 触发。事件只完成所选路线；另两条互斥路线不补齐，三条路线保留筛选器与 `PRC_TS_auto_2` 锁定。选线后先完成 `PRC_xdhrmgmjd`（原版 OR），再进入战时组；其余 12 项军事补全在战时组之后进行。
 7. **计数**：自动目标 **160**（162 次调用，去重 160）；筛选器并集 **200** = 160 自动 + 28 核心圈专属 + 12 非自动（5 个西部战略门控 + 4 个原版事件节点 + 3 条军队路线）；未覆盖 53 = 32 前置 + 13 已释放玩家政治线 + 4 玩家/事件根 + 3 不可达互斥枝 + 1 核心圈根。
 
 ## 核心圈当前规则速查
@@ -84,12 +84,12 @@
 3. 完成前 31 项后“星火”可开启；完成 `PRC_zyzzjkdhy` 后“星火”完成并计 2 槽；32 项全完成 → 根国策自动完成；确认槽位只随任务 1/2/3 变为 2/4/7。
 4. 任命周恩来后约 70 天，第 1 个专属国策“求同存异”自动完成：核心圈精神 I、普通链计时器重置 35 天；确认第 1 段从 `PRC_gjzzbwj`（中央保卫局）开始，依次完成 5 项情报线；再过约 70 天第 2 个专属完成后进入第 2 段（`PRC_da_mo_feng_sha`、5 个扩张决议等）；第 3 个给“折冲樽俎”专长且不额外开启链段。
 5. “星火”后开启“整风”，玩家手动沿原政治线完成 `PRC_zheng_feng_yun_dong` 后得 4 槽（先点任务决议启动；不再有 `PRC_TS_active_task = 2` 的自动日期门控）。达到 250 民用工厂后开启“经营”，完成原版四年计划（`PRC_four_year_plan_completed`）且军用工厂 > 400 得 7 槽，并验证任务 3 不是任务 4 的前置：完成“整风”后，1941.6 内战开战即可启动“决战”。
-6. 检查刘伯承第 2 段后的 `PRC_TS.2`、刘少奇第 2 段的 `PRC_TS.1/.3` 路线事件只弹一次，选线后链按分支继续。
+6. 检查军队路线：三路线八项前置全部完成前不得弹 `PRC_TS.2`；八项完成后由朱德链触发，选线后只完成所选路线并立即完成 `PRC_xdhrmgmjd`，另两条互斥路线不完成。刘少奇第 2 段的 `PRC_TS.1/.3` 事件只弹一次，选线后链按分支继续。
 7. 土改：`PRC_gfzftdggf` 后 5 天确认 `PRC_zhuxian.41`、`PRC_minzumaodun` 和民族政策决议出现；在 5 个决议完成前，`PRC_TS.1` 不应弹出、`PRC_msdztd` / `PRC_whtdzc` 不应被自动完成；清 flag 后才走到路线选择。
 8. 确认刘少奇第 2 段完成教育后能自动补完 DFH 原树前置（`PRC_fa_dong_qun_zhong` → ... → `PRC_yxdzgrm`），`PRC_dfh_tys` 可由玩家点到；完成后东方红组 14 项按周恩来→刘少奇→邓小平链推进；完成 `PRC_zhuxian.72` 后确认战时 22 项按彭德怀/刘伯承/朱德推进，`PRC_jfzz_2/3` 与 `PRC_TS_war_group_active` 门控生效；`PRC_wcgyhgz` 未在四年计划完成前自动完成。
 9. 确认“整风”无 1941.6.1 截止或重试，“经营”的 250 民用工厂门、四年计划+400 军工厂门、决战与远征要素正常；确认 `PRC_pqslgcs`/`PRC_pxjsgr` 自动完成且被邓小平筛选器覆盖。
 10. 完成 `PRC_da_mo_feng_sha` 后应出现 `PRC_TS_westward_group` 五个决议：先点“落实西北革命战略方针”，再按需要点解放新疆/西藏/联络乌兰巴托/西康；不点决议时其他自动链与政治线正常、不会死锁；`PRC_jie_fang_xin_jiang` 等完成后相关后续才自动推进。
-11. 刘伯承选路线后确认只完成所选路线（另两条互斥路线不被补齐）；朱德链在任一路线完成后自动完成 `PRC_xdhrmgmjd`，未选路线不触发。
+11. 确认 `PRC_TS.2` 弹窗时三路线的 8 项前置均已完成；未选的两条互斥路线保持锁定；`PRC_xdhrmgmjd` 紧随选线自动完成，随后才推进战时组。
 
 ## 尚未实现 / 已知限制
 

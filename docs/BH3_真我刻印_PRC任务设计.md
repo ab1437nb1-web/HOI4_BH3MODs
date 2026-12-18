@@ -119,10 +119,10 @@
   - 第 2 段：先按条件处理 §5.3 东方红组（若 `PRC_dfh_tys` 已完成）；否则/之后进入扩张与外交：`PRC_da_mo_feng_sha` → 由 §5.7 的五个决议分别完成 `PRC_xbgmzlfz`、`PRC_jie_fang_xin_jiang`、`PRC_jie_fang_xi_zang`、`PRC_llwlbt`、`PRC_xi_kang_shi_wu` → 满足时自动 `PRC_cqsyxmly`（需解放西藏）、`PRC_xzyscgm`（需解放新疆）、`PRC_zmgmtm`（需中蒙谈判 flags）、`PRC_yqmskdb`、`PRC_rmzflb`（需原版大会完成 `PRC_fmgrmdbdh`）、`PRC_hui_gui_zhong_yang`（需 `PRC_fjgtqwj` 与内蒙古归来）；另有 `PRC_fang_yan_shi_jie`（需 `PRC_cpc_new_china`）→ `PRC_ytzbjzz` → `PRC_sjrmdffxsdz`（需对德/意战争或帝国雄心超事件）。
 - **LIU_BOCHENG**
   - 第 1 段：`PRC_zjbdll` → `PRC_yqsljg`
-  - 第 2 段：`PRC_yrsstkjs` → `PRC_ybxdzz` → `PRC_zjzjbd` → `PRC_ji_xie_hua_gai_zhuang` → `PRC_zztkscyf` → 触发 `PRC_TS.2` 三选一 → 事件只完成所选的一条路线；其余两条互斥路线保持不完成（三条路线均保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定，不属于自动目标）→ 之后进入 §5.4 战时组
+  - 第 2 段：`PRC_yrsstkjs` → `PRC_ybxdzz` → `PRC_zjzjbd` → `PRC_ji_xie_hua_gai_zhuang` → `PRC_zztkscyf` → 完成装甲前置后等待三路线全部前置齐备（`PRC_TS.2` 由朱德链在八项前置齐全后触发）→ 事件只完成所选的一条路线；其余两条互斥路线保持不完成（三条路线均保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定，不属于自动目标）→ 选线并自动完成 `PRC_xdhrmgmjd` 后进入 §5.4 战时组
 - **ZHU_DE**
   - 第 1 段：`PRC_zgzygmjswyh` → `PRC_fybtgmdzll` → `PRC_xxxdhzyjdll`
-  - 第 2 段：`PRC_gfzfrmgmjswyh` → `PRC_ye_zhan_jun` → `PRC_ybxdzz` → `PRC_xdhbbbd` → `PRC_xdhpbbd` → §5.4 战时组（优先）→ 无战时条件时补全：`PRC_fzssbq` → `PRC_kdsszbyz` → `PRC_tszzscyf` → `PRC_sdjlbxzy` → `PRC_kdhjxcd` → `PRC_jszzwy` → `PRC_dyxfmfzy` → `PRC_zgrmjszzdx` → `PRC_jun_shi_gong_ye_jv` → `PRC_xi_bei_bing_gong_chang` → `PRC_zggnhjjsxy` → `PRC_ren_min_wu_zhuang_bu` → `PRC_wssszzs` → `PRC_hchbbjs` → `PRC_cpc_army_pbxx` → `PRC_huo_pao_xian_dai_hua` → `PRC_xdhrmgmjd`（需三条路线中任意一条完成）
+  - 第 2 段：`PRC_gfzfrmgmjswyh` → `PRC_ye_zhan_jun` → `PRC_ybxdzz` → `PRC_xdhbbbd` → `PRC_xdhpbbd` → 补齐三路线其余前置 `PRC_cpc_army_pbxx` → `PRC_huo_pao_xian_dai_hua` → `PRC_wssszzs` → `PRC_hchbbjs`；与刘伯承链的装甲前置一起，八项前置全部齐备后由朱德链弹 `PRC_TS.2` 三选一 → 选线后立即完成 `PRC_xdhrmgmjd`（原版 OR 前置）→ §5.4 战时组（优先）→ 无战时条件时补全其余 12 项：`PRC_fzssbq` → `PRC_kdsszbyz` → `PRC_tszzscyf` → `PRC_sdjlbxzy` → `PRC_kdhjxcd` → `PRC_jszzwy` → `PRC_dyxfmfzy` → `PRC_zgrmjszzdx` → `PRC_jun_shi_gong_ye_jv` → `PRC_xi_bei_bing_gong_chang` → `PRC_zggnhjjsxy` → `PRC_ren_min_wu_zhuang_bu`
 - **PENG_DEHUAI**
   - 第 1 段：`PRC_yjzsll` → `PRC_fyyjct`
   - 第 2 段：`PRC_zhan_shu_chuan_cha` → `PRC_san_san_zhi_zhan_shu` → `PRC_gcslzfz` → `PRC_yun_dong_zhan` → `PRC_you_di_shen_ru` → `PRC_fang_yu_tai_shi` → `PRC_dyrmqz` → `PRC_rmzzdwydh` → §5.4 战时组（优先）→ 无战时条件时补全 `PRC_jjfwjjy` → `PRC_ghzsll` → `PRC_lyjcwl`
@@ -142,7 +142,7 @@
 - 共享节点：`PRC_ybxdzz` 同时属于刘伯承、朱德链；`PRC_gong_ye_xian_dai_hua` 同时属于邓小平、陈云链（两条链合计 162 次调用、160 个去重目标）。
 - 原周恩来的第 2 段日期门控（`PRC_sjlymdl` / `PRC_lcjgmdz` / `PRC_gzwmdxx` / `PRC_zdddzf`）仍按原树生效，但已回到玩家手动线，不在自动链内。
 - 彭德怀线仍不自动 `PRC_chi_jiu_kang_zhan` 及其子节点 `PRC_ygmdjq`、`PRC_chtyzx`：原树中它 `available = always no`，与必需的 32 前置 `PRC_shi_shi_nan_liao` 互斥；`PRC_chtyzx` 的奖励还会把 CHI 拉入 PRC 阵营。该枝从筛选器/锁定中移除，保持原版不可达状态，免被错误覆盖。
-- 刘伯承线的 `PRC_TS.2` 三选一保留：事件只完成所选路线，另两条互斥路线不补齐；三条路线仍保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定（选线只通过事件）。原版 `PRC_xdhrmgmjd` 的 prerequisite 是单个块内三选一（OR），由朱德链在任一路线完成后自动完成，不需要也不应该补齐三条路线。
+- 军队三路线的共同前置在事件前全部完成：`PRC_ji_xie_hua_gai_zhuang`、`PRC_zztkscyf`（装甲），`PRC_xdhbbbd` → `PRC_wssszzs`、`PRC_hchbbjs`（步兵），`PRC_xdhpbbd` → `PRC_cpc_army_pbxx`、`PRC_huo_pao_xian_dai_hua`（炮兵）共 8 项齐备后，才由朱德链触发 `PRC_TS.2` 三选一。事件只完成所选的一条路线，另两条互斥路线不补齐；三条路线仍保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定（选线只通过事件）。选择后链先完成 `PRC_xdhrmgmjd`（原版单块 OR prerequisite），不需要也不应该补齐三条路线。
 - 刘少奇补齐 DFH 前置时会把同为互斥的 `PRC_shzyhqx`/`PRC_xsdzgrm`、`PRC_gngmdxfd`/`PRC_yxdzgrm` 依次完成（与既有的 `PRC_wlsyrez`/`PRC_wlsybypdrez` 同理）；原版 `PRC_dfh_tys` 由此才可能被玩家点到。
 - 工业国策链调整保留：`PRC_pqslgcs`、`PRC_pxjsgr` 在邓小平第 2 段；`PRC_wcgyhgz` 等待 `PRC_four_year_plan_completed`；`PRC_ggxmzzyjj` 等待 `PRC_wcgyhgz` 与 `PRC_communist_ideal`。
 
@@ -390,11 +390,11 @@
    - 路线选择后自动链按对应分支继续。
 
 2. 军队建设路线
-   - 触发点：刘伯承链完成机械化/坦克研发前置后
-   - 选项 A：装甲突破（PRC_zhuang_jia_tu_po）
-   - 选项 B：优势火力（补齐炮兵前置后完成 PRC_you_shi_huo_li）
-   - 选项 C：血战到底（补齐步兵前置后完成 PRC_xue_zhan_dao_di）
-   - 三条路线两两互斥。
+   - 触发点：三路线最终国策的**全部前置**完成后再弹出：`PRC_ji_xie_hua_gai_zhuang`、`PRC_zztkscyf`（装甲），`PRC_xdhbbbd` → `PRC_wssszzs`、`PRC_hchbbjs`（步兵），`PRC_xdhpbbd` → `PRC_cpc_army_pbxx`、`PRC_huo_pao_xian_dai_hua`（炮兵）。八项齐备后才由朱德链触发 `PRC_TS.2`。
+   - 选项 A：装甲突破（PRC_zhuang_jia_tu_po，两前置已在事件前完成）
+   - 选项 B：优势火力（PRC_you_shi_huo_li，两前置已在事件前完成）
+   - 选项 C：血战到底（PRC_xue_zhan_dao_di，两前置已在事件前完成）
+   - 三条最终路线两两互斥。选择只完成所选路线，随后立即推进 `PRC_xdhrmgmjd`（原版 OR 前置），再进入 §5.4 战时组。
 
 3. 教育路线
    - 触发点：刘少奇链完成扫盲运动与解放劳苦大众后

@@ -61,7 +61,7 @@
 
 ### 3.3 互斥路线与任务判定
 
-- 刘伯承第 2 段后弹 `PRC_TS.2`，选装甲突破 / 优势火力 / 血战到底：事件只完成所选路线，另两条互斥路线不补齐；三条路线仍保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定。`PRC_xdhrmgmjd` 按原版单个 prerequisite 块的 OR 语义，在三条路线任一完成后由朱德链自动完成；
+- 三路线最终国策的全部前置共 8 项：`PRC_ji_xie_hua_gai_zhuang`、`PRC_zztkscyf`（装甲），`PRC_xdhbbbd` → `PRC_wssszzs`、`PRC_hchbbjs`（步兵），`PRC_xdhpbbd` → `PRC_cpc_army_pbxx`、`PRC_huo_pao_xian_dai_hua`（炮兵）。刘伯承链完成装甲两项后等待；朱德链在 stage2 先补炮兵/步兵四项，八项齐备后才触发 `PRC_TS.2`（不再在刘伯承第 2 段末尾提前弹事件）。选线只完成所选路线，另两条互斥路线不补齐；三条路线仍保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定。`PRC_xdhrmgmjd` 按原版单个 prerequisite 块的 OR 语义在选线后由朱德链立即完成（先于战时组）；未选路线不触发。
 - 刘少奇土地路线 `PRC_TS.1`、教育路线 `PRC_TS.3`；
 - 任务 2“整风”：`PRC_TS_task_2` 在完成“星火”后可见、须玩家先点击启动；`PRC_TS_daily` 在 `PRC_TS_active_task = 2` 且 `has_completed_focus = PRC_zheng_feng_yun_dong` 时结束任务。第四轮起，`PRC_mzddld`→`PRC_dlswtdrgjy` 的 13 个右上政治线国策已从周恩来自动链释放、改回玩家手动，`PRC_TS_auto_1` 内旧 `PRC_TS_active_task = 2` 日期门控已删除；原 1940/1941.6.1 时间门槛、`PRC_TS_fail_3` 与 90 天重试仍保持移除。
 - 任务 3“经营”：`PRC_TS_task_3` 的 `available` 要 `num_of_civilian_factories > 249`；`PRC_TS_daily` 在 `PRC_TS_active_task = 3`、`PRC_four_year_plan_completed` 且 `num_of_military_factories > 400` 时结束任务。
@@ -82,7 +82,7 @@
 - 新增脚本触发器 `PRC_TS_war_group_active`（`has_war_with = CHI` 且未持 `IAR_China_cpc_win`）；战时自动链的所有新步骤都要求它，战后暂停。
 - `PRC_ren_min_zi_di_bing` 等 `PRC_jfzz_2`；`PRC_fqjsgs` 等 `PRC_jfzz_3`；`PRC_jie_fang_quan_zhong_guo` 等五个跨线前提全部完成才执行。
 - 陈云未新增该组；`PRC_cpc_new_china` 等战后节点不在本组。21 个新目标均加 `PRC_TS_auto_2/3/4` 锁定和对应筛选器。
-- 第四轮：彭德怀理论前置 `PRC_jjfwjjy`→`PRC_ghzsll`→`PRC_lyjcwl`、朱德 16 项军事补全与 `PRC_xdhrmgmjd` 放在战时组条件之后补全（战时组优先，不延迟战时起步）；刘少奇补全的 DFH 前置同样使用 `complete_national_focus`，因此会同时完成 `PRC_shzyhqx`/`PRC_xsdzgrm` 等原版互斥分支。
+- 第四轮：彭德怀理论前置 `PRC_jjfwjjy`→`PRC_ghzsll`→`PRC_lyjcwl`。朱德链 stage2 先补 `PRC_cpc_army_pbxx`→`PRC_huo_pao_xian_dai_hua`→`PRC_wssszzs`→`PRC_hchbbjs` 四路线前置，待八项齐备触发 `PRC_TS.2` 并完成 `PRC_xdhrmgmjd`；之后进入战时组（优先），再补其余 12 项军事国策。刘少奇补全的 DFH 前置同样使用 `complete_national_focus`，因此会同时完成 `PRC_shzyhqx`/`PRC_xsdzgrm` 等原版互斥分支。
 
 ### 3.6 土地改革首次取消与顾问效果
 
