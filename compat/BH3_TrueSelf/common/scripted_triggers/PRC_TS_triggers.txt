@@ -62,3 +62,9 @@ PRC_TS_holds_3_key_states = {
 		AND = { controls_state = 746 controls_state = 1046 controls_state = 283 }
 	}
 }
+
+# 战时组（国共内战）仍有效：与 CHI 交战且尚未取得全国胜利
+PRC_TS_war_group_active = {
+	has_war_with = CHI
+	NOT = { has_country_flag = IAR_China_cpc_win }
+}

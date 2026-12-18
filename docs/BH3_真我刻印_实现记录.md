@@ -26,6 +26,7 @@
 | 德国 5 任务 | 铁血 / 闪电 / 公海 / 东方 / 同盟 |
 | PRC 5 任务 | 星火 / 经营 / 整风 / 决战 / 远征 |
 | PRC 核心圈 | 32 项开启前置 + 根国策 + 7 名成员七列排版 + 21 个 70 天自动阶段国策 + 21 个核心圈精神 |
+| PRC 后期新组 | 东方红后续组 14 项 + 战时组 22 项（按分支线归属成员） |
 | PRC 互斥路线 | 土地政策 / 军队建设 / 教育 |
 | PRC 远征 | 空军 8 段、海军 8 段、和平收回台湾、反法西斯战争 |
 
@@ -53,7 +54,7 @@
 - 阶段国策完成后：给对应成员升级核心圈精神，并把 `PRC_TS_timer_<N>` 重置为 35 天。
   - 精神定义：`common/ideas/PRC_TS_circle_ideas.txt`，`BH3_TS_PRC_circle_<成员>_1..3` 共 21 个；阶段 1 `add_ideas`，阶段 2/3 用 `swap_ideas` 换代。
   - 图标：`interface/PRC_TS_core.gfx` 新增 21 个 `GFX_PRC_ICF_*` sprite（纹理来自 3672464695）。
-- 7 名成员的自动链现为 73 个去重目标；阶段 1 从开启后的后续国策直接开始。详细清单见设计稿 §5.2。
+- 7 名成员的自动链现为 **107** 个去重目标 = 基础阶段链 72 项 + 东方红组 14 项 + 战时组（非根）21 项。阶段 1 从开启后的后续国策直接开始。基础链见设计稿 §5.2，两组后期国策见 §5.3–5.4。
 - 已任命成员的自动链在国策树中锁定，不能手动点；可通过“免除核心圈”决议解除任命。
 
 ### 3.3 互斥路线与失败重试
@@ -62,6 +63,25 @@
 - 刘少奇土地路线 `PRC_TS.1`、教育路线 `PRC_TS.3`；
 - 整风逾期：`PRC_TS_fail_3` 写入 90 天 `PRC_TS_task3_failed` 和持久 `PRC_TS_task3_retry`；重试不再受 1941.6.1 截止限制；
 - “决战”自动开始补 `date > 1941.6.1`；90 天坚守计数和策反地方部队条件都使用 `PRC_TS_holds_3_key_states`。
+
+### 3.4 东方红后续组（14 项）
+
+- 完成 `PRC_dfh_tys` 后，原版 `PRC_zhuxian.38` 完成根 `PRC_communist_ideal`；其后 13 项分别接在周恩来（含根共 8 项）、刘少奇（4 项）、邓小平（2 项）的基础阶段 3 之后。
+- 周恩来链在 `PRC_dlswtdrgjy` 之后先检查 `PRC_dfh_tys`，再兜底完成 `PRC_communist_ideal`，随后 `PRC_rmgmzzc` → `PRC_wlsyrez` / `PRC_wlsybypdrez` → `PRC_jgmjxdd` → `PRC_xzzdsl` / `PRC_xqgdjf` → `PRC_mao_ze_dong_si_xiang`。原版互斥的两项 `PRC_wlsyrez` / `PRC_wlsybypdrez` 依次完成（参考 380 自动聚焦顺序）。
+- 刘少奇：`PRC_jie_ji_dou_zheng` → `PRC_jun_min_tuan_jie` → `PRC_wlgczyfdzs` → `PRC_li_shu_hua_kai`；需等 `PRC_ggxmzzyjj`（邓小平）、`PRC_mao_ze_dong_si_xiang` 及 `PRC_wlsyrez` / `PRC_wlsybypdrez` 完成。
+- 邓小平：现有 `PRC_ggxmzzyjj` 改为受 `PRC_communist_ideal` 门控，随后 `PRC_beizhanbeihuang`。这些节点均加了 `PRC_TS_auto_1/5/6` 锁定和对应 `search_filters`。
+
+### 3.5 战时组（22 项）
+
+- `PRC_zhuxian.72`（内战开始）自动完成根 `PRC_guo_gong_nei_zhan`；根下的 21 项接在基础阶段 3 之后：彭德怀 6 项（人民战争分支）、刘伯承 7 项（存人失地/战略相持）、朱德 8 项（战略进攻 + 解放全中国）。
+- 新增脚本触发器 `PRC_TS_war_group_active`（`has_war_with = CHI` 且未持 `IAR_China_cpc_win`）；战时自动链的所有新步骤都要求它，战后暂停。
+- `PRC_ren_min_zi_di_bing` 等 `PRC_jfzz_2`；`PRC_fqjsgs` 等 `PRC_jfzz_3`；`PRC_jie_fang_quan_zhong_guo` 等五个跨线前提全部完成才执行。
+- 陈云未新增该组；`PRC_cpc_new_china` 等战后节点不在本组。21 个新目标均加 `PRC_TS_auto_2/3/4` 锁定和对应筛选器。
+
+### 3.6 土地改革首次取消与顾问效果
+
+- `PRC_TS_auto_5` 的 `PRC_TS.1` 路线事件前加门控：必须已有 `PRC_Engage_deeply_people_lives_complete` 且无 `PRC_minzumaodun`。这等待原版 `PRC_zhuxian.41` 后出现的 5 个民族政策决议（`PRC_Engage_deeply_people_lives` → ... → `PRC_Respect_freedom_belief`，各 7 天）走完，避免绕过“第一次点土改路线会被取消”。
+- 10 个自动链国策的顾问条件奖励统一为强分支：`PRC_wangguanlan_flag`（`PRC_msdztd`、`PRC_pjfptd`、`PRC_whtdzc`、`PRC_jian_zu_jian_xi`）、`PRC_gaogang_flag`（`PRC_gszgyj`、`PRC_xbjxzzc`）、`PRC_pengzhen_flag`（`PRC_lao_dong_yu_zhi_shi`）、`PRC_wangjiaxiang_flag`（`PRC_shzywhjy`）、`PRC_lifuchun_flag`（`PRC_xi_bei_tie_lu_jv`）、`PRC_zhangwentian_flag`（`PRC_pyjsrc`）。在 `completion_reward` 中把该 flag 条件改成 `always = yes`。`PRC_dlswtdrgjy` 的毛泽东领袖条件未改。
 
 ## 四、德国实现摘要
 
@@ -100,7 +120,9 @@ PRC 文件：
 2026-12-19 静态检查通过：
 - 括号平衡：`PRC_TS_effects.txt`、`prc.txt`、`PRC_TS_circle_ideas.txt`、`PRC_TS_core.gfx`；
 - `prc.txt` 共 253 个 focus、ID 唯一、绝对坐标无碰撞；29 个 `PRC_TS_` 核心圈国策；
-- 32 项开启前置在 `PRC_TS_auto_*` / `search_filters` / 自动锁定中均为 0；7 条自动链的 73 个去重目标归属与筛选器/锁定一致；筛选器另外包含 28 个核心圈专属国策和 4 个路线国策（共 105 项）；
+- 32 项开启前置在 `PRC_TS_auto_*` / `search_filters` / 自动锁定中均为 0；7 条自动链的 **107** 个去重目标（109 次调用）归属与筛选器/锁定一致；筛选器另外包含 28 个核心圈专属国策和 4 个路线国策（共 139 项）；
+- 新组 36 项中，`PRC_communist_ideal` 已纳入周恩来链兜底，`PRC_guo_gong_nei_zhan` 由事件完成、不进自动链，其余 34 项均在自动链中；`PRC_TS_war_group_active` 被 21 个战时新步骤引用；
+- 10 个顾问条件已统一为强分支；`PRC_TS.1` 已加原版土改事件门槛；
 - 21 个核心圈精神定义、引用、中英文 key 齐全；30 个核心圈 sprite 均有定义且纹理存在；
 - 中英文 localisation 各 257 个 key（不含文件语言头行），集合一致。
 
@@ -116,5 +138,6 @@ PRC 文件：
 ## 八、变更记录
 
 - **2026-12-19**：把 32 项核心圈开启前置从成员链、筛选器和自动锁定中剥离；整理进度、设计与实现文档。
+- **2026-12-19（追加）**：纳入东方红后续组 14 项与战时组 22 项；保留土改首次取消门槛；10 个顾问分支统一取强效果。
 - **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动阶段国策与核心圈精神；修复整风重试、免除任命、军队路线事件等断点。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。

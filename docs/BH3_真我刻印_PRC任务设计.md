@@ -1,4 +1,4 @@
-# 【真我】刻印：PRC 国家任务设计 v10
+# 【真我】刻印：PRC 国家任务设计 v11
 
 最后更新：2026-12-19
 状态：当前生效设计，代码已同步；待实机验证。进度见 [BH3_真我刻印_进度.md](BH3_真我刻印_进度.md)，实现细节见 [BH3_真我刻印_实现记录.md](BH3_真我刻印_实现记录.md)。
@@ -14,7 +14,8 @@
    - 每个阶段有对应的“核心圈专属国策”；
    - 专属阶段国策每个 70 天由核心圈后台自动完成，并升级该成员的核心圈精神；
    - 专属阶段国策未完成时，该阶段槽位的普通国策自动链不会推进；
-   - 32 项核心圈开启前置只是独立门槛，不属于任何成员链，也不进入成员筛选器。
+   - 32 项核心圈开启前置只是独立门槛，不属于任何成员链，也不进入成员筛选器；
+   - 完成“东方红，太阳升”后与国共内战开始时各开放一组后期国策，均按分支线归给同一成员，继续沿 35 天普通自动链推进（根节点由原版事件自动完成）。
 4. 前三个刻印分别对应三个核心圈阶段的目标国策。
 5. 世界线修正：
    - CHI 速胜 JAP，PRC 在抗日战争中没有存在感；
@@ -63,7 +64,7 @@
 - 阶段图标使用参考 mod 同款：`GFX_PRC_ICF_zhou_1`…`GFX_PRC_ICF_chen_3`（纹理均来自 帝国雄心 3672464695）。
 - 原政治线国策决定槽位：PRC_zyzzjkdhy 2 槽、PRC_mzddld 4 槽、PRC_zheng_feng_yun_dong 7 槽。
 
-## 五、核心圈开启前置（32 项）与成员自动链
+## 五、核心圈开启前置、基础链与两组后期国策
 
 按原政治线从开局到 `PRC_zyzzjkdhy` 的最短路线，开启核心圈共需要 **32 个国策**。这些是**开启门槛，不是成员链内容**：
 
@@ -87,9 +88,9 @@
 
 > 2026-12-19 修正：此前曾把 32 项分给成员并放入自动链；现已从 `PRC_TS_auto_1..7`、`search_filters` 与自动锁定条件中全部移除。阶段 1 本来只有 32 项完成后才解锁，这些条目此前必然已完成，因此移除不改变推进节奏。
 
-### 5.2 各成员自动链（阶段 1/2/3，去重 73 项）
+### 5.2 各成员基础自动链（阶段 1/2/3，去重 72 项）
 
-阶段 1 由“星火”完成解锁，阶段 2 由“经营”完成解锁，阶段 3 由“整风”完成解锁。阶段 1/2/3 由该成员对应的专属阶段国策门控；阶段国策本身 70 天后台自动完成并附带核心圈精神升级（见 §4）。此节只列成员链内的后续国策，**不包含 §5.1 的 32 项开启前置**。
+阶段 1 由“星火”完成解锁，阶段 2 由“经营”完成解锁，阶段 3 由“整风”完成解锁。阶段 1/2/3 由该成员对应的专属阶段国策门控；阶段国策本身 70 天后台自动完成并附带核心圈精神升级（见 §4）。此节只列基础阶段链内的后续国策（72 项），**不包含 §5.1 的 32 项开启前置**；`PRC_ggxmzzyjj` 已归入 §5.3 的东方红组并改由 `PRC_communist_ideal` 门控。
 
 - **ZHOU**
   - 阶段 1：`PRC_mzddld` → `PRC_cpc_shi_wu` → `PRC_gmtyzx` → `PRC_zxqgdz` → `PRC_tzxcgz` → `PRC_dang_ling_dao_yi_qie` → `PRC_mzjzzyz`
@@ -114,7 +115,7 @@
 - **DENG_XIAOPING**
   - 阶段 1：`PRC_new_democratic_economy` → `PRC_sczljtsy` → `PRC_slyzgyjs` → `PRC_jjzdgc`
   - 阶段 2：`PRC_gszgyj` → `PRC_shi_you_kai_cai_jv` → `PRC_xbjxzzc` → `PRC_xi_bei_tie_lu_jv`
-  - 阶段 3：`PRC_gong_ye_xian_dai_hua` → `PRC_wcgyhgz` → `PRC_ggxmzzyjj`
+  - 阶段 3：`PRC_gong_ye_xian_dai_hua` → `PRC_wcgyhgz`（之后等待 §5.3 的 `PRC_communist_ideal`，再进入 `PRC_ggxmzzyjj` → `PRC_beizhanbeihuang`）
 - **CHEN_YUN**
   - 阶段 1：`PRC_fzjswyh` → `PRC_pyjsrc` → `PRC_gong_ye_xian_dai_hua`
   - 阶段 2：`PRC_gfjswyh` → `PRC_jbzzwyh` → `PRC_rmgfjswyh`
@@ -127,6 +128,53 @@
 - 彭德怀线不自动推进 `PRC_chi_jiu_kang_zhan`（与已完成的 `PRC_shi_shi_nan_liao` 互斥）。
 - 刘伯承线阶段 3 完成后触发 `PRC_TS.2`，用弹窗选择装甲突破 / 优势火力 / 血战到底。
 - 刘少奇线的土地、教育路线由 `PRC_TS.1` / `PRC_TS.3` 弹窗选择，路线选定后只走对应分支。
+
+### 5.3 “东方红，太阳升”后续组（14 项）
+
+完成 `PRC_dfh_tys` 后，原版 `PRC_zhuxian.38` 完成根国策 `PRC_communist_ideal`，其下 13 项按原树分支整条线归属：
+
+- **周恩来（8）**：`PRC_communist_ideal`（根；事件兜底）→ `PRC_rmgmzzc` → `PRC_wlsyrez` / `PRC_wlsybypdrez` → `PRC_jgmjxdd` → `PRC_xzzdsl` / `PRC_xqgdjf` → `PRC_mao_ze_dong_si_xiang`
+- **刘少奇（4）**：`PRC_jie_ji_dou_zheng` → `PRC_jun_min_tuan_jie` → `PRC_wlgczyfdzs` → `PRC_li_shu_hua_kai`
+- **邓小平（2）**：`PRC_ggxmzzyjj` → `PRC_beizhanbeihuang`
+
+说明：
+
+- 该组根 `PRC_communist_ideal` 正常由原版事件完成；周恩来链在基础阶段 3（`PRC_dlswtdrgjy`）完成后，若 `PRC_dfh_tys` 已完成而根未完成，会兜底补完成它（防止事件/读档卡死）。
+- 周恩来线把原版互斥的 `PRC_wlsyrez` 与 `PRC_wlsybypdrez` 都作为同一线后续依次完成（参考 380 的自动聚焦顺序；`complete_national_focus` 不受互斥限制）。
+- `PRC_wlgczyfdzs` 需同时具备 `PRC_jie_ji_dou_zheng`（刘少奇）与 `PRC_ggxmzzyjj`（邓小平）；`PRC_li_shu_hua_kai` 需 `PRC_wlgczyfdzs`、`PRC_mao_ze_dong_si_xiang`（周恩来）和 `PRC_wlsyrez` / `PRC_wlsybypdrez` 之一。自动链在这些条件满足前等待。
+- `PRC_ggxmzzyjj` 从邓小平基础阶段 3 的末尾移到该组、由 `PRC_communist_ideal` 门控，之后顺序完成 `PRC_beizhanbeihuang`。
+
+### 5.4 战时组（22 项）
+
+内战开始（`PRC_zhuxian.72`）后，根国策 `PRC_guo_gong_nei_zhan` 自动完成并开放战时组。其下的分支整条线归属：
+
+- **彭德怀（6）**：`PRC_ren_min_zhan_zheng` → `PRC_quan_min_zong_dong_yuan` / `PRC_zhan_shi_pei_ji` → `PRC_kdbyzz` / `PRC_kddfrmwz` / `PRC_dhgjdzz`
+- **刘伯承（7）**：`PRC_cun_ren_shi_di` → `PRC_kong_jian_huan_shi_jian` / `PRC_wljfsy` / `PRC_wgmlxhz` → `PRC_zhan_lue_xiang_chi` → `PRC_ren_min_zhi_qian` / `PRC_ren_min_zi_di_bing`
+- **朱德（8）**：`PRC_zhan_lue_jin_gong` → `PRC_chi_jiu_gong_shi` / `PRC_yi_qie_wei_sheng_li` → `PRC_fqjsgs` / `PRC_tjcspd` / `PRC_xiang_hua_bei_jin_jun` → `PRC_da_guo_chang_jiang_qv` → `PRC_jie_fang_quan_zhong_guo`
+
+说明：
+
+- 根 `PRC_guo_gong_nei_zhan` 由原版事件自动完成，不占成员自动链；其外的 21 项分别接在彭德怀、刘伯承、朱德的基础阶段 3 之后。
+- 所有战时自动链节点都要求 `PRC_TS_war_group_active`（与 CHI 交战且未取得全国胜利）；战争结束后暂停。
+- `PRC_ren_min_zi_di_bing` 等待原版事件设置的 `PRC_jfzz_2`；`PRC_fqjsgs`、`PRC_tjcspd`、`PRC_xiang_hua_bei_jin_jun`、`PRC_da_guo_chang_jiang_qv` 等等待 `PRC_jfzz_3`（由事件 `.95` / `.96` 逐次设置），不提前完成。
+- `PRC_jie_fang_quan_zhong_guo` 在 `PRC_kddfrmwz`、`PRC_dhgjdzz`、`PRC_ren_min_zi_di_bing`、`PRC_ren_min_zhi_qian`、`PRC_da_guo_chang_jiang_qv` 全部完成后才由朱德完成。
+- **陈云本轮不接新组**，原有财政/军工线不变；战后 `PRC_cpc_new_china` 等不属于本组，未纳入自动链。
+
+### 5.5 土地改革首次取消（原版机制，禁止绕过）
+
+- 原版 `PRC_gfzftdggf`（西北人民政府土地改革法）完成后 5 天，`PRC_zhuxian.41` 设置 `PRC_minzumaodun`；`PRC_msdztd`、`PRC_whtdzc`、`PRC_pjfptd` 等土改路线国策的 `available` 随即变为 false，**第一次点上的土改路线会被取消**。
+- 之后需要进入 `PRC_policy_towards_nationalities` 决议分类，依次完成 5 个各 7 天的决议（`PRC_Engage_deeply_people_lives` → `PRC_Establish_grassroots_units` → `PRC_Attracting_disadvantaged_ethnic_groups` → `PRC_divorce_religion_from_government` → `PRC_Respect_freedom_belief`），最后一个决议清除 `PRC_minzumaodun`。
+- 兼容层 `PRC_TS.1` 路线选择事件只在 `PRC_Engage_deeply_people_lives_complete` 已设置且 `PRC_minzumaodun` 已清除后才触发；在此之前刘少奇阶段 2 的土改线自动暂停，不绕过原版事件。
+
+### 5.6 政治顾问效果统一
+
+原版有 10 个自动链国策在 `completion_reward` 里按政治顾问 flag 分成强弱两档。现已统一采用**较强一档**（把奖励内的 flag 条件改为 `always = yes`，不要求对应顾问在任）：
+
+- `PRC_wangguanlan_flag`：`PRC_msdztd`、`PRC_pjfptd`、`PRC_whtdzc`、`PRC_jian_zu_jian_xi` → 采用更多工业槽/工厂的分支（并保留原版的 `PRC_tie_wan_tu_gai` 等）；
+- `PRC_gaogang_flag`：`PRC_gszgyj`、`PRC_xbjxzzc` → 采用更多工厂/更高科技加成、较短 `PRC_gongyejianshe` 时限（60 天）的分支；
+- `PRC_pengzhen_flag` → `PRC_lao_dong_yu_zhi_shi`、`PRC_wangjiaxiang_flag` → `PRC_shzywhjy`、`PRC_lifuchun_flag` → `PRC_xi_bei_tie_lu_jv`、`PRC_zhangwentian_flag` → `PRC_pyjsrc`：统一无条件获得对应精神。
+
+未改动 `PRC_dlswtdrgjy` 的 `has_country_leader = 毛泽东` 条件（领袖能力，不是政治顾问）。
 
 ## 六、五个任务
 
@@ -322,7 +370,7 @@
 已实现：
 - 核心圈图标复用 3800850717 的 PRC_ICF 图标集；核心圈专区按七列排版（见 §4）。
 - 7 个成员筛选器：`FOCUS_FILTER_PRC_ZHOU`、`FOCUS_FILTER_PRC_LIU_BOCHENG`、`FOCUS_FILTER_PRC_ZHU_DE`、`FOCUS_FILTER_PRC_PENG_DEHUAI`、`FOCUS_FILTER_PRC_LIU_SHAOQI`、`FOCUS_FILTER_PRC_DENG_XIAOPING`、`FOCUS_FILTER_PRC_CHEN_YUN`。
-- 7 个成员筛选器当前共覆盖 105 个国策：成员自动链 73 项 + 28 个核心圈专属国策（7 任命 + 21 阶段）+ 4 个路线国策；§5.1 的 32 项开启前置不进入筛选器，也不挂自动锁定。
+- 7 个成员筛选器当前共覆盖 139 个国策：成员自动链 107 项（含两组后期国策）+ 28 个核心圈专属国策（7 任命 + 21 阶段）+ 4 个路线国策；§5.1 的 32 项开启前置不进入筛选器，也不挂自动锁定。
 - 阶段国策与核心圈精神有中英文名称/描述：阶段国策说明写有“阶段解锁后 70 天自动完成”与精神升级。
 
 尚未实现（设计目标，不是当前功能）：
@@ -360,3 +408,4 @@
 5. “远征”完成条件：空军 8 级 + 海军 8 级 + 和平收回台湾 + 参与反法西斯战争。
 6. 三档策反比例：3% / 5% / 8%。
 7. 32 项核心圈开启前置只作开启门槛，不属于任何成员链；成员链从开启后的后续国策开始。
+8. 两组后期国策按原树分支整线归属：东方红后续组交周恩来/刘少奇/邓小平；战时组交彭德怀/刘伯承/朱德。两组共 36 项（东方红 14 + 战时 22）；除战时根由事件完成外，35 项作为自动目标（其中 `PRC_ggxmzzyjj` 原已在旧链，实际净新增 34 项），不做逐块细分。
