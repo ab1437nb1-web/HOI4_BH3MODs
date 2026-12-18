@@ -16,13 +16,11 @@ focus_tree = {
 	focus = {#进驻敦煌
 		text_icon = IAR_focus_SOV
 		id = PRC_jzdh
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		icon = GFX_focus_PRC_jzdh
 		cost = 1
 		x = 3
 		y = 0
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
 			always = no
 		}
 		completion_reward = { }
@@ -31,7 +29,6 @@ focus_tree = {
 	focus = {#敦煌会议
 		text_icon = IAR_focus_SOV
 		id = PRC_dhhy
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		icon = GFX_focus_PRC_dhhy
 		cost = 1
 		x = -3
@@ -39,9 +36,6 @@ focus_tree = {
 		relative_position_id = PRC_jzdh
 		prerequisite = { focus = PRC_jzdh }
 
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
-		}
 		completion_reward = {
 			add_political_power = 100
 			country_event = { id = PRC_zhuxian.18 days = 2 }
@@ -52,15 +46,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_Emergency_Strategy
 		icon = GFX_focus_PRC_Emergency_Strategy
-		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
 		cost = 1
 		x = 1
 		y = 1
 		relative_position_id = PRC_dhhy
 		prerequisite = { focus = PRC_dhhy }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
-		}
 		completion_reward = {
 			add_ideas = PRC_Emergency_Strategy
 			custom_effect_tooltip = tooltip_white_line
@@ -78,15 +68,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_zheng_bian_hong_jun
 		icon = HNN_si_xiang_ying_ling
-		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
 		cost = 1
 		x = -1
 		y = 1
 		relative_position_id = PRC_Emergency_Strategy
 		prerequisite = { focus = PRC_Emergency_Strategy }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
-		}
 		completion_reward = {
 			swap_ideas = {
 				remove_idea = PRC_chaos_red_army_1
@@ -103,15 +89,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_jie_chu_qun_zhong
 		icon = GFX_focus_PRC_welfare
-		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
 		cost = 1
 		x = -1
 		y = 1
 		relative_position_id = PRC_dhhy
 		prerequisite = { focus = PRC_dhhy }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
-		}
 		completion_reward = {
 			add_stability = 0.05
 			nea_PRC_not_has_masses_based = yes
@@ -122,16 +104,12 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_jljcdzz
 		icon = GFX_focus_PRC_ruralcommune
-		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
 		cost = 2
 		x = 3
 		y = 1
 		relative_position_id = PRC_jie_chu_qun_zhong
 		prerequisite = { focus = PRC_jie_chu_qun_zhong }
 		prerequisite = { focus = PRC_Emergency_Strategy }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
-		}
 		completion_reward = {
 			add_political_power = 50
 			swap_ideas = {
@@ -153,15 +131,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_zsgmdw
 		icon = GFX_focus_PRC_zsgmdw
-		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
 		cost = 2
 		x = 0
 		y = 1
 		relative_position_id = PRC_zheng_bian_hong_jun
 		prerequisite = { focus = PRC_zheng_bian_hong_jun }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
-		}
 		completion_reward = {
 			add_stability = 0.05
 			add_war_support = 0.05
@@ -186,15 +160,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_lv_zhou_ken_huang
 		icon = GFX_focus_PRC_rural_region_development_two
-		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
 		cost = 2
 		x = 0
 		y = 3
 		relative_position_id = PRC_jie_chu_qun_zhong
 		prerequisite = { focus = PRC_jie_chu_qun_zhong }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
-		}
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
@@ -226,16 +196,12 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_hui_gui_wen_din
 		icon = GFX_focus_JAP_raise_the_red_flag_high
-		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
 		cost = 1
 		x = 2
 		y = 1
 		relative_position_id = PRC_lv_zhou_ken_huang
 		prerequisite = { focus = PRC_lv_zhou_ken_huang }
 		prerequisite = { focus = PRC_zsgmdw }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
-		}
 		completion_reward = {
 			add_stability = 0.10
 			add_war_support = 0.10
@@ -248,7 +214,6 @@ focus_tree = {
 	focus = {#联络共产国际
 		text_icon = IAR_focus_SOV
 		id = PRC_llgcgj
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		icon = GFX_focus_generic_join_comintern
 		cost = 1
 		x = 3
@@ -256,7 +221,6 @@ focus_tree = {
 		relative_position_id = PRC_jzdh
 		prerequisite = { focus = PRC_jzdh }
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
 			has_completed_focus = PRC_hui_gui_wen_din
 		}
 		completion_reward = {
@@ -268,7 +232,6 @@ focus_tree = {
 	focus = {#请求物资援助
 		text_icon = IAR_focus_SOV
 		id = PRC_qqwzyz
-		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
 		icon = GFX_focus_PRC_qqwzyz
 		cost = 1
 		x = -1
@@ -276,9 +239,6 @@ focus_tree = {
 		relative_position_id = PRC_llgcgj
 		prerequisite = { focus = PRC_llgcgj }
 
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
-		}
 		completion_reward = {
 			add_political_power = -50
 			unlock_decision_category_tooltip = SOV_Support_PRC
@@ -288,7 +248,6 @@ focus_tree = {
 	focus = {#请求军事顾问
 		text_icon = IAR_focus_SOV
 		id = PRC_qqjsgw
-		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
 		icon = GFX_focus_SOV_modern_tactics #GFX_focus_PRC_qqjsgw
 		cost = 1
 		x = 1
@@ -296,9 +255,6 @@ focus_tree = {
 		relative_position_id = PRC_llgcgj
 		prerequisite = { focus = PRC_llgcgj }
 
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
-		}
 		completion_reward = {
 			add_political_power = -50
 			add_ideas = PRC_su_lian_gu_wen
@@ -316,7 +272,6 @@ focus_tree = {
 	focus = {#设立转运站
 		text_icon = IAR_focus_SOV
 		id = PRC_she_li_zhuan_yun_zhan
-		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
 		icon = GFX_focus_SOV_the_road_of_life
 		cost = 2
 		x = -1
@@ -324,9 +279,6 @@ focus_tree = {
 		relative_position_id = PRC_qqwzyz
 		prerequisite = { focus = PRC_qqwzyz }
 
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
-		}
 		completion_reward = {
 			756 = {
 				add_building_construction = {
@@ -344,7 +296,6 @@ focus_tree = {
 	focus = {#清剿土匪
 		text_icon = IAR_focus_SOV
 		id = PRC_qing_jiao_tu_fei
-		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
 		icon = ETS_zhi_mian_shi_bai
 		cost = 2
 		x = 1
@@ -352,9 +303,6 @@ focus_tree = {
 		relative_position_id = PRC_she_li_zhuan_yun_zhan
 		prerequisite = { focus = PRC_she_li_zhuan_yun_zhan }
 
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
-		}
 		completion_reward = {
 			add_manpower = -200
 			remove_ideas = PRC_xi_bei_fei_huan
@@ -365,16 +313,12 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_ggjczq
 		icon = GFX_focus_PRC_focus_joint_military_exercises
-		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
 		cost = 2
 		x = -2
 		y = 1
 		relative_position_id = PRC_qing_jiao_tu_fei
 		prerequisite = { focus = PRC_jljcdzz }
 		prerequisite = { focus = PRC_qing_jiao_tu_fei }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_5 } } always = no }
-		}
 		completion_reward = {
 			add_political_power = 50
 			add_stability = 0.05
@@ -389,7 +333,6 @@ focus_tree = {
 	focus = {#干部培训
 		text_icon = IAR_focus_SOV
 		id = PRC_gan_bu_pei_xun
-		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
 		icon = GFX_focus_PRC_gan_bu_pei_xun
 		cost = 2
 		x = 0
@@ -398,9 +341,6 @@ focus_tree = {
 		prerequisite = { focus = PRC_qqwzyz }
 		prerequisite = { focus = PRC_qqjsgw }
 
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
-		}
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_gan_bu_pei_xun
@@ -416,15 +356,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_wu_qi_huan_zhuang
 		icon = GFX_focus_PRC_wu_qi_huan_zhuang
-		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
 		cost = 2
 		x = 1
 		y = 1
 		relative_position_id = PRC_qqjsgw
 		prerequisite = { focus = PRC_qqjsgw }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_7 } } always = no }
-		}
 		completion_reward = {
 			set_technology = { basic_train = 1 }
 			set_technology = { tech_trucks = 1 }
@@ -452,15 +388,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_cjzhjg
 		icon = GFX_focus_PRC_cjzhjg
-		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
 		cost = 2
 		x = 1
 		y = 3
 		relative_position_id = PRC_llgcgj
 		prerequisite = { focus = PRC_wu_qi_huan_zhuang }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_3 } } always = no }
-		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_PRA_red_army_tt
 			add_to_variable = {
@@ -492,7 +424,6 @@ focus_tree = {
 	focus = {#长期援助协定
 		text_icon = IAR_focus_SOV
 		id = PRC_cqyzxd
-		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
 		icon = GFX_focus_generic_soviet_politics
 		cost = 3
 		x = -1
@@ -502,9 +433,6 @@ focus_tree = {
 		prerequisite = { focus = PRC_qing_jiao_tu_fei }
 		prerequisite = { focus = PRC_cjzhjg }
 
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_6 } } always = no }
-		}
 		completion_reward = {
 			add_offsite_building = {
 				type = industrial_complex
@@ -518,16 +446,12 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_xie_tong_bing_jin
 		icon = GFX_focus_chi_mission_to_the_soviet_union
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		cost = 1
 		x = -1
 		y = 1
 		relative_position_id = PRC_cqyzxd
 		prerequisite = { focus = PRC_ggjczq }
 		prerequisite = { focus = PRC_cqyzxd }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
-		}
 		completion_reward = {
 			add_ideas = PRC_wan_zhong_yi_xin
 			SOV = {
@@ -549,16 +473,12 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_xhrzrj
 		icon = GFX_focus_CHL_union_of_hispanic_republics
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		cost = 3
 		x = -2
 		y = 1
 		relative_position_id = PRC_xie_tong_bing_jin
 		prerequisite = { focus = PRC_xie_tong_bing_jin }
 		prerequisite = { focus = PRC_hui_gui_wen_din }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
-		}
 		completion_reward = {
 			add_political_power = 75
 			add_stability = 0.05
@@ -572,7 +492,6 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_cpc_six_conference
 		icon = GFX_focus_PRC_jljcdzz
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		cost = 0
 		x = 38
 		y = 0
@@ -581,7 +500,6 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
 			always = no
 		}
 		completion_reward = {
@@ -593,15 +511,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_zyzzjkdhy
 		icon = GFX_focus_PRC_zyzzjkdhy
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		cost = 2
 		x = 0
 		y = 1
 		relative_position_id = PRC_cpc_six_conference
 		prerequisite = { focus = PRC_cpc_six_conference }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
-		}
 		completion_reward = {
 			country_event = PRC_zhuxian.24
 		}
@@ -1040,7 +954,6 @@ focus_tree = {
 	focus = {#重振红军
 		text_icon = IAR_focus_SOV
 		id = PRC_chong_zhen_hong_jun
-		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
 		icon = GFX_focus_PRC_chong_zhen_hong_jun
 		cost = 3
 		x = 15
@@ -1049,7 +962,6 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
 			has_completed_focus = PRC_xhrzrj
 		}
 		relative_position_id = PRC_jzdh
@@ -1334,7 +1246,6 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_xxzh_kyly
 		icon = GFX_focus_PRC_xxzh_kyly
-		search_filters = { FOCUS_FILTER_PRC_ZHOU }
 		cost = 3
 		x = 11
 		y = 0
@@ -1342,7 +1253,6 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_1 } } always = no }
 			has_completed_focus = PRC_xhrzrj
 		}
 		relative_position_id = PRC_jzdh
@@ -1551,16 +1461,12 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_zhu_dong_chu_ji
 		icon = GFX_focus_PRC_zhu_dong_chu_ji
-		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
 		cost = 1
 		x = 0
 		y = 3
 		relative_position_id = PRC_xxzh_kyly
 		prerequisite = { focus = PRC_kdsqgjd }
 		prerequisite = { focus = PRC_xxzh_kyly }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
-		}
 		completion_reward = {
 			add_timed_idea = {
 				idea = PRC_zhu_dong_chu_ji
@@ -1572,7 +1478,6 @@ focus_tree = {
 	focus = {#全面抗战
 		text_icon = IAR_focus_CHI_PRC
 		id = PRC_quan_mian_kang_zhan
-		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
 		icon = GFX_focus_chi_subdue_the_sentinels
 		cost = 0
 		x = 0
@@ -1582,7 +1487,6 @@ focus_tree = {
 			has_completed_focus = PRC_xhrzrj
 		}
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
 			always = no
 		}
 		completion_reward = {
@@ -1647,7 +1551,6 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_shi_shi_nan_liao
 		icon = GFX_focus_CHI_LAR_Seeking_countermeasures
-		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
 		cost = 0
 		x = 1
 		y = 1
@@ -1655,7 +1558,6 @@ focus_tree = {
 		prerequisite = { focus = PRC_quan_mian_kang_zhan }
 		mutually_exclusive = { focus = PRC_chi_jiu_kang_zhan }
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
 			always = no
 		}
 		completion_reward = {
@@ -1668,15 +1570,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_jie_fang_xi_bei
 		icon = GFX_goal_PRC_attack_ma_clique
-		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
 		cost = 3
 		x = -3
 		y = 1
 		relative_position_id = PRC_zhu_dong_chu_ji
 		prerequisite = { focus = PRC_zhu_dong_chu_ji }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
-		}
 		completion_reward = {
 			declare_war_on = {
 				target = XSM
@@ -1738,14 +1636,12 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_xi_bei_de_sheng_li
 		icon = GFX_focus_PRC_clxbgfzf
-		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
 		cost = 0.2
 		x = 0
 		y = 2
 		relative_position_id = PRC_jie_fang_xi_bei
 		prerequisite = { focus = PRC_jie_fang_xi_bei }
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
 			NOT = { country_exists = XSM }
 		}
 		completion_reward = {
@@ -1770,15 +1666,11 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_kdsqgjd
 		icon = GFX_focus_prc_Roundabout_Tactics
-		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
 		cost = 2
 		x = 0
 		y = 2
 		relative_position_id = PRC_chong_zhen_hong_jun
 		prerequisite = { focus = PRC_chong_zhen_hong_jun }
-		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_2 } } always = no }
-		}
 		completion_reward = {
 			add_command_power = 50
 			add_ideas = PRC_fazhanfangzhen
@@ -2136,7 +2028,6 @@ focus_tree = {
 		text_icon = IAR_focus_SOV
 		id = PRC_clxbgfzf
 		icon = GFX_focus_PRC_guofangzhengfu
-		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
 		cost = 1
 		x = 0
 		y = 1
@@ -2146,7 +2037,6 @@ focus_tree = {
 			has_completed_focus = PRC_shi_shi_nan_liao
 		}
 		available = {
-			if = { limit = { OR = { has_country_flag = PRC_TS_auto_4 } } always = no }
 			has_completed_focus = PRC_xi_bei_de_sheng_li
 		}
 		completion_reward = {

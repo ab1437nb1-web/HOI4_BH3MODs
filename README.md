@@ -20,3 +20,8 @@
 |---|---|
 | mod 版本 | 2.0 |
 | 适配游戏版本 | 1.19.* |
+
+## 【真我】刻印（BH3_TrueSelf）
+
+- 进度看板：[docs/BH3_真我刻印_进度.md](docs/BH3_真我刻印_进度.md)
+- 兼容层说明：[compat/BH3_TrueSelf/README.md](compat/BH3_TrueSelf/README.md)

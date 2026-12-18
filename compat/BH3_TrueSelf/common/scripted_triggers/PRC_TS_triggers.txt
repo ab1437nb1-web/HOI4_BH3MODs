@@ -7,7 +7,7 @@ PRC_TS_has_slots = {
 	check_variable = { PRC_TS_slots > 0 }
 }
 
-# 根据标注截图确定的核心圈开启最少前置（不含最终目标的 31 个国策）
+# 核心圈开启门槛（不含最终目标 PRC_zyzzjkdhy 的 31 个国策；只作门槛，不属于成员链、筛选器或自动锁定）
 PRC_TS_core_circle_prereqs = {
 	has_completed_focus = PRC_jzdh
 	has_completed_focus = PRC_dhhy
