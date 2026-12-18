@@ -635,7 +635,7 @@ PRC_TS_daily = {
 			add_to_variable = { PRC_TS_hold_days = 1 }
 		}
 		else = { set_variable = { PRC_TS_hold_days = 0 } }
-		if = { limit = { check_variable = { PRC_TS_hold_days > 89 } PRC_TS_finish_4 = yes } }
+		if = { limit = { check_variable = { PRC_TS_hold_days > 89 } } PRC_TS_finish_4 = yes }
 		else_if = { limit = { CHI = { has_capitulated = yes } } PRC_TS_finish_4 = yes }
 	}
 	if = { limit = {
@@ -701,6 +701,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_zhou_stage_1
 			NOT = { has_completed_focus = PRC_TS_circle_zhou_stage_2 }
+			PRC_TS_stage1_norm_done_1 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_1 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_1 < 1 } }
@@ -711,6 +712,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_zhou_stage_2
 			NOT = { has_completed_focus = PRC_TS_circle_zhou_stage_3 }
+			PRC_TS_stage2_norm_done_1 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_1 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_1 < 1 } }
@@ -733,6 +735,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_liu_bocheng_stage_1
 			NOT = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_2 }
+			PRC_TS_stage1_norm_done_2 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_2 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_2 < 1 } }
@@ -743,6 +746,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_liu_bocheng_stage_2
 			NOT = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_3 }
+			PRC_TS_stage2_norm_done_2 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_2 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_2 < 1 } }
@@ -765,6 +769,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_zhu_de_stage_1
 			NOT = { has_completed_focus = PRC_TS_circle_zhu_de_stage_2 }
+			PRC_TS_stage1_norm_done_3 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_3 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_3 < 1 } }
@@ -775,6 +780,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_zhu_de_stage_2
 			NOT = { has_completed_focus = PRC_TS_circle_zhu_de_stage_3 }
+			PRC_TS_stage2_norm_done_3 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_3 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_3 < 1 } }
@@ -797,6 +803,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_peng_dehuai_stage_1
 			NOT = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_2 }
+			PRC_TS_stage1_norm_done_4 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_4 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_4 < 1 } }
@@ -807,6 +814,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_peng_dehuai_stage_2
 			NOT = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_3 }
+			PRC_TS_stage2_norm_done_4 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_4 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_4 < 1 } }
@@ -829,6 +837,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_1
 			NOT = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2 }
+			PRC_TS_stage1_norm_done_5 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_5 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_5 < 1 } }
@@ -839,6 +848,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2
 			NOT = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_3 }
+			PRC_TS_stage2_norm_done_5 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_5 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_5 < 1 } }
@@ -861,6 +871,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_1
 			NOT = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_2 }
+			PRC_TS_stage1_norm_done_6 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_6 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_6 < 1 } }
@@ -871,6 +882,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_2
 			NOT = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_3 }
+			PRC_TS_stage2_norm_done_6 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_6 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_6 < 1 } }
@@ -893,6 +905,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_chen_yun_stage_1
 			NOT = { has_completed_focus = PRC_TS_circle_chen_yun_stage_2 }
+			PRC_TS_stage1_norm_done_7 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_7 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_7 < 1 } }
@@ -903,6 +916,7 @@ PRC_TS_daily = {
 		else_if = { limit = {
 			has_completed_focus = PRC_TS_circle_chen_yun_stage_2
 			NOT = { has_completed_focus = PRC_TS_circle_chen_yun_stage_3 }
+			PRC_TS_stage2_norm_done_7 = yes
 		}
 			subtract_from_variable = { PRC_TS_stage_timer_7 = 1 }
 			if = { limit = { check_variable = { PRC_TS_stage_timer_7 < 1 } }

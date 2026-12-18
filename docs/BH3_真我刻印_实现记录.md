@@ -49,9 +49,11 @@
 - 新增根国策 `PRC_TS_circle_root`，位置 `(58,8)`，`available = { always = no }`，由 daily 自动完成。
 - 7 名成员的任命国策以根国策为前置；七列 x=52/54/56/58/60/62/64，依次为周恩来、刘伯承、朱德、彭德怀、刘少奇、邓小平、陈云；y=10 任命，y=11/12/13 第 1/2/3 个专属国策。
 - 21 个专属国策 `cost=10`、`available = { always = no }`，按成员特色命名：
-  - 由 `PRC_TS_stage_timer_1..7` 在 daily 中独立倒数 70 天，到期 `complete_national_focus`；
-  - 任命后直接启动第 1 个专属国策计时；第 1 个完成后自动进入第 2 个，第 2 个完成后进入第 3 个；**不再要求 `PRC_TS_stage_unlocked_*`（已移除），阶段进度与任务完成解绑**；
+  - `PRC_TS_stage_timer_1..7` 在 daily 中倒数 70 天，但**只有上一阶段普通链全部完成后才开始递减**：`PRC_TS_stage1_norm_done_1..7` 门控第 2 个专属，`PRC_TS_stage2_norm_done_1..7` 门控第 3 个专属。
+  - 严格串行：任命 → 70 天 → 第 1 个专属 → **第 1 段普通链全部完成** → 70 天 → 第 2 个专属 → **第 2 段普通链全部完成** → 70 天 → 第 3 个专属。**不再要求 `PRC_TS_stage_unlocked_*`（已移除），阶段进度与任务完成解绑**；
   - 任命时重置 70 天计时；任免/旧存档兜底在 `PRC_TS_init`、`PRC_TS_do_assign_*`、`PRC_TS_do_remove_*` 和 daily 顶部。
+  - **每日钩子必须用 tag 专用 action**：`on_daily` 在 HOI4 中对每个国家各执行一次，旧写法在其内部 `every_country` 过滤 PRC 导致 `PRC_TS_daily` 每天被调用“国家数”次、35/70 天计数瞬间耗尽。本版改为 `on_daily_PRC` / `on_daily_GER`（以及 `on_monthly_GER`），每日只调用一次。
+  - 顺带修复日志中的错误：`PRC_TS_finish_4 = yes` 曾写在 `limit` 块内（Invalid trigger）；5 处作战决议误用了 `political_power >`，已改为 `has_political_power >`。
 - 专属国策完成后：给对应成员升级核心圈精神，并把 `PRC_TS_timer_<N>` 重置为 35 天。
   - 精神定义：`common/ideas/PRC_TS_circle_ideas.txt`，`BH3_TS_PRC_circle_<成员>_1..3` 共 21 个；第 1 个 `add_ideas`，第 2/3 个用 `swap_ideas` 换代。
   - 第 3 个专属国策额外 `add_ideas = BH3_TS_PRC_legacy_<成员>`（7 个专长精神），只提供特色加成，不再解锁国策链。
@@ -132,12 +134,13 @@ PRC 文件：
 - 21 个核心圈精神 + 7 个专长精神定义、引用、中英文 key 齐全；30 个核心圈 sprite 均有定义且纹理存在；
 - 中英文 localisation 各 283 个 key（不含文件语言头行；第四轮新增 12 个 westward 决议 key），集合一致；新增决议 5 个、分类 1 个的 key 均存在。
 - 第四轮：移除 13 项周政治线和 `PRC_chi_jiu_kang_zhan` 的过滤/锁定；79 个漏项中 73 个新增过滤（79 项内余下 4 个手动根 + 2 个不可达子节点；另 `PRC_chi_jiu_kang_zhan` 原已筛选、一并移除），其中 64 个新增自动目标；5 个门控决议存在且只引用合法 focus。
+- 第五轮：`on_actions/BH3_TS_on_actions.txt` 已改为 `on_daily_PRC` / `on_daily_GER` / `on_monthly_GER`（无裸 `on_daily`，否则每国各执行一次会导致 35/70 天计时被耗尽）；`PRC_TS_stage1_norm_done_1..7` / `PRC_TS_stage2_norm_done_1..7` 各 7 个定义、各 7 个引用；阶段 2/3 计时分支已挂对应 `..._norm_done_N = yes`；`PRC_TS_finish_4` 已从 `limit` 内移出；`PRC_TS_challenges.txt` 5 处 `political_power >` 已改 `has_political_power >`；括号平衡、自动目标 160/162 与筛选器 200 复算一致。
 
 尚未进行游戏内实机验证；实机清单见进度看板。
 
 ## 七、已知限制与未实现项
 
-- 德国：on_daily 检查最多延迟一天；同盟路线“美国退出战争”的实现依赖和平会议/战争结果；特殊航母甲板需改装旧航母或新建；其余 6 国任务未实现；
+- 德国：每日检查最多延迟一天；同盟路线“美国退出战争”的实现依赖和平会议/战争结果；特殊航母甲板需改装旧航母或新建；其余 6 国任务未实现；
 - PRC：独立 `PRC_TS_defection` 分类、核心圈 inlay/倒计时 UI、海空建筑前置、远征军派遣校验尚未实现；
 - 自动链使用 `complete_national_focus` 绕过前置/可用性；部分链外前置依赖旧设计假设，需实机确认；
 - 兼容覆盖文件锁定 帝国雄心 1.7.3，原 mod 更新后需重新同步。
@@ -148,5 +151,6 @@ PRC 文件：
 - **2026-12-19（追加）**：纳入东方红后续组 14 项与战时组 22 项；保留土改首次取消门槛；10 个顾问分支统一取强效果。
 - **2026-12-19（第三轮）**：前三个任务奖励统一为核心圈槽位；任务 2/3 改名为“整风”/“经营”，任务 2 完成整风运动，任务 3 需 250 民用工厂、四年重工业计划及 400 军用工厂；三段式自动链并为两段，第 3 专属国策改为成员特色专长；工业链补入 `PRC_pqslgcs` / `PRC_pxjsgr` 并以四年计划完成门控 `PRC_wcgyhgz`。
 - **2026-12-19（第四轮）**：补齐 32 前置外 79 个漏项中的 73 个；周恩来 13 项政治线释放给玩家、改接情报/外交/扩张；新 `PRC_TS_westward_group` 五决议门控；`PRC_xdhrmgmjd` 改为三路线任一完成（原版 OR）；未选路线不补齐；自动目标 160、筛选器并集 200。
+- **2026-12-19（第五轮）**：修复 `on_daily` 每国执行导致计时加速；改为 `on_daily_PRC` / `on_daily_GER` / `on_monthly_GER`；阶段顺序严格串行为 1 专属→1 普通→2 专属→2 普通→3 专属；修复 `PRC_TS_finish_4`、5 处 `political_power` 日志报错。
 - **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动专属国策（当时为三阶段）与核心圈精神；修复免除任命、军队路线事件等断点（整风重试已在第三轮移除）。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。

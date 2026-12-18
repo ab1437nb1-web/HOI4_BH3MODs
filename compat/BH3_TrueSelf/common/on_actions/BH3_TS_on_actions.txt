@@ -14,45 +14,24 @@ on_actions = {
 		}
 	}
 
-	on_daily = {
+	# on_daily 会为每个国家各执行一次；必须使用 on_daily_<TAG>，否则 PRC_TS_daily 每天会被调用约“国家数量”次，35/70 天计时会被瞬间耗尽。
+	on_daily_GER = {
 		effect = {
-			every_country = {
-				limit = {
-					OR = {
-						tag = GER
-						tag = PRC
-					}
-					NOT = { has_country_flag = BH3_TS_active }
-				}
-				if = { limit = { tag = GER } BH3_TS_init = yes }
-				if = { limit = { tag = PRC } PRC_TS_init = yes }
-			}
-			every_country = {
-				limit = {
-					tag = GER
-					has_country_flag = BH3_TS_active
-				}
-				BH3_TS_daily = yes
-			}
-			every_country = {
-				limit = {
-					tag = PRC
-					has_country_flag = BH3_TS_active
-				}
-				PRC_TS_daily = yes
-			}
+			if = { limit = { NOT = { has_country_flag = BH3_TS_active } } BH3_TS_init = yes }
+			if = { limit = { has_country_flag = BH3_TS_active } BH3_TS_daily = yes }
 		}
 	}
 
-	on_monthly = {
+	on_daily_PRC = {
 		effect = {
-			every_country = {
-				limit = {
-					tag = GER
-					has_country_flag = BH3_TS_active
-				}
-				BH3_TS_monthly = yes
-			}
+			if = { limit = { NOT = { has_country_flag = BH3_TS_active } } PRC_TS_init = yes }
+			if = { limit = { has_country_flag = BH3_TS_active } PRC_TS_daily = yes }
+		}
+	}
+
+	on_monthly_GER = {
+		effect = {
+			if = { limit = { has_country_flag = BH3_TS_active } BH3_TS_monthly = yes }
 		}
 	}
 }

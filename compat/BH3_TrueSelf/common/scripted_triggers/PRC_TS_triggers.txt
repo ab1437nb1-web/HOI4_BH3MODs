@@ -68,3 +68,198 @@ PRC_TS_war_group_active = {
 	has_war_with = CHI
 	NOT = { has_country_flag = IAR_China_cpc_win }
 }
+
+# 阶段顺序门控（2026-12-19 修正）：
+# 1阶段专属 → 1阶段普通全部完成 → 2阶段专属 → 2阶段普通全部完成 → 3阶段专属。
+# 这些 trigger 只检查“该阶段普通链是否已完成”，不改变自动链。
+
+PRC_TS_stage1_norm_done_1 = {
+	has_completed_focus = PRC_gjzzbwj
+	has_completed_focus = PRC_zhong_yang_she_hui_bu
+	has_completed_focus = PRC_zhong_yang_qing_bao_bu
+	has_completed_focus = PRC_zytbgzwyh
+	has_completed_focus = PRC_xbrmzfaqzb
+}
+
+PRC_TS_stage1_norm_done_2 = {
+	has_completed_focus = PRC_zjbdll
+	has_completed_focus = PRC_yqsljg
+}
+
+PRC_TS_stage1_norm_done_3 = {
+	has_completed_focus = PRC_zgzygmjswyh
+	has_completed_focus = PRC_fybtgmdzll
+	has_completed_focus = PRC_xxxdhzyjdll
+}
+
+PRC_TS_stage1_norm_done_4 = {
+	has_completed_focus = PRC_yjzsll
+	has_completed_focus = PRC_fyyjct
+}
+
+PRC_TS_stage1_norm_done_5 = {
+	has_completed_focus = PRC_ge_ming_xin_pian_zhang
+	has_completed_focus = PRC_rmdshzy
+	has_completed_focus = PRC_gfzftdggf
+}
+
+PRC_TS_stage1_norm_done_6 = {
+	has_completed_focus = PRC_new_democratic_economy
+	has_completed_focus = PRC_sczljtsy
+	has_completed_focus = PRC_slyzgyjs
+	has_completed_focus = PRC_jjzdgc
+}
+
+PRC_TS_stage1_norm_done_7 = {
+	has_completed_focus = PRC_fzjswyh
+	has_completed_focus = PRC_pyjsrc
+	has_completed_focus = PRC_gong_ye_xian_dai_hua
+}
+
+PRC_TS_stage2_norm_done_1 = {
+	has_completed_focus = PRC_communist_ideal
+	has_completed_focus = PRC_rmgmzzc
+	has_completed_focus = PRC_wlsyrez
+	has_completed_focus = PRC_wlsybypdrez
+	has_completed_focus = PRC_jgmjxdd
+	has_completed_focus = PRC_xzzdsl
+	has_completed_focus = PRC_xqgdjf
+	has_completed_focus = PRC_mao_ze_dong_si_xiang
+	has_completed_focus = PRC_da_mo_feng_sha
+	has_completed_focus = PRC_cqsyxmly
+	has_completed_focus = PRC_xzyscgm
+	has_completed_focus = PRC_zmgmtm
+	has_completed_focus = PRC_yqmskdb
+	has_completed_focus = PRC_rmzflb
+	has_completed_focus = PRC_hui_gui_zhong_yang
+	has_completed_focus = PRC_fang_yan_shi_jie
+	has_completed_focus = PRC_ytzbjzz
+	has_completed_focus = PRC_sjrmdffxsdz
+}
+
+PRC_TS_stage2_norm_done_2 = {
+	has_completed_focus = PRC_yrsstkjs
+	has_completed_focus = PRC_ybxdzz
+	has_completed_focus = PRC_zjzjbd
+	has_completed_focus = PRC_ji_xie_hua_gai_zhuang
+	has_completed_focus = PRC_zztkscyf
+	has_completed_focus = PRC_cun_ren_shi_di
+	has_completed_focus = PRC_kong_jian_huan_shi_jian
+	has_completed_focus = PRC_wljfsy
+	has_completed_focus = PRC_wgmlxhz
+	has_completed_focus = PRC_zhan_lue_xiang_chi
+	has_completed_focus = PRC_ren_min_zhi_qian
+	has_completed_focus = PRC_ren_min_zi_di_bing
+}
+
+PRC_TS_stage2_norm_done_3 = {
+	has_completed_focus = PRC_gfzfrmgmjswyh
+	has_completed_focus = PRC_ye_zhan_jun
+	has_completed_focus = PRC_ybxdzz
+	has_completed_focus = PRC_xdhbbbd
+	has_completed_focus = PRC_xdhpbbd
+	has_completed_focus = PRC_cpc_army_pbxx
+	has_completed_focus = PRC_huo_pao_xian_dai_hua
+	has_completed_focus = PRC_wssszzs
+	has_completed_focus = PRC_hchbbjs
+	has_completed_focus = PRC_xdhrmgmjd
+	has_completed_focus = PRC_zhan_lue_jin_gong
+	has_completed_focus = PRC_chi_jiu_gong_shi
+	has_completed_focus = PRC_yi_qie_wei_sheng_li
+	has_completed_focus = PRC_fqjsgs
+	has_completed_focus = PRC_tjcspd
+	has_completed_focus = PRC_xiang_hua_bei_jin_jun
+	has_completed_focus = PRC_da_guo_chang_jiang_qv
+	has_completed_focus = PRC_jie_fang_quan_zhong_guo
+	has_completed_focus = PRC_fzssbq
+	has_completed_focus = PRC_kdsszbyz
+	has_completed_focus = PRC_tszzscyf
+	has_completed_focus = PRC_sdjlbxzy
+	has_completed_focus = PRC_kdhjxcd
+	has_completed_focus = PRC_jszzwy
+	has_completed_focus = PRC_dyxfmfzy
+	has_completed_focus = PRC_zgrmjszzdx
+	has_completed_focus = PRC_jun_shi_gong_ye_jv
+	has_completed_focus = PRC_xi_bei_bing_gong_chang
+	has_completed_focus = PRC_zggnhjjsxy
+	has_completed_focus = PRC_ren_min_wu_zhuang_bu
+}
+
+PRC_TS_stage2_norm_done_4 = {
+	has_completed_focus = PRC_zhan_shu_chuan_cha
+	has_completed_focus = PRC_san_san_zhi_zhan_shu
+	has_completed_focus = PRC_gcslzfz
+	has_completed_focus = PRC_yun_dong_zhan
+	has_completed_focus = PRC_you_di_shen_ru
+	has_completed_focus = PRC_fang_yu_tai_shi
+	has_completed_focus = PRC_dyrmqz
+	has_completed_focus = PRC_rmzzdwydh
+	has_completed_focus = PRC_ren_min_zhan_zheng
+	has_completed_focus = PRC_quan_min_zong_dong_yuan
+	has_completed_focus = PRC_zhan_shi_pei_ji
+	has_completed_focus = PRC_kdbyzz
+	has_completed_focus = PRC_kddfrmwz
+	has_completed_focus = PRC_dhgjdzz
+	has_completed_focus = PRC_jjfwjjy
+	has_completed_focus = PRC_ghzsll
+	has_completed_focus = PRC_lyjcwl
+}
+
+PRC_TS_stage2_norm_done_5 = {
+	has_completed_focus = PRC_jflkdz
+	OR = { has_completed_focus = PRC_lao_dong_yu_zhi_shi has_completed_focus = PRC_shzywhjy }
+	has_completed_focus = PRC_jie_ji_dou_zheng
+	has_completed_focus = PRC_jun_min_tuan_jie
+	has_completed_focus = PRC_wlgczyfdzs
+	has_completed_focus = PRC_li_shu_hua_kai
+	has_completed_focus = PRC_fa_dong_qun_zhong
+	has_completed_focus = PRC_chdfxb
+	has_completed_focus = PRC_fu_chi_zi_geng_nong
+	has_completed_focus = PRC_chuang_ban_ren_min_bao
+	has_completed_focus = PRC_shzyhqx
+	has_completed_focus = PRC_xsdzgrm
+	has_completed_focus = PRC_gfzfxbrmzf
+	has_completed_focus = PRC_xmjjbx
+	has_completed_focus = PRC_sxjcmz
+	has_completed_focus = PRC_lao_dong_zui_guang_rong
+	has_completed_focus = PRC_scfjlx
+	has_completed_focus = PRC_xbgnlmzgh
+	has_completed_focus = PRC_ren_min_dai_biao_hui
+	has_completed_focus = PRC_rmmzzz
+	has_completed_focus = PRC_wlgmhdwl
+	has_completed_focus = PRC_ywzledz
+	has_completed_focus = PRC_gngmdxfd
+	has_completed_focus = PRC_yxdzgrm
+}
+
+PRC_TS_stage2_norm_done_6 = {
+	has_completed_focus = PRC_pqslgcs
+	has_completed_focus = PRC_pxjsgr
+	has_completed_focus = PRC_gszgyj
+	has_completed_focus = PRC_shi_you_kai_cai_jv
+	has_completed_focus = PRC_xbjxzzc
+	has_completed_focus = PRC_xi_bei_tie_lu_jv
+	has_completed_focus = PRC_gong_ye_xian_dai_hua
+	has_completed_focus = PRC_wcgyhgz
+	has_completed_focus = PRC_ggxmzzyjj
+	has_completed_focus = PRC_beizhanbeihuang
+	has_completed_focus = PRC_gong_si_he_ying
+	has_completed_focus = PRC_da_sheng_chan_yun_dong
+	has_completed_focus = PRC_jlnyhzs
+	has_completed_focus = PRC_jlgsyhzs
+	has_completed_focus = PRC_gzswayh
+	has_completed_focus = PRC_jsjjyx
+	has_completed_focus = PRC_kuo_jian_fa_dian_chang
+	has_completed_focus = PRC_yjzzjs
+	has_completed_focus = PRC_jszzgy
+}
+
+PRC_TS_stage2_norm_done_7 = {
+	has_completed_focus = PRC_gfjswyh
+	has_completed_focus = PRC_jbzzwyh
+	has_completed_focus = PRC_rmgfjswyh
+	has_completed_focus = PRC_zykcwyh
+	has_completed_focus = PRC_zyjgzj
+	has_completed_focus = PRC_xbbqgyjt
+	has_completed_focus = PRC_xbdytkzzc
+}
