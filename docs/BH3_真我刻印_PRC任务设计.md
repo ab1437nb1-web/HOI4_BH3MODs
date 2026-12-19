@@ -371,18 +371,21 @@
    - 8 个阶段，每阶段 35 天；
    - 获得海军国家精神：组织、攻击、防御、屏卫、登陆、护航等；
    - 需要海岸州、船坞、海军基地条件（设计目标；当前尚未接入建筑前置）。
-3. 海空军专属制造商、军种顾问与总司令（第十二轮）
-   - 空军、海军各 2 个制造商、2 个军种顾问（`air_chief`/`navy_chief`）、2 个总司令（`high_command`，带 air/navy `ledger`）；由对应建设计划阶段解锁，可在军官团中任命。
+3. 海空军专属制造商（MIO 设计团队）、军种顾问与总司令（第十二轮修订）
+   - 空军、海军各 2 个制造商、2 个军种顾问（`air_chief`/`navy_chief`）、2 个总司令（`high_command`，带 air/navy `ledger`）；由对应建设计划阶段解锁。
+   - 4 个制造商为 **新增 MIO 设计团队**（不再使用旧式 `designer = yes` idea）：用 `include` 采用与原版德国/美国截图同型的 `IAR_*` trait 树（含初始特质、装备加成、生产线加成和可研究的特质树），并仅 `allowed = { tag = PRC }`、`available = { PRC = { has_country_flag = <阶段解锁> } }`；不修改也不解锁原 PRC 的沈阳/哈尔滨/大连等原版 MIO。
 
 | 阶段 | 空军奖励 | 海军奖励 |
 |---|---|---|
-| 1 | 制造商「人民航空工业局」（`light_aircraft_manufacturer_3`） | 制造商「人民海军江南造船所」（`battlefleet_designer`） |
+| 1 | MIO「人民航空工业局」：高机动战斗机/舰载战斗机（`IAR_plane_2_organiztion`，北美航空同型） | MIO「人民海军江南造船所」：主力舰/航母（`IAR_capital_2_organiztion`，纽波特纽斯同型） |
 | 2 | 军种顾问「王弼」（`air_chief_reform_2`） | 军种顾问「张爱萍」（`navy_chief_maneuver_2`） |
 | 3 | 总司令「徐深吉」（`air_air_superiority_2`） | 总司令「邓兆祥」（`navy_amphibious_assault_2`） |
-| 4 | 制造商「东北航空制造厂」（`CAS_manufacturer`） | 制造商「人民海军大连造船厂」（`raiding_fleet_naval_manufacturer`） |
+| 4 | MIO「东北航空制造厂」：近距支援/海航轰炸（`IAR_cas_1_organiztion`，容克斯同型） | MIO「人民海军大连造船厂」：屏卫舰（`IAR_screen_2_organiztion`，诺福克同型） |
 | 5 | 军种顾问「刘善本」（`air_chief_safety_2`） | 军种顾问「林遵」（`navy_chief_decisive_battle_2`） |
 | 6 | 总司令「聂凤智」（`air_close_air_support_2`） | 总司令「方强」（`navy_fleet_logistics_2`） |
 | 7–8 | 只有空军精神升级 | 只有海军精神升级 |
+
+> 第十二轮修订：原 `common/ideas/PRC_TS_air_navy_designers.txt` 中 4 个 legacy designer idea 已删除，改由 `common/military_industrial_organization/organizations/PRC_TS_air_navy_organizations.txt` 的 4 个 MIO 提供；数值直接继承 2026-12 重做后的 `IAR_*` 模板（不是原版旧 designer 数值）。对应参考截图：北美航空（`IAR_plane_2`）、容克斯（`IAR_cas_1`）、纽波特纽斯（`IAR_capital_2`）、诺福克（`IAR_screen_2`）。
 
 4. 和平收回台湾（原版）
    - 复用原版 `PRC_Claiming_against_Japan_taiwan` → `PRC_zhuxian.69/70`；不再新建决议；
@@ -454,7 +457,7 @@
 - `common/on_actions/BH3_TS_on_actions.txt`
 - `events/PRC_TS_events.txt`
 - `common/ideas/PRC_TS_blessings.txt`、`common/ideas/PRC_TS_circle_ideas.txt`（21 个核心圈成员精神 + 7 个第 3 专属国策专长精神）
-- `common/ideas/PRC_TS_air_navy_designers.txt`（4 个专属制造商）
+- `common/military_industrial_organization/organizations/PRC_TS_air_navy_organizations.txt`（4 个专属 MIO 设计团队）
 - `common/characters/PRC_TS_air_navy_characters.txt`（8 个专属军种顾问/总司令）
 - `common/technologies/PRC_TS_naval_super.txt`
 - `common/units/equipment/modules/PRC_TS_super_ships.txt`
