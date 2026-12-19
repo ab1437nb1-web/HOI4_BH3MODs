@@ -1,6 +1,6 @@
-# 【真我】刻印：PRC 国家任务设计 v17
+# 【真我】刻印：PRC 国家任务设计 v18
 
-最后更新：2026-12-19（第四轮：补全链覆盖、周恩来改接情报/外交/扩张、西部战略决议门控；第五轮：修复 on_daily 计时加速，阶段改为严格串行；第六轮：专属国策点击/倒计时提示、shine 高亮、整风去日期限制；第七轮：普通国策也显示剩余天数与 shine；第八轮：土改路线事件在条件满足时立即触发并补路线门控）
+最后更新：2026-12-19（第四轮：补全链覆盖、周恩来改接情报/外交/扩张、西部战略决议门控；第五轮：修复 on_daily 计时加速，阶段改为严格串行；第六轮：专属国策点击/倒计时提示、shine 高亮、整风去日期限制；第七轮：普通国策也显示剩余天数与 shine；第八轮：土改路线事件在条件满足时立即触发并补路线门控；第九轮：三个路线事件统一为条件满足次日触发，事件完成后立即推进下一项普通国策）
 状态：当前生效设计，代码已同步；待实机验证。进度见 [BH3_真我刻印_进度.md](BH3_真我刻印_进度.md)，实现细节见 [BH3_真我刻印_实现记录.md](BH3_真我刻印_实现记录.md)。
 命名规范：任务统一为“XX”的挑战；祝福统一为“XX”的祝福
 
@@ -17,7 +17,8 @@
    - 32 项核心圈开启前置只是独立门槛，不属于任何成员链，也不进入成员筛选器；
    - 完成“东方红，太阳升”后与国共内战开始时各开放一组后期国策，均按分支线归给同一成员，继续沿 35 天普通自动链推进（根节点由原版事件自动完成）。
 4. 前三个任务与专属国策阶段进度相互独立：任务只增加槽位，阶段进度按已任命成员自身的顺序推进。
-5. 世界线修正：
+5. **事件类进度不占 35 天普通国策回合**：`PRC_TS.1`（土地路线）/ `PRC_TS.3`（教育路线）/ `PRC_TS.2`（军队路线）由 daily 的 `PRC_TS_try_route_events` 独立检查；条件满足当天只挂 `*_event_pending`，**第二天**（下一次 daily）仍满足才触发。事件选项完成选线后，立即调用对应 `PRC_TS_auto_i` 完成下一项普通国策，并把该成员计时重置为 35 天，再恢复 35 天/项。
+6. 世界线修正：
    - CHI 速胜 JAP，PRC 在抗日战争中没有存在感；
    - JAP 外交转向同盟一方；
    - PRC 内战结束后，除台湾外，被同盟方占领的领土会在二战胜利结算时和平交还；
@@ -190,7 +191,8 @@
 - 原版 `PRC_gfzftdggf`（西北人民政府土地改革法）完成后 5 天，`PRC_zhuxian.41` 设置 `PRC_minzumaodun`；`PRC_msdztd`、`PRC_whtdzc`、`PRC_pjfptd` 等土改路线国策的 `available` 随即变为 false，**第一次点上的土改路线会被取消**。
 - 之后需要进入 `PRC_policy_towards_nationalities` 决议分类，依次完成 5 个各 7 天的决议（`PRC_Engage_deeply_people_lives` → `PRC_Establish_grassroots_units` → `PRC_Attracting_disadvantaged_ethnic_groups` → `PRC_divorce_religion_from_government` → `PRC_Respect_freedom_belief`），最后一个决议清除 `PRC_minzumaodun`。
 - 兼容层 `PRC_TS.1` 路线选择事件只在 `PRC_Engage_deeply_people_lives_complete` 已设置且 `PRC_minzumaodun` 已清除后才触发；在此之前刘少奇第 2 段的土改线自动暂停，不绕过原版事件。
-- **立即触发**：daily 末尾的 `PRC_TS_try_land_event` 在 `PRC_TS_circle_liu_shaoqi_stage_2` 已完成、成员仍被任命且上述民族问题条件满足时，立即设置 `PRC_TS_land_event_fired` 并触发 `PRC_TS.1`；不再等下一轮 35 天普通链计时。`PRC_TS_auto_5` 内原事件分支保留作兜底。
+- **事件类进度统一（第九轮）**：三个路线事件都不再由 `PRC_TS_auto_*` 的 35 天计时触发。daily 末尾 `PRC_TS_try_route_events` 检查三个 `PRC_TS_event_*_ready` 条件：满足当天设 `PRC_TS_*_event_pending`；次日仍满足才清 pending、设 `PRC_TS_*_event_fired` 并触发对应事件（条件失效则清 pending）。`PRC_TS_auto_*` 中原来的自动事件分支已改为等待分支，防止提前触发或掉进后续路线。
+- **事件完成即推进**：`PRC_TS.1`/`.3`/`.2` 每个选项在设置路线并完成该路线首个国策后，立即调用对应 `PRC_TS_auto_5`/`PRC_TS_auto_3` 完成下一项普通国策，并把 `PRC_TS_timer_5`/`PRC_TS_timer_3` 重置为 35 天；随后刷新 `PRC_TS_normal_target_i` 与普通 shine。
 - **防绕过**：`PRC_kzsmyd` 与 `PRC_jflkdz` 两个公共后续节点在 `PRC_TS_auto_5` 和 `PRC_TS_find_normal_target_5` 中都加了“已选土地路线（revolution 或 moderate）flag”门控；事件已弹但玩家尚未选线时不会提前完成这两个国策，选线后正常继续。
 
 ### 5.6 政治顾问效果统一

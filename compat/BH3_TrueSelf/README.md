@@ -41,7 +41,7 @@ PRC 5 个任务（2026-12-19 第四轮 + 第五/六轮修正；七列排版 + 70
 - `PRC_pqslgcs`、`PRC_pxjsgr` 仍在邓小平第 2 段；`PRC_wcgyhgz` 等待 `PRC_four_year_plan_completed`；`PRC_ggxmzzyjj` 等待 `PRC_wcgyhgz` 后才继续；
 - 东方红后续组（完成 `PRC_dfh_tys` 后，14 项）：周恩来（8，含根）+ 刘少奇（4）+ 邓小平（2），按原树分支整线负责；
 - 战时组（内战开始后，22 项）：彭德怀（6，人民战争线）+ 刘伯承（7，存人失地/战略相持线）+ 朱德（8，战略进攻 + 解放全中国），按分支整线负责；根由事件自动完成；
-- 土地改革首次取消保留：`PRC_zhuxian.41` 设置 `PRC_minzumaodun` 后，须完成原版 5 个民族政策决议清除它，才触发 `PRC_TS.1` 土地路线选择；现在第 2 专属国策完成且民族问题解决后由 `PRC_TS_try_land_event` **立即**弹事件（不再等下一轮 35 天计时）；未选路线前不会自动完成 `PRC_kzsmyd` / `PRC_jflkdz`；
+- 土地改革首次取消保留：`PRC_zhuxian.41` 设置 `PRC_minzumaodun` 后，须完成原版 5 个民族政策决议清除它，才触发 `PRC_TS.1` 土地路线选择；第 2 专属国策完成且民族问题解决后，由 `PRC_TS_try_route_events` 挂起、**次日**弹 `PRC_TS.1`（不占 35 天普通回合）；未选路线前不会自动完成 `PRC_kzsmyd` / `PRC_jflkdz`；
 - 10 个受政治顾问影响的自动链国策统一取较强分支（`completion_reward` 中改为 `always = yes`）；
 - 专属国策为 70 天后台自动完成（cost=10，不能手动点）：任命后启动第 1 个计时；**上一段普通链全部完成后，下一个专属才开始 70 天计时**；每完成一个升级该成员核心圈精神（BH3_TS_PRC_circle_<成员>_1..3）并重置 35 天普通链计时器；第 3 个额外给予 BH3_TS_PRC_legacy_<成员> 专长；
 - 玩家通过核心圈专属国策任命成员；
@@ -51,6 +51,7 @@ PRC 5 个任务（2026-12-19 第四轮 + 第五/六轮修正；七列排版 + 70
 - 自动完成普通国策固定 35 天/项；
 - 专属国策未完成时，对应阶段的自动链暂停。
 - **点击/悬停提示**：专属国策的 `available` 用 `custom_override_tooltip` 显示“未任命 / 未轮到 / 等待上一段普通链 / 倒计时 / 已完成”；倒计时显示剩余天数（`[?PRC_TS_stage_timer_<N>]`，如“剩余 63/70 天”）与阶段效果。当前倒计时的专属国策用 `activate_shine_on_focus` 高亮，由 `PRC_TS_update_shine` 每日维护。
+- **事件类进度统一次日触发**：`PRC_TS.1`（土地）/`PRC_TS.3`（教育）/`PRC_TS.2`（军队）三个路线事件由 daily 的 `PRC_TS_try_route_events` 检查；条件满足当天只挂 pending，次日触发；不占 35 天普通国策计时。事件选项完成选线后立即调用对应 `PRC_TS_auto_i` 完成下一项普通国策，并重置该成员 35 天计时。
 - **普通国策也显示当前进度**：每日 `PRC_TS_find_normal_target_1..7` 只读预选该成员下一项会完成的普通国策（写入 `PRC_TS_normal_target_i`，不触发事件/flag）；该目标的 `available` 显示 `剩余 X/35 天`，并由 `PRC_TS_update_normal_shine` 只高亮当前目标。真正完成仍由 `PRC_TS_auto_i` 的 35 天计时执行。
 - **整风去日期限制**：已移除 `PRC_sjlymdl`（1937.8.1）、`PRC_lcjgmdz`（1938.6.1）、`PRC_gzwmdxx`（1939.9.1）、`PRC_zdddzf`（1940.1.1）四个 `date >` 门槛；满足国策前置后可立即推进整风线。
 

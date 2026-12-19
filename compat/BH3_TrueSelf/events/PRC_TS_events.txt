@@ -13,6 +13,10 @@ country_event = {
 		ai_chance = { base = 70 }
 		set_country_flag = PRC_TS_route_land_revolution
 		complete_national_focus = PRC_msdztd
+		PRC_TS_auto_5 = yes
+		set_variable = { PRC_TS_timer_5 = 35 }
+		PRC_TS_find_normal_target_5 = yes
+		PRC_TS_update_normal_shine = yes
 		custom_effect_tooltip = PRC_TS_land_revolution_tt
 	}
 
@@ -21,6 +25,10 @@ country_event = {
 		ai_chance = { base = 30 }
 		set_country_flag = PRC_TS_route_land_moderate
 		complete_national_focus = PRC_whtdzc
+		PRC_TS_auto_5 = yes
+		set_variable = { PRC_TS_timer_5 = 35 }
+		PRC_TS_find_normal_target_5 = yes
+		PRC_TS_update_normal_shine = yes
 		custom_effect_tooltip = PRC_TS_land_moderate_tt
 	}
 }
@@ -38,6 +46,10 @@ country_event = {
 		ai_chance = { base = 50 }
 		set_country_flag = PRC_TS_route_army_armor
 		complete_national_focus = PRC_zhuang_jia_tu_po
+		PRC_TS_auto_3 = yes
+		set_variable = { PRC_TS_timer_3 = 35 }
+		PRC_TS_find_normal_target_3 = yes
+		PRC_TS_update_normal_shine = yes
 		custom_effect_tooltip = PRC_TS_army_armor_tt
 	}
 
@@ -50,6 +62,10 @@ country_event = {
 		if = { limit = { NOT = { has_completed_focus = PRC_cpc_army_pbxx } } complete_national_focus = PRC_cpc_army_pbxx }
 		if = { limit = { NOT = { has_completed_focus = PRC_huo_pao_xian_dai_hua } } complete_national_focus = PRC_huo_pao_xian_dai_hua }
 		complete_national_focus = PRC_you_shi_huo_li
+		PRC_TS_auto_3 = yes
+		set_variable = { PRC_TS_timer_3 = 35 }
+		PRC_TS_find_normal_target_3 = yes
+		PRC_TS_update_normal_shine = yes
 		custom_effect_tooltip = PRC_TS_army_firepower_tt
 	}
 
@@ -61,6 +77,10 @@ country_event = {
 		if = { limit = { NOT = { has_completed_focus = PRC_wssszzs } } complete_national_focus = PRC_wssszzs }
 		if = { limit = { NOT = { has_completed_focus = PRC_hchbbjs } } complete_national_focus = PRC_hchbbjs }
 		complete_national_focus = PRC_xue_zhan_dao_di
+		PRC_TS_auto_3 = yes
+		set_variable = { PRC_TS_timer_3 = 35 }
+		PRC_TS_find_normal_target_3 = yes
+		PRC_TS_update_normal_shine = yes
 		custom_effect_tooltip = PRC_TS_army_infantry_tt
 	}
 }
@@ -78,6 +98,10 @@ country_event = {
 		ai_chance = { base = 50 }
 		set_country_flag = PRC_TS_route_edu_mass
 		complete_national_focus = PRC_zxqzjy
+		PRC_TS_auto_5 = yes
+		set_variable = { PRC_TS_timer_5 = 35 }
+		PRC_TS_find_normal_target_5 = yes
+		PRC_TS_update_normal_shine = yes
 		custom_effect_tooltip = PRC_TS_edu_mass_tt
 	}
 
@@ -86,6 +110,10 @@ country_event = {
 		ai_chance = { base = 50 }
 		set_country_flag = PRC_TS_route_edu_regular
 		complete_national_focus = PRC_yi_wu_jiao_yu
+		PRC_TS_auto_5 = yes
+		set_variable = { PRC_TS_timer_5 = 35 }
+		PRC_TS_find_normal_target_5 = yes
+		PRC_TS_update_normal_shine = yes
 		custom_effect_tooltip = PRC_TS_edu_regular_tt
 	}
 }

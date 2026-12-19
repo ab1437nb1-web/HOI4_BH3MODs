@@ -263,3 +263,40 @@ PRC_TS_stage2_norm_done_7 = {
 	has_completed_focus = PRC_xbbqgyjt
 	has_completed_focus = PRC_xbdytkzzc
 }
+
+# 事件类进度就绪条件（供 PRC_TS_try_route_events 使用）：当天满足则挂起，次日触发。
+PRC_TS_event_land_ready = {
+	check_variable = { PRC_TS_member_assigned_5 = 1 }
+	has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2
+	has_country_flag = PRC_Engage_deeply_people_lives_complete
+	NOT = { has_country_flag = PRC_minzumaodun }
+	NOT = { has_country_flag = PRC_TS_route_land_revolution }
+	NOT = { has_country_flag = PRC_TS_route_land_moderate }
+	NOT = { has_country_flag = PRC_TS_land_event_fired }
+}
+
+PRC_TS_event_edu_ready = {
+	check_variable = { PRC_TS_member_assigned_5 = 1 }
+	has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2
+	has_country_flag = PRC_TS_land_event_fired
+	has_completed_focus = PRC_kzsmyd
+	has_completed_focus = PRC_jflkdz
+	OR = { has_completed_focus = PRC_pjfptd has_completed_focus = PRC_jian_zu_jian_xi }
+	NOT = { has_country_flag = PRC_TS_route_edu_mass }
+	NOT = { has_country_flag = PRC_TS_route_edu_regular }
+	NOT = { has_country_flag = PRC_TS_edu_event_fired }
+}
+
+PRC_TS_event_army_ready = {
+	check_variable = { PRC_TS_member_assigned_3 = 1 }
+	has_completed_focus = PRC_TS_circle_zhu_de_stage_2
+	NOT = { has_country_flag = PRC_TS_army_event_fired }
+	has_completed_focus = PRC_ji_xie_hua_gai_zhuang
+	has_completed_focus = PRC_zztkscyf
+	has_completed_focus = PRC_xdhbbbd
+	has_completed_focus = PRC_xdhpbbd
+	has_completed_focus = PRC_cpc_army_pbxx
+	has_completed_focus = PRC_huo_pao_xian_dai_hua
+	has_completed_focus = PRC_wssszzs
+	has_completed_focus = PRC_hchbbjs
+}

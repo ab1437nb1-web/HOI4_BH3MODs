@@ -69,7 +69,9 @@
 - 三路线最终国策的全部前置共 8 项：`PRC_ji_xie_hua_gai_zhuang`、`PRC_zztkscyf`（装甲），`PRC_xdhbbbd` → `PRC_wssszzs`、`PRC_hchbbjs`（步兵），`PRC_xdhpbbd` → `PRC_cpc_army_pbxx`、`PRC_huo_pao_xian_dai_hua`（炮兵）。刘伯承链完成装甲两项后等待；朱德链在 stage2 先补炮兵/步兵四项，八项齐备后才触发 `PRC_TS.2`（不再在刘伯承第 2 段末尾提前弹事件）。选线只完成所选路线，另两条互斥路线不补齐；三条路线仍保留 `search_filters` 与 `PRC_TS_auto_2` 自动锁定。`PRC_xdhrmgmjd` 按原版单个 prerequisite 块的 OR 语义在选线后由朱德链立即完成（先于战时组）；未选路线不触发。
 - 刘少奇土地路线 `PRC_TS.1`、教育路线 `PRC_TS.3`；
 - 任务 2“整风”：`PRC_TS_task_2` 在完成“星火”后可见、须玩家先点击启动；`PRC_TS_daily` 在 `PRC_TS_active_task = 2` 且 `has_completed_focus = PRC_zheng_feng_yun_dong` 时结束任务。第四轮起，`PRC_mzddld`→`PRC_dlswtdrgjy` 的 13 个右上政治线国策已从周恩来自动链释放、改回玩家手动，`PRC_TS_auto_1` 内旧 `PRC_TS_active_task = 2` 日期门控已删除；原 1940/1941.6.1 时间门槛、`PRC_TS_fail_3` 与 90 天重试仍保持移除。**另已移除整风路径上 4 个原版日期门控**：`PRC_sjlymdl` 1937.8.1、`PRC_lcjgmdz` 1938.6.1、`PRC_gzwmdxx` 1939.9.1、`PRC_zdddzf` 1940.1.1；现在满足国策前置即可推进该线。
-- **土改路线事件立即触发（第八轮）**：`PRC_TS_try_land_event` 在 daily 末尾检查，条件为：成员 5 已任命、`PRC_TS_circle_liu_shaoqi_stage_2` 已完成、`PRC_Engage_deeply_people_lives_complete` 已设置、`PRC_minzumaodun` 已清除、land 路线/事件 flag 均未设置。命中即 `set_country_flag = PRC_TS_land_event_fired` 并 `country_event = PRC_TS.1`，不再等 35 天普通链计时（旧路径在 stage2 完成时重置 `PRC_TS_timer_5=35`，最多多等一轮）。同时 `PRC_kzsmyd` / `PRC_jflkdz` 的 `PRC_TS_auto_5` 与 finder 副本均加“已选 land 路线 flag”门控，防止事件已弹但未选线时提前完成或把 kzsmyd 当作当前目标。
+- **事件类进度统一为次日触发（第九轮；取代第八轮土改专用的 `PRC_TS_try_land_event`）**：daily 末尾 `PRC_TS_try_route_events` 检查三个脚本化触发器 `PRC_TS_event_land_ready` / `PRC_TS_event_edu_ready` / `PRC_TS_event_army_ready`。条件满足当天只设 `PRC_TS_{land,edu,army}_event_pending`；下一次 daily 仍满足才清 pending、设对应 `_event_fired` 并触发 `PRC_TS.1/.3/.2`（条件失效则清 pending）。`PRC_TS_auto_3`/`auto_5` 内原先直接 `set_country_flag`+`country_event` 的事件分支已改为空等待分支（land：`NOT land_event_fired` 等；edu：`NOT route_edu_*`；army：八项齐全且无路线最终 focus 完成），35 天计时不再触发事件。
+- **事件完成后立即推进下一项**：`PRC_TS.1`/`.3`/`.2` 的 7 个选项在设置路线 flag 并完成该路线首个国策后，立即调用 `PRC_TS_auto_5`（`.1/.3`）或 `PRC_TS_auto_3`（`.2`）再完成下一项普通国策，并把该成员 `PRC_TS_timer_*` 重置为 35 天；随后调用对应 `PRC_TS_find_normal_target_*` 与 `PRC_TS_update_normal_shine` 刷新当前目标提示。
+- **路线门控**：`PRC_kzsmyd` / `PRC_jflkdz`（auto5 + finder5 各 2 条）仍要求 land 路线 flag；`PRC_TS_auto_3` / finder3 的“八项齐全”分支改为等待“尚未完成任一 army 路线最终 focus”，防止未选线时推进 `PRC_xdhrmgmjd` 或战时组。
 - 任务 3“经营”：`PRC_TS_task_3` 的 `available` 要 `num_of_civilian_factories > 249`；`PRC_TS_daily` 在 `PRC_TS_active_task = 3`、`PRC_four_year_plan_completed` 且 `num_of_military_factories > 400` 时结束任务。
 - `PRC_zyzzjkdhy` / `PRC_zheng_feng_yun_dong` 仍分别作为任务 1 / 2 的完成目标；原任务 2 的 `PRC_mzddld` 不再作为任务目标。
 - 工业链：`PRC_pqslgcs`、`PRC_pxjsgr` 纳入邓小平自动链（并加筛选/锁定）；`PRC_wcgyhgz` 自动完成要求 `PRC_four_year_plan_completed`；`PRC_ggxmzzyjj` 与 `PRC_beizhanbeihuang` 等待 `PRC_wcgyhgz`，避免提前完成触发原版四年计划的 `cancel_trigger`。原版四年计划第 3 阶段还需陈云第 2 段的 `PRC_gfjswyh`，第 4 阶段需 `PRC_xbjxzzc`、`PRC_gong_ye_xian_dai_hua`；自动推进“经营”需邓小平、陈云均被任命。
@@ -141,7 +143,8 @@ PRC 文件：
 - 第五轮：`on_actions/BH3_TS_on_actions.txt` 已改为 `on_daily_PRC` / `on_daily_GER` / `on_monthly_GER`（无裸 `on_daily`，否则每国各执行一次会导致 35/70 天计时被耗尽）；`PRC_TS_stage1_norm_done_1..7` / `PRC_TS_stage2_norm_done_1..7` 各 7 个定义、各 7 个引用；阶段 2/3 计时分支已挂对应 `..._norm_done_N = yes`；`PRC_TS_finish_4` 已从 `limit` 内移出；`PRC_TS_challenges.txt` 5 处 `political_power >` 已改 `has_political_power >`；括号平衡、自动目标 160/162 与筛选器 200 复算一致。
 - 第六轮：21 个专属国策的 `available` 改为动态 `custom_override_tooltip`（7 个中英 key，倒计时用 `[?PRC_TS_stage_timer_N]`）；`PRC_TS_update_shine` 只在当前倒计时专属国策上 `activate_shine_on_focus`。移除 `PRC_sjlymdl`/`PRC_lcjgmdz`/`PRC_gzwmdxx`/`PRC_zdddzf` 的 4 条 `date >` 限制；`prc.txt` 中不再存在 `date > 19xx`；中英 key 各 290、集合一致。
 - 第七轮：`PRC_TS_find_normal_target_1..7` 定义/调用各 7、`PRC_TS_update_normal_shine` 每日调用；160 个自动目标均已包入普通国策倒计时 `available` 分支，共 162 条（2 个共享节点各 2 条）；`PRC_TS_normal_countdown_tt` 中英齐全；finders 的 `set_variable` 共 169（162 个目标赋值 + 7 个清零）且不含事件/flag 副作用；中英 key 各 291。
-- 第八轮：`PRC_TS_try_land_event` 定义 1/调用 1；`PRC_kzsmyd`/`PRC_jflkdz` 的 4 条分支（auto5 + finder5）已含 `PRC_TS_route_land_revolution` 或 `PRC_TS_route_land_moderate` 门控；存档验证 `PRC_TS_timer_5=1700`（剩 17 天）、`PRC_TS_stage_timer_5=7000`、stage2 已完成、`PRC_Engage...complete=1`、`PRC_minzumaodun=0`、`land_event_fired=0`，证明旧逻辑需等 stage2 完成后的 35 天计时；改后 daily 即可触发。
+- 第八轮（存档确认）：`PRC_TS_timer_5=1700`（剩 17 天）、`PRC_TS_stage_timer_5=7000`、stage2 已完成、`PRC_Engage...complete=1`、`PRC_minzumaodun=0`、`land_event_fired=0`，证明旧逻辑需等 stage2 完成后的 35 天计时。
+- 第九轮：`PRC_TS_try_route_events` 定义/调用各 1；`PRC_TS_event_{land,edu,army}_ready` 各 1 定义 2 引用；effect 文件中只余 `PRC_TS_try_route_events` 的 3 条 `country_event`（auto 链中的触发已移除）；`events/PRC_TS_events.txt` 7 个选项均有 `PRC_TS_auto_* = yes`、`PRC_TS_timer_* = 35`、finder 与 shine 刷新各 1 次；三个 `*_event_pending` 均有挂起/次日触发/清 pending 路径；括号平衡，自动目标 160 / 筛选器 200 / key 291 不变。
 
 尚未进行游戏内实机验证；实机清单见进度看板。
 
@@ -161,6 +164,7 @@ PRC 文件：
 - **2026-12-19（第五轮）**：修复 `on_daily` 每国执行导致计时加速；改为 `on_daily_PRC` / `on_daily_GER` / `on_monthly_GER`；阶段顺序严格串行为 1 专属→1 普通→2 专属→2 普通→3 专属；修复 `PRC_TS_finish_4`、5 处 `political_power` 日志报错。
 - **2026-12-19（第六轮）**：仿超级苏联给 21 个专属国策加入点击/悬停状态与剩余天数提示，并给当前倒计时专属国策加 shine 高亮；移除整风路径 4 个原版日期门槛，整风可提前推进。
 - **2026-12-19（第七轮）**：同样给正在进行的普通国策加剩余天数提示与 shine：新增只读的 `PRC_TS_find_normal_target_1..7` 预选当前目标，160 个自动目标 `available` 显示 `剩余 X/35 天`；`PRC_TS_update_normal_shine` 维护普通国策高亮。
-- **2026-12-19（第八轮）**：修复刘少奇土改事件延迟触发：`PRC_TS_try_land_event` 在 stage2 完成且民族问题解决后 daily 立即弹 `PRC_TS.1`；并给 `PRC_kzsmyd`/`PRC_jflkdz` 补土地路线 flag 门控。
+- **2026-12-19（第八轮）**：修复刘少奇土改事件延迟触发；并给 `PRC_kzsmyd`/`PRC_jflkdz` 补土地路线 flag 门控。
+- **2026-12-19（第九轮）**：三个路线事件统一次日触发（daily `PRC_TS_try_route_events` + pending flag），35 天计时不再限制事件；事件选项完成后立即自动推进下一项普通国策并重置 35 天计时、刷新目标与 shine。
 - **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动专属国策（当时为三阶段）与核心圈精神；修复免除任命、军队路线事件等断点（整风重试已在第三轮移除）。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。
