@@ -49,6 +49,9 @@ PRC_TS_start_3 = {
 }
 
 PRC_TS_start_4 = {
+	if = { limit = { check_variable = { PRC_TS_done_3 = 0 } PRC_TS_jingying_complete_ready = yes }
+		PRC_TS_grant_task3_reward = yes
+	}
 	set_variable = { PRC_TS_active_task = 4 }
 	set_variable = { PRC_TS_hold_days = 0 }
 	set_country_flag = PRC_TS_defense_phase
@@ -73,10 +76,16 @@ PRC_TS_finish_2 = {
 	set_variable = { PRC_TS_done_2 = 1 }
 	add_ideas = BH3_TS_PRC_zhengfeng_blessing
 }
+PRC_TS_grant_task3_reward = {
+	if = { limit = { check_variable = { PRC_TS_done_3 = 0 } }
+		set_variable = { PRC_TS_done_3 = 1 }
+		add_ideas = BH3_TS_PRC_jingying_blessing
+		set_variable = { PRC_TS_slots = 7 }
+	}
+}
 PRC_TS_finish_3 = {
 	set_variable = { PRC_TS_active_task = 0 }
-	set_variable = { PRC_TS_done_3 = 1 }
-	add_ideas = BH3_TS_PRC_jingying_blessing
+	PRC_TS_grant_task3_reward = yes
 }
 PRC_TS_finish_4 = {
 	set_variable = { PRC_TS_active_task = 0 }
@@ -84,6 +93,16 @@ PRC_TS_finish_4 = {
 	set_country_flag = PRC_TS_defection_unlocked
 	clr_country_flag = PRC_TS_defense_phase
 	add_ideas = BH3_TS_PRC_juezhan_blessing
+}
+# 90天内击溃 CHI 的速胜完成：不发已无用的策反解锁，改发 180 天政治点/稳定度加成。
+PRC_TS_finish_4_fast = {
+	set_variable = { PRC_TS_active_task = 0 }
+	set_variable = { PRC_TS_done_4 = 1 }
+	clr_country_flag = PRC_TS_defense_phase
+	add_timed_idea = {
+		idea = BH3_TS_PRC_juezhan_victory_blessing
+		days = 180
+	}
 }
 PRC_TS_finish_5 = {
 	set_variable = { PRC_TS_active_task = 0 }
@@ -602,16 +621,8 @@ PRC_TS_daily = {
 		if = { limit = { has_completed_focus = PRC_zheng_feng_yun_dong } PRC_TS_finish_2 = yes }
 	}
 	# 任务 3“经营”：完成原版四年重工业计划，或军用工厂 > 400。
-	if = { limit = { check_variable = { PRC_TS_active_task = 3 } }
-		if = {
-			limit = {
-				OR = {
-					has_country_flag = PRC_four_year_plan_completed
-					num_of_military_factories > 400
-				}
-			}
-			PRC_TS_finish_3 = yes
-		}
+	if = { limit = { check_variable = { PRC_TS_active_task = 3 } PRC_TS_jingying_complete_ready = yes }
+		PRC_TS_finish_3 = yes
 	}
 	# 任务 3“经营”若仍在进行，让位于开战触发的“决战”；done_3 保持 0，可战后重开。
 	if = { limit = {
@@ -626,13 +637,15 @@ PRC_TS_daily = {
 	}
 		PRC_TS_start_4 = yes
 	}
+	# 决战已开始（含手动启动/旧存档 active_task=4），若经营满足完成条件，补发其完成奖励。
+	if = { limit = { check_variable = { PRC_TS_active_task = 4 } check_variable = { PRC_TS_done_3 = 0 } PRC_TS_jingying_complete_ready = yes } PRC_TS_grant_task3_reward = yes }
 	if = { limit = { check_variable = { PRC_TS_active_task = 4 } }
 		if = { limit = { PRC_TS_holds_3_key_states = yes }
 			add_to_variable = { PRC_TS_hold_days = 1 }
 		}
 		else = { set_variable = { PRC_TS_hold_days = 0 } }
 		if = { limit = { check_variable = { PRC_TS_hold_days > 89 } } PRC_TS_finish_4 = yes }
-		else_if = { limit = { CHI = { has_capitulated = yes } } PRC_TS_finish_4 = yes }
+		else_if = { limit = { PRC_TS_civil_war_won = yes } PRC_TS_finish_4_fast = yes }
 	}
 	if = { limit = {
 		OR = {

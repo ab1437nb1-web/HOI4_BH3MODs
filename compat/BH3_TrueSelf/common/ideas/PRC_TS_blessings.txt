@@ -25,6 +25,17 @@ ideas = {
 			removal_cost = -1
 			modifier = { custom_modifier_tooltip = BH3_TS_PRC_juezhan_blessing_tt }
 		}
+		# 决战速胜（90天内击败 CHI）奖励：限时政治点与稳定度加成，由 add_timed_idea days=180 发放
+		BH3_TS_PRC_juezhan_victory_blessing = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.20
+				stability_factor = 0.10
+				custom_modifier_tooltip = BH3_TS_PRC_juezhan_victory_blessing_tt
+			}
+		}
 		BH3_TS_PRC_yuanzheng_blessing = {
 			picture = generic_war_preparation
 			allowed = { always = no }

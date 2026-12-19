@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-代码已落地，2026-12-19 第十轮静态校验通过；**尚未完成游戏内实机验证**。当前没有已知的阻断性代码问题，下一步以实机回归为主。
+代码已落地，2026-12-19 第十一轮静态校验通过；**尚未完成游戏内实机验证**。当前没有已知的阻断性代码问题，下一步以实机回归为主。
 
 | 模块 | 实现 | 验证 | 备注 |
 |---|---|---|---|
@@ -100,6 +100,13 @@
 3. **新增 `PRC_TS_task_4` 任务决议**：整风完成后可见；`date > 1941.6.1`、`has_war_with = CHI` 且 `OR = { PRC_TS_idle; PRC_TS_active_task = 3 }` 时可用，点击调用 `PRC_TS_start_4`。daily 的自动启动与抢占经营逻辑保留，手动入口是兜底。
 4. 中英 key 各 **293**（+2：`PRC_TS_task_4` / `_desc`）；自动目标 160 / 筛选器 200 不变。
 
+## 2026-12-19 第十一轮：决战补发经营奖励；速胜完成与限时政治点/稳定度奖励
+
+1. **补发经营奖励**：`PRC_TS_start_4` 开头与 daily 的 `active_task = 4` 分支都会检查 `done_3 = 0` 且 `PRC_TS_jingying_complete_ready`（四年计划完成或军用工厂 >400）；命中则 `PRC_TS_grant_task3_reward`：`done_3 = 1`、加 `BH3_TS_PRC_jingying_blessing`、`PRC_TS_slots = 7`。手动点任务4、自动抢占经营和已经 `active_task=4` 的旧存档都能补发（该存档 active_task=3、军工厂 >400，符合情况）。
+2. **速胜也算完成决战**：`PRC_TS_civil_war_won = OR { CHI has_capitulated; has_global_flag = IAR_China_cpc_win }`。任务4中若 `hold_days > 89` 仍走原 `PRC_TS_finish_4`（原奖励）；否则若已胜利，走 `PRC_TS_finish_4_fast`：`done4=1`、清 defense flag，**不再发策反解锁**，改发 `BH3_TS_PRC_juezhan_victory_blessing`（180 天，政治点获取 +20%、稳定度 +10%）。
+3. `PRC_TS_war_group_active` 对 `IAR_China_cpc_win` 的判断改为 global flag（原版 `PRC_zhuxian.71` 用 `set_global_flag`；此前用 country flag 一直是假），并保留 country flag 兼容。
+4. 中英 key 各 **295**（+2 速胜祝福名称/说明）；自动目标 160 / 筛选器 200 不变。
+
 ## 核心圈当前规则速查
 
 - **开启门槛**：31 项 → “星火”可开启；完成 `PRC_zyzzjkdhy` → “星火”完成；32 项全完成 → 根国策 `PRC_TS_circle_root` 自动完成；槽位由任务 1 的完成状态给 2 个。
@@ -121,12 +128,13 @@
 - 新组 36 项（东方红 14 + 战时 22）保持：`PRC_communist_ideal` 仍由周恩来链兜底；`PRC_guo_gong_nei_zhan` 由事件完成、不进自动链；`PRC_TS_war_group_active` 仍被 21 个战时步骤引用；顾问分支替换 10 个国策；土地路线事件门控不动。
 - 第四轮新文件：`common/decisions/PRC_TS_westward_decisions.txt`（5 决议）、`PRC_TS_categories.txt` 新分类；中英文各新增 12 个 key；5 个门控国策均审查过 `FOCUS_FILTER_PRC_ZHOU` + `PRC_TS_auto_1` 锁定。
 - 21 个核心圈精神 + 7 个专长精神：定义、引用、中英文 key 全部对应；30 个核心圈 sprite 均有定义，纹理存在。
-- 中英文 localisation 各 293 个 key（不含文件语言头行，含历史沿用 key、第六轮 7 个专属 tooltip key、第七轮 1 个普通国策 tooltip key、第十轮 2 个决战任务 key），集合一致。
+- 中英文 localisation 各 295 个 key（不含文件语言头行，含历史沿用 key、第六轮 7 个专属 tooltip key、第七轮 1 个普通国策 tooltip key、第十轮 2 个决战任务 key、第十一轮 2 个速胜祝福 key），集合一致。
 - 第六轮：21 个专属国策 `available` 已全部改为动态 `custom_override_tooltip`，`grep` 到 21 个 `PRC_TS_stage_countdown_*` 引用；7 个新 key 中英齐全；`PRC_TS_update_shine` 在 daily 末尾调用；`prc.txt` 已无 `date > 19xx`；`PRC_sjlymdl`/`PRC_lcjgmdz`/`PRC_gzwmdxx`/`PRC_zdddzf` 可用性不再受日期限制。
 - 第七轮：`PRC_TS_find_normal_target_1..7` 定义/调用各 7、`PRC_TS_update_normal_shine` 每日调用；160 个自动目标全部有 `PRC_TS_normal_target_*` 的 `available` 分支，共 162 条（2 个共享节点额外各 1）；finders 的 `set_variable` 共 169（162 目标赋值 + 7 清零）且无事件/flag 副作用；中英 key 各 291。
 - 第八轮：存档状态验证通过（stage2 完成、民族问题 flag、timer5 剩17天）。
 - 第九轮：`PRC_TS_try_route_events` 定义/调用各 1；3 个 `PRC_TS_event_*_ready` 触发器各 1 定义 2 引用；effect 文件中只余 3 条来自 handler 的 `country_event`（auto 链触发清零）；`events/PRC_TS_events.txt` 7 个选项各含 auto 调用、timer=35、finder、shine；3 个 pending flag 均有挂起/次日触发/清 pending 路径；括号平衡，key 291 不变
-- 第十轮：任务 3 完成 limit 为 `OR = { PRC_four_year_plan_completed; num_of_military_factories > 400 }`；`PRC_TS_task_4` 决议已加入 `PRC_TS_challenge_group`，visible=done2=1 且 done4=0，available 含 1941.6.1/CHI战争/任务空闲或 active_task=3；中英 `PRC_TS_task_3_desc` 已改“或”，新增 `PRC_TS_task_4` 与 `_desc`，key 各 293；括号平衡，自动目标/筛选器计数不变。。
+- 第十轮：任务 3 完成 limit 为 `OR = { PRC_four_year_plan_completed; num_of_military_factories > 400 }`；`PRC_TS_task_4` 决议已加入 `PRC_TS_challenge_group`，visible=done2=1 且 done4=0，available 含 1941.6.1/CHI战争/任务空闲或 active_task=3；中英 `PRC_TS_task_3_desc` 已改“或”，新增 `PRC_TS_task_4` 与 `_desc`，key 各 293；括号平衡，自动目标/筛选器计数不变。
+- 第十一轮：新增 `PRC_TS_jingying_complete_ready`（1 定义 3 引用）、`PRC_TS_civil_war_won`（1 定义 1 引用）、`PRC_TS_grant_task3_reward`（1 定义 3 引用）、`PRC_TS_finish_4_fast`（1 定义 1 引用）；`BH3_TS_PRC_juezhan_victory_blessing` idea 与 180 天 `add_timed_idea` 已接；中英 key 各 295；括号平衡。。
 - 之前已有的脚本引用、括号、focus 数量等检查仍通过。
 
 ## 下一步：实机验证清单
@@ -142,6 +150,7 @@
 7. 土改：`PRC_gfzftdggf` 后 5 天确认 `PRC_zhuxian.41`、`PRC_minzumaodun` 和民族政策决议出现；在 5 个决议完成前，`PRC_TS.1` 不应弹出、`PRC_msdztd` / `PRC_whtdzc` 不应被自动完成；清 flag 后才走到路线选择。
 8. 确认刘少奇第 2 段完成教育后能自动补完 DFH 原树前置（`PRC_fa_dong_qun_zhong` → ... → `PRC_yxdzgrm`），`PRC_dfh_tys` 可由玩家点到；完成后东方红组 14 项按周恩来→刘少奇→邓小平链推进；完成 `PRC_zhuxian.72` 后确认战时 22 项按彭德怀/刘伯承/朱德推进，`PRC_jfzz_2/3` 与 `PRC_TS_war_group_active` 门控生效；`PRC_wcgyhgz` 未在四年计划完成前自动完成。
 9. 确认“整风”无 1941.6.1 截止或重试，“经营”的 250 民用工厂门、四年计划/400 军工厂二选一完成、决战与远征要素正常；确认 `PRC_pqslgcs`/`PRC_pxjsgr` 自动完成且被邓小平筛选器覆盖。
+9a. 决战开始时若经营已满足完成条件，应立刻补发 7 槽与经营祝福并置 done3=1（1941.6.1 存档 active_task=3、军工厂约 1185 即属此情形）；若 90 天内击溃 CHI / 取得 `IAR_China_cpc_win`，应走速胜分支完成决战并发 180 天政治点/稳定度祝福，不要求拖满 90 天。
 10. 完成 `PRC_da_mo_feng_sha` 后应出现 `PRC_TS_westward_group` 五个决议：先点“落实西北革命战略方针”，再按需要点解放新疆/西藏/联络乌兰巴托/西康；不点决议时其他自动链与政治线正常、不会死锁；`PRC_jie_fang_xin_jiang` 等完成后相关后续才自动推进。
 11. 确认 `PRC_TS.2` 弹窗时三路线的 8 项前置均已完成；未选的两条互斥路线保持锁定；`PRC_xdhrmgmjd` 紧随选线自动完成，随后才推进战时组。
 12. 普通国策进行中：在 35 天倒计时期间查看该成员当前目标（如周恩来第 1 段 `PRC_gjzzbwj`），应显示“剩余 X/35 天”和 shine 高亮；计时到期完成该项后，下一条普通国策自动变为新的当前目标；等待专属国策或事件时不应高亮。
@@ -160,7 +169,7 @@
 ## 文件索引
 
 - `compat/BH3_TrueSelf/README.md` — 兼容层说明与加载方式。
-- `docs/BH3_真我刻印_PRC任务设计.md` — 当前 PRC 设计（v19）。
+- `docs/BH3_真我刻印_PRC任务设计.md` — 当前 PRC 设计（v20）。
 - `docs/BH3_真我刻印_德国任务设计.md` — 德国设计（已实现）。
 - `docs/BH3_真我刻印_实现记录.md` — 当前架构、实现范围和校验记录。
 
@@ -176,5 +185,6 @@
 - **2026-12-19（第八轮）**：修刘少奇土改事件未及时弹出；`PRC_kzsmyd`/`PRC_jflkdz` 加土地路线 flag 门控。
 - **2026-12-19（第九轮）**：三个路线事件统一次日触发（pending flag + daily `PRC_TS_try_route_events`），不再受 35 天计时限制；事件选线完成后立即推进下一项普通国策并重置 35 天计时。
 - **2026-12-19（第十轮）**：经营完成改为四年计划/400 军工厂二选一；新增 `PRC_TS_task_4` 决战任务决议（开战后可见可点，自动启动与抢占经营保留），补任务4本地化。
+- **2026-12-19（第十一轮）**：决战开始补发已满足条件的经营奖励；90 天内击溃 CHI 也算完成决战，速胜改发 180 天政治点/稳定度加成；修正 war_group_active 的全球胜利 flag 判断。
 - **2026-12-14**：按截图重排开启前置与成员链；核心圈七列排版 + 21 个 70 天专属国策（当时为三阶段）+ 核心圈精神；断点修复。
 - **2026-12-12**：德国与 PRC 首版任务落地。
