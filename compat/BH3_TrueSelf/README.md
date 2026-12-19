@@ -51,6 +51,7 @@ PRC 5 个任务（2026-12-19 第四轮 + 第五/六轮修正；七列排版 + 70
 - 自动完成普通国策固定 35 天/项；
 - 专属国策未完成时，对应阶段的自动链暂停。
 - **点击/悬停提示**：专属国策的 `available` 用 `custom_override_tooltip` 显示“未任命 / 未轮到 / 等待上一段普通链 / 倒计时 / 已完成”；倒计时显示剩余天数（`[?PRC_TS_stage_timer_<N>]`，如“剩余 63/70 天”）与阶段效果。当前倒计时的专属国策用 `activate_shine_on_focus` 高亮，由 `PRC_TS_update_shine` 每日维护。
+- **普通国策也显示当前进度**：每日 `PRC_TS_find_normal_target_1..7` 只读预选该成员下一项会完成的普通国策（写入 `PRC_TS_normal_target_i`，不触发事件/flag）；该目标的 `available` 显示 `剩余 X/35 天`，并由 `PRC_TS_update_normal_shine` 只高亮当前目标。真正完成仍由 `PRC_TS_auto_i` 的 35 天计时执行。
 - **整风去日期限制**：已移除 `PRC_sjlymdl`（1937.8.1）、`PRC_lcjgmdz`（1938.6.1）、`PRC_gzwmdxx`（1939.9.1）、`PRC_zdddzf`（1940.1.1）四个 `date >` 门槛；满足国策前置后可立即推进整风线。
 
 PRC 测试：

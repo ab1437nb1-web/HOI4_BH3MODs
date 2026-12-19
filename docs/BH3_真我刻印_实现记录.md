@@ -56,6 +56,7 @@
   - 顺带修复日志中的错误：`PRC_TS_finish_4 = yes` 曾写在 `limit` 块内（Invalid trigger）；5 处作战决议误用了 `political_power >`，已改为 `has_political_power >`。
   - **点击/悬停提示**：`available` 改变为按状态分支的 `custom_override_tooltip`：未任命 / 未轮到（前一个专属未完成）/ 等待上一段普通链 / 倒计时 / 已完成。倒计时绑 `DAYS = [?PRC_TS_stage_timer_<N>]`，由 `PRC_TS_stage_countdown_1_tt` 等 3 个 key 输出“剩余 X/70 天”与阶段效果；另有 completed / not_assigned / wait_prev / wait_norm 4 个 key。
   - **高亮效果（仿超级苏联）**：daily 末尾调用 `PRC_TS_update_shine`。只有正在 70 天倒计时的专属国策 `activate_shine_on_focus`，其余自动 `deactivate_shine_on_focus`；此效果纯视觉，不改变可用性。
+  - **普通国策进行中提示**：daily 末尾按顺序运行 `PRC_TS_find_normal_target_1..7`，它们复制 `PRC_TS_auto_i` 的完整条件链，把命中分支的 `complete_national_focus` 换成 `set_variable = { PRC_TS_normal_target_i = <全局目标序号> }`，并剔除副本中的事件/flag 副作用（真正完成仍由 `PRC_TS_auto_i` 在 35 天到期时执行）。160 个自动目标的 `available` 顶部加入当前目标分支：对应成员 `PRC_TS_normal_target_i` 等于该目标序号时，用 `PRC_TS_normal_countdown_tt` 显示“剩余 X/35 天”。`PRC_TS_update_normal_shine` 只给当前目标 `activate_shine_on_focus`，其余用 `deactivate_shine_on_focus` 熄灭；存档/读档后由 daily 重算，旧存档无该变量时自动补 0。
 - 专属国策完成后：给对应成员升级核心圈精神，并把 `PRC_TS_timer_<N>` 重置为 35 天。
   - 精神定义：`common/ideas/PRC_TS_circle_ideas.txt`，`BH3_TS_PRC_circle_<成员>_1..3` 共 21 个；第 1 个 `add_ideas`，第 2/3 个用 `swap_ideas` 换代。
   - 第 3 个专属国策额外 `add_ideas = BH3_TS_PRC_legacy_<成员>`（7 个专长精神），只提供特色加成，不再解锁国策链。
@@ -134,10 +135,11 @@ PRC 文件：
 - 新组 36 项中，`PRC_communist_ideal` 仍纳入周恩来链兜底，`PRC_guo_gong_nei_zhan` 由事件完成、不进自动链，其余 34 项仍在自动链中；`PRC_TS_war_group_active` 被 21 个战时新步骤引用；
 - 10 个顾问条件已统一为强分支；`PRC_TS.1` 已加原版土改事件门槛；
 - 21 个核心圈精神 + 7 个专长精神定义、引用、中英文 key 齐全；30 个核心圈 sprite 均有定义且纹理存在；
-- 中英文 localisation 各 290 个 key（不含文件语言头行；第四轮新增 12 个 westward 决议 key，第六轮新增 7 个专属国策状态/倒计时 key），集合一致；新增决议 5 个、分类 1 个的 key 均存在。
+- 中英文 localisation 各 291 个 key（不含文件语言头行；第四轮新增 12 个 westward 决议 key，第六轮新增 7 个专属国策状态/倒计时 key，第七轮新增 1 个普通国策倒计时 key），集合一致；新增决议 5 个、分类 1 个的 key 均存在。
 - 第四轮：移除 13 项周政治线和 `PRC_chi_jiu_kang_zhan` 的过滤/锁定；79 个漏项中 73 个新增过滤（79 项内余下 4 个手动根 + 2 个不可达子节点；另 `PRC_chi_jiu_kang_zhan` 原已筛选、一并移除），其中 64 个新增自动目标；5 个门控决议存在且只引用合法 focus。
 - 第五轮：`on_actions/BH3_TS_on_actions.txt` 已改为 `on_daily_PRC` / `on_daily_GER` / `on_monthly_GER`（无裸 `on_daily`，否则每国各执行一次会导致 35/70 天计时被耗尽）；`PRC_TS_stage1_norm_done_1..7` / `PRC_TS_stage2_norm_done_1..7` 各 7 个定义、各 7 个引用；阶段 2/3 计时分支已挂对应 `..._norm_done_N = yes`；`PRC_TS_finish_4` 已从 `limit` 内移出；`PRC_TS_challenges.txt` 5 处 `political_power >` 已改 `has_political_power >`；括号平衡、自动目标 160/162 与筛选器 200 复算一致。
 - 第六轮：21 个专属国策的 `available` 改为动态 `custom_override_tooltip`（7 个中英 key，倒计时用 `[?PRC_TS_stage_timer_N]`）；`PRC_TS_update_shine` 只在当前倒计时专属国策上 `activate_shine_on_focus`。移除 `PRC_sjlymdl`/`PRC_lcjgmdz`/`PRC_gzwmdxx`/`PRC_zdddzf` 的 4 条 `date >` 限制；`prc.txt` 中不再存在 `date > 19xx`；中英 key 各 290、集合一致。
+- 第七轮：`PRC_TS_find_normal_target_1..7` 定义/调用各 7、`PRC_TS_update_normal_shine` 每日调用；160 个自动目标均已包入普通国策倒计时 `available` 分支，共 162 条（2 个共享节点各 2 条）；`PRC_TS_normal_countdown_tt` 中英齐全；finders 的 `set_variable` 共 169（162 个目标赋值 + 7 个清零）且不含事件/flag 副作用；中英 key 各 291。
 
 尚未进行游戏内实机验证；实机清单见进度看板。
 
@@ -156,5 +158,6 @@ PRC 文件：
 - **2026-12-19（第四轮）**：补齐 32 前置外 79 个漏项中的 73 个；周恩来 13 项政治线释放给玩家、改接情报/外交/扩张；新 `PRC_TS_westward_group` 五决议门控；`PRC_xdhrmgmjd` 改为三路线任一完成（原版 OR）；未选路线不补齐；自动目标 160、筛选器并集 200。
 - **2026-12-19（第五轮）**：修复 `on_daily` 每国执行导致计时加速；改为 `on_daily_PRC` / `on_daily_GER` / `on_monthly_GER`；阶段顺序严格串行为 1 专属→1 普通→2 专属→2 普通→3 专属；修复 `PRC_TS_finish_4`、5 处 `political_power` 日志报错。
 - **2026-12-19（第六轮）**：仿超级苏联给 21 个专属国策加入点击/悬停状态与剩余天数提示，并给当前倒计时专属国策加 shine 高亮；移除整风路径 4 个原版日期门槛，整风可提前推进。
+- **2026-12-19（第七轮）**：同样给正在进行的普通国策加剩余天数提示与 shine：新增只读的 `PRC_TS_find_normal_target_1..7` 预选当前目标，160 个自动目标 `available` 显示 `剩余 X/35 天`；`PRC_TS_update_normal_shine` 维护普通国策高亮。
 - **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动专属国策（当时为三阶段）与核心圈精神；修复免除任命、军队路线事件等断点（整风重试已在第三轮移除）。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。
