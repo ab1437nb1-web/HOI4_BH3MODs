@@ -564,9 +564,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_mzddld
 		prerequisite = { focus = PRC_mzddld }
-		available = {
-			date > 1937.8.1
-		}
 		completion_reward = {
 			country_event = PRC_zhuxian.26
 			custom_effect_tooltip = PRC_xxzh_tt
@@ -594,9 +591,6 @@ focus_tree = {
 		y = 1
 		relative_position_id = PRC_mzddld
 		prerequisite = { focus = PRC_mzddld }
-		available = {
-			date > 1938.6.1
-		}
 		completion_reward = {
 			country_event = PRC_zhuxian.27
 			add_ideas = PRC_lcjgmdz
@@ -612,9 +606,6 @@ focus_tree = {
 		y = 2
 		relative_position_id = PRC_mzddld
 		prerequisite = { focus = PRC_lcjgmdz }
-		available = {
-			date > 1940.1.1
-		}
 		completion_reward = {
 			custom_effect_tooltip = PRC_zyzzj_tt
 			add_to_variable = {
@@ -637,9 +628,6 @@ focus_tree = {
 		y = 2
 		relative_position_id = PRC_mzddld
 		prerequisite = { focus = PRC_sjlymdl }
-		available = {
-			date > 1939.9.1
-		}
 		completion_reward = {
 			country_event = PRC_zhuxian.28
 			custom_effect_tooltip = PRC_zyzzj_tt
@@ -8385,7 +8373,18 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_zhou }
 		search_filters = { FOCUS_FILTER_PRC_ZHOU }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_zhou_stage_1 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_1 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_1_tt DAYS = [?PRC_TS_stage_timer_1] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			add_ideas = BH3_TS_PRC_circle_zhou_1
@@ -8402,7 +8401,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_zhou_stage_1 }
 		search_filters = { FOCUS_FILTER_PRC_ZHOU }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_zhou_stage_2 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_1 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_zhou_stage_1 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage1_norm_done_1 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_2_tt DAYS = [?PRC_TS_stage_timer_1] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8426,7 +8442,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_zhou_stage_2 }
 		search_filters = { FOCUS_FILTER_PRC_ZHOU }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_zhou_stage_3 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_1 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_zhou_stage_2 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage2_norm_done_1 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_3_tt DAYS = [?PRC_TS_stage_timer_1] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8471,7 +8504,18 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_liu_bocheng }
 		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_1 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_2 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_1_tt DAYS = [?PRC_TS_stage_timer_2] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			add_ideas = BH3_TS_PRC_circle_liu_1
@@ -8488,7 +8532,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_liu_bocheng_stage_1 }
 		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_2 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_2 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_1 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage1_norm_done_2 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_2_tt DAYS = [?PRC_TS_stage_timer_2] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8512,7 +8573,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_liu_bocheng_stage_2 }
 		search_filters = { FOCUS_FILTER_PRC_LIU_BOCHENG }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_3 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_2 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_2 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage2_norm_done_2 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_3_tt DAYS = [?PRC_TS_stage_timer_2] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8557,7 +8635,18 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_zhu_de }
 		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_zhu_de_stage_1 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_3 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_1_tt DAYS = [?PRC_TS_stage_timer_3] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			add_ideas = BH3_TS_PRC_circle_zhu_1
@@ -8574,7 +8663,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_zhu_de_stage_1 }
 		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_zhu_de_stage_2 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_3 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_zhu_de_stage_1 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage1_norm_done_3 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_2_tt DAYS = [?PRC_TS_stage_timer_3] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8598,7 +8704,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_zhu_de_stage_2 }
 		search_filters = { FOCUS_FILTER_PRC_ZHU_DE }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_zhu_de_stage_3 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_3 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_zhu_de_stage_2 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage2_norm_done_3 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_3_tt DAYS = [?PRC_TS_stage_timer_3] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8643,7 +8766,18 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_peng_dehuai }
 		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_1 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_4 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_1_tt DAYS = [?PRC_TS_stage_timer_4] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			add_ideas = BH3_TS_PRC_circle_peng_1
@@ -8660,7 +8794,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_peng_dehuai_stage_1 }
 		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_2 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_4 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_1 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage1_norm_done_4 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_2_tt DAYS = [?PRC_TS_stage_timer_4] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8684,7 +8835,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_peng_dehuai_stage_2 }
 		search_filters = { FOCUS_FILTER_PRC_PENG_DEHUAI }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_3 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_4 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_2 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage2_norm_done_4 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_3_tt DAYS = [?PRC_TS_stage_timer_4] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8729,7 +8897,18 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_liu_shaoqi }
 		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_1 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_5 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_1_tt DAYS = [?PRC_TS_stage_timer_5] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			add_ideas = BH3_TS_PRC_circle_liu_shaoqi_1
@@ -8746,7 +8925,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_liu_shaoqi_stage_1 }
 		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_5 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_1 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage1_norm_done_5 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_2_tt DAYS = [?PRC_TS_stage_timer_5] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8770,7 +8966,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_liu_shaoqi_stage_2 }
 		search_filters = { FOCUS_FILTER_PRC_LIU_SHAOQI }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_3 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_5 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage2_norm_done_5 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_3_tt DAYS = [?PRC_TS_stage_timer_5] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8815,7 +9028,18 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_deng_xiaoping }
 		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_1 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_6 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_1_tt DAYS = [?PRC_TS_stage_timer_6] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			add_ideas = BH3_TS_PRC_circle_deng_1
@@ -8832,7 +9056,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_deng_xiaoping_stage_1 }
 		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_2 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_6 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_1 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage1_norm_done_6 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_2_tt DAYS = [?PRC_TS_stage_timer_6] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8856,7 +9097,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_deng_xiaoping_stage_2 }
 		search_filters = { FOCUS_FILTER_PRC_DENG_XIAOPING }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_3 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_6 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_2 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage2_norm_done_6 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_3_tt DAYS = [?PRC_TS_stage_timer_6] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8901,7 +9159,18 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_chen_yun }
 		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_chen_yun_stage_1 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_7 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_1_tt DAYS = [?PRC_TS_stage_timer_7] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			add_ideas = BH3_TS_PRC_circle_chen_1
@@ -8918,7 +9187,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_chen_yun_stage_1 }
 		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_chen_yun_stage_2 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_7 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_chen_yun_stage_1 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage1_norm_done_7 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_2_tt DAYS = [?PRC_TS_stage_timer_7] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {
@@ -8942,7 +9228,24 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = PRC_TS_circle_chen_yun_stage_2 }
 		search_filters = { FOCUS_FILTER_PRC_CHEN_YUN }
-		available = { always = no }
+		available = {
+			if = { limit = { has_completed_focus = PRC_TS_circle_chen_yun_stage_3 }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_completed_tt } always = no }
+			}
+			else_if = { limit = { NOT = { check_variable = { PRC_TS_member_assigned_7 = 1 } } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_not_assigned_tt } always = no }
+			}
+			else_if = { limit = { NOT = { has_completed_focus = PRC_TS_circle_chen_yun_stage_2 } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_prev_tt } always = no }
+			}
+			else_if = { limit = { NOT = { PRC_TS_stage2_norm_done_7 = yes } }
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_wait_norm_tt } always = no }
+			}
+			else = {
+				custom_override_tooltip = { tooltip = { localization_key = PRC_TS_stage_countdown_3_tt DAYS = [?PRC_TS_stage_timer_7] } always = no }
+			}
+		}
+
 		ai_will_do = { base = 0 }
 		completion_reward = {
 			if = {

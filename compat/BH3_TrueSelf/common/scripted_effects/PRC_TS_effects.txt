@@ -927,6 +927,264 @@ PRC_TS_daily = {
 		else = { set_variable = { PRC_TS_stage_timer_7 = 70 } }
 	}
 
+
+	PRC_TS_update_shine = yes
+}
+
+# 参考超级苏联：当前正在 70 天倒计时的专属国策点亮 shine；等待普通链/未任命/完成时熄灭。
+PRC_TS_update_shine = {
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_1 = 1 }
+			NOT = { has_completed_focus = PRC_TS_circle_zhou_stage_1 }
+		}
+		activate_shine_on_focus = PRC_TS_circle_zhou_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_1 = 1 }
+			has_completed_focus = PRC_TS_circle_zhou_stage_1
+			NOT = { has_completed_focus = PRC_TS_circle_zhou_stage_2 }
+			PRC_TS_stage1_norm_done_1 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_zhou_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_1 = 1 }
+			has_completed_focus = PRC_TS_circle_zhou_stage_2
+			NOT = { has_completed_focus = PRC_TS_circle_zhou_stage_3 }
+			PRC_TS_stage2_norm_done_1 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_zhou_stage_3
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_2
+	}
+	else = {
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_zhou_stage_3
+	}
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_2 = 1 }
+			NOT = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_1 }
+		}
+		activate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_2 = 1 }
+			has_completed_focus = PRC_TS_circle_liu_bocheng_stage_1
+			NOT = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_2 }
+			PRC_TS_stage1_norm_done_2 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_2 = 1 }
+			has_completed_focus = PRC_TS_circle_liu_bocheng_stage_2
+			NOT = { has_completed_focus = PRC_TS_circle_liu_bocheng_stage_3 }
+			PRC_TS_stage2_norm_done_2 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_3
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_2
+	}
+	else = {
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_liu_bocheng_stage_3
+	}
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_3 = 1 }
+			NOT = { has_completed_focus = PRC_TS_circle_zhu_de_stage_1 }
+		}
+		activate_shine_on_focus = PRC_TS_circle_zhu_de_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_3 = 1 }
+			has_completed_focus = PRC_TS_circle_zhu_de_stage_1
+			NOT = { has_completed_focus = PRC_TS_circle_zhu_de_stage_2 }
+			PRC_TS_stage1_norm_done_3 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_zhu_de_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_3 = 1 }
+			has_completed_focus = PRC_TS_circle_zhu_de_stage_2
+			NOT = { has_completed_focus = PRC_TS_circle_zhu_de_stage_3 }
+			PRC_TS_stage2_norm_done_3 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_zhu_de_stage_3
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_2
+	}
+	else = {
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_zhu_de_stage_3
+	}
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_4 = 1 }
+			NOT = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_1 }
+		}
+		activate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_4 = 1 }
+			has_completed_focus = PRC_TS_circle_peng_dehuai_stage_1
+			NOT = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_2 }
+			PRC_TS_stage1_norm_done_4 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_4 = 1 }
+			has_completed_focus = PRC_TS_circle_peng_dehuai_stage_2
+			NOT = { has_completed_focus = PRC_TS_circle_peng_dehuai_stage_3 }
+			PRC_TS_stage2_norm_done_4 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_3
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_2
+	}
+	else = {
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_peng_dehuai_stage_3
+	}
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_5 = 1 }
+			NOT = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_1 }
+		}
+		activate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_5 = 1 }
+			has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_1
+			NOT = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2 }
+			PRC_TS_stage1_norm_done_5 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_5 = 1 }
+			has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2
+			NOT = { has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_3 }
+			PRC_TS_stage2_norm_done_5 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_3
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_2
+	}
+	else = {
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_liu_shaoqi_stage_3
+	}
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_6 = 1 }
+			NOT = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_1 }
+		}
+		activate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_6 = 1 }
+			has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_1
+			NOT = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_2 }
+			PRC_TS_stage1_norm_done_6 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_6 = 1 }
+			has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_2
+			NOT = { has_completed_focus = PRC_TS_circle_deng_xiaoping_stage_3 }
+			PRC_TS_stage2_norm_done_6 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_3
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_2
+	}
+	else = {
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_deng_xiaoping_stage_3
+	}
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_7 = 1 }
+			NOT = { has_completed_focus = PRC_TS_circle_chen_yun_stage_1 }
+		}
+		activate_shine_on_focus = PRC_TS_circle_chen_yun_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_7 = 1 }
+			has_completed_focus = PRC_TS_circle_chen_yun_stage_1
+			NOT = { has_completed_focus = PRC_TS_circle_chen_yun_stage_2 }
+			PRC_TS_stage1_norm_done_7 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_chen_yun_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_3
+	}
+	else_if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_7 = 1 }
+			has_completed_focus = PRC_TS_circle_chen_yun_stage_2
+			NOT = { has_completed_focus = PRC_TS_circle_chen_yun_stage_3 }
+			PRC_TS_stage2_norm_done_7 = yes
+		}
+		activate_shine_on_focus = PRC_TS_circle_chen_yun_stage_3
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_2
+	}
+	else = {
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_1
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_2
+		deactivate_shine_on_focus = PRC_TS_circle_chen_yun_stage_3
+	}
 }
 
 PRC_TS_air_finish_1 = {
