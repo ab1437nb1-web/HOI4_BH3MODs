@@ -1,6 +1,6 @@
-# 【真我】刻印：PRC 国家任务设计 v20
+# 【真我】刻印：PRC 国家任务设计 v21
 
-最后更新：2026-12-19（第四轮：补全链覆盖、周恩来改接情报/外交/扩张、西部战略决议门控；第五轮：修复 on_daily 计时加速，阶段改为严格串行；第六轮：专属国策点击/倒计时提示、shine 高亮、整风去日期限制；第七轮：普通国策也显示剩余天数与 shine；第八轮：土改路线事件在条件满足时立即触发并补路线门控；第九轮：三个路线事件统一为条件满足次日触发，事件完成后立即推进下一项普通国策；第十轮：经营完成改为四年计划/400 军工厂二选一，并补决战任务可见决议；第十一轮：决战开始补发已完成的经营奖励，速胜改发限时政治点/稳定度加成）
+最后更新：2026-12-19（第四轮：补全链覆盖、周恩来改接情报/外交/扩张、西部战略决议门控；第五轮：修复 on_daily 计时加速，阶段改为严格串行；第六轮：专属国策点击/倒计时提示、shine 高亮、整风去日期限制；第七轮：普通国策也显示剩余天数与 shine；第八轮：土改路线事件在条件满足时立即触发并补路线门控；第九轮：三个路线事件统一为条件满足次日触发，事件完成后立即推进下一项普通国策；第十轮：经营完成改为四年计划/400 军工厂二选一，并补决战任务可见决议；第十一轮：决战开始补发已完成的经营奖励，速胜改发限时政治点/稳定度加成；第十二轮：远征改接原版台湾/反法西斯路线，重做空军数值，补海空军专属制造商与顾问）
 状态：当前生效设计，代码已同步；待实机验证。进度见 [BH3_真我刻印_进度.md](BH3_真我刻印_进度.md)，实现细节见 [BH3_真我刻印_实现记录.md](BH3_真我刻印_实现记录.md)。
 命名规范：任务统一为“XX”的挑战；祝福统一为“XX”的祝福
 
@@ -350,41 +350,53 @@
 
 - 空军建设计划；
 - 海军建设计划；
-- 和平收回台湾决议；
-- 参加世界反法西斯战争决议。
+- 1941 年前全部海空军科技（一次性 `set_technology`）。
+
+> **不再重复实现原版已有途径（第十二轮）**：台湾走原版 `PRC_Claiming_against_Japan_taiwan` 决议（`PRC_fang_yan_shi_jie` 解锁分类）→ `PRC_zhuxian.69/70`，7 天后 `transfer_state` 524/1114；反法西斯战争走原版 `PRC_fang_yan_shi_jie` → `PRC_ytzbjzz`（触发 `PRC_zhuxian.94`“加入世界反法西斯战争”）→ `PRC_sjrmdffxsdz`。此前自建的 `PRC_TS_reclaim_taiwan`、`PRC_TS_join_anti_fascist` 两个决议和对应解锁 flag 已删除。
 
 完成：
 
-- 空军建设计划达到 8 级；
-- 海军建设计划达到 8 级；
-- 完成和平收回台湾；
-- 参与世界反法西斯战争（对德国/意大利等轴心国，不对日本）。
+- 空军建设计划达到 8 级（`PRC_TS_air_tier > 7`）；
+- 海军建设计划达到 8 级（`PRC_TS_navy_tier > 7`）；
+- 和平收回台湾：控制 524、1114（原版台湾声索决议/69、70 事件完成）；
+- 参与世界反法西斯战争：`has_completed_focus = PRC_ytzbjzz`（原版“与同志并肩作战”，触发“加入世界反法西斯战争”）或 `PRC_sjrmdffxsdz`，或已对 GER/ITA 作战。
 
 奖励：“远征”的祝福
 
-解锁：
-
 1. 空军建设计划
-   - 8 个阶段，每阶段 35 天；
-   - 获得空军国家精神：攻击、防御、机动、效率、CAS 等；
+   - 8 个阶段，每阶段 35 天；8 个阶段国家精神可叠加。
+   - 数值参考 1941.7 五国空军加成（德/英/美/意/苏），作为后期大国空军中上水平；**八阶段累计：** 对空探测 +20%、最大速度 +15%、航程 +20%、训练经验 +30%、王牌产生 +30%、事故几率 -25%、任务经验 +20%、对空攻击 +30%、空中防御 +30%、机动 +25%、任务效率 +20%、制空权任务效率 +20%、制空权 +10%、密接支援任务效率 +25%、地面支援 +25%、对地攻击系数 +15%、对海任务效率 +15%、对海轰炸 +15%、对海瞄准 +15%、对地轰炸瞄准 +10%、战略轰炸 +20%、受损经验 -20%、夜间/恶劣天气惩罚 -20%。
    - 需要机场与航空工业条件（设计目标；当前尚未接入建筑前置）。
 2. 海军建设计划
    - 8 个阶段，每阶段 35 天；
    - 获得海军国家精神：组织、攻击、防御、屏卫、登陆、护航等；
    - 需要海岸州、船坞、海军基地条件（设计目标；当前尚未接入建筑前置）。
-3. 和平收回台湾
-   - 复用/扩展原有 PRC_Claiming_against_Japan_taiwan 决策与 PRC_zhuxian.69/70 事件链；
+3. 海空军专属制造商、军种顾问与总司令（第十二轮）
+   - 空军、海军各 2 个制造商、2 个军种顾问（`air_chief`/`navy_chief`）、2 个总司令（`high_command`，带 air/navy `ledger`）；由对应建设计划阶段解锁，可在军官团中任命。
+
+| 阶段 | 空军奖励 | 海军奖励 |
+|---|---|---|
+| 1 | 制造商「人民航空工业局」（`light_aircraft_manufacturer_3`） | 制造商「人民海军江南造船所」（`battlefleet_designer`） |
+| 2 | 军种顾问「王弼」（`air_chief_reform_2`） | 军种顾问「张爱萍」（`navy_chief_maneuver_2`） |
+| 3 | 总司令「徐深吉」（`air_air_superiority_2`） | 总司令「邓兆祥」（`navy_amphibious_assault_2`） |
+| 4 | 制造商「东北航空制造厂」（`CAS_manufacturer`） | 制造商「人民海军大连造船厂」（`raiding_fleet_naval_manufacturer`） |
+| 5 | 军种顾问「刘善本」（`air_chief_safety_2`） | 军种顾问「林遵」（`navy_chief_decisive_battle_2`） |
+| 6 | 总司令「聂凤智」（`air_close_air_support_2`） | 总司令「方强」（`navy_fleet_logistics_2`） |
+| 7–8 | 只有空军精神升级 | 只有海军精神升级 |
+
+4. 和平收回台湾（原版）
+   - 复用原版 `PRC_Claiming_against_Japan_taiwan` → `PRC_zhuxian.69/70`；不再新建决议；
    - 不通过战争，而是通过政治声索与同盟战后安排收回台湾。
-4. 直接完成 1941 年前的全部海空军科技
+5. 直接完成 1941 年前的全部海空军科技
    - 开启“远征”时一次性完成；
    - 用于快速起步海空建设。
-5. 海军建设第 4 阶段解锁人民海军自研超级舰船科技
-   - BH3_TS_PRC_super_battleships_tech
-   - 解锁 PRC_TS_ship_super_heavy_battery（超级战列舰主炮）
-   - 解锁 PRC_TS_ship_deck_space_super_carrier（航母装甲机库/飞行甲板）
+6. 海军建设第 4 阶段解锁人民海军自研超级舰船科技
+   - `BH3_TS_PRC_super_battleships_tech`
+   - 解锁 `PRC_TS_ship_super_heavy_battery`（超级战列舰主炮）
+   - 解锁 `PRC_TS_ship_deck_space_super_carrier`（航母装甲机库/飞行甲板）
    - 数值保持在英美同类模块区间内，不使用英美原样科技。
-6. 参加世界反法西斯战争
-   - 对德国/意大利宣战；
+7. 参加世界反法西斯战争（原版）
+   - 原版 `PRC_fang_yan_shi_jie` → `PRC_ytzbjzz` → `PRC_zhuxian.94` → `PRC_sjrmdffxsdz`；不再新建宣战决议；
    - 向同盟国派遣远征军（派遣校验尚未实现）；
    - 参与战后安排，而不是对日本反攻。
 
@@ -442,6 +454,8 @@
 - `common/on_actions/BH3_TS_on_actions.txt`
 - `events/PRC_TS_events.txt`
 - `common/ideas/PRC_TS_blessings.txt`、`common/ideas/PRC_TS_circle_ideas.txt`（21 个核心圈成员精神 + 7 个第 3 专属国策专长精神）
+- `common/ideas/PRC_TS_air_navy_designers.txt`（4 个专属制造商）
+- `common/characters/PRC_TS_air_navy_characters.txt`（8 个专属军种顾问/总司令）
 - `common/technologies/PRC_TS_naval_super.txt`
 - `common/units/equipment/modules/PRC_TS_super_ships.txt`
 - `interface/PRC_TS_core.gfx`

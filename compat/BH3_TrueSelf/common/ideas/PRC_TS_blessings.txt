@@ -43,53 +43,122 @@ ideas = {
 			modifier = { custom_modifier_tooltip = BH3_TS_PRC_yuanzheng_blessing_tt }
 		}
 
+		# 空军建设·第1阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_1 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_attack_factor = 0.05 }
+			modifier = {
+				air_detection = 0.05
+				air_maximum_speed_factor = 0.05
+				air_range_factor = 0.05
+				air_training_xp_gain_factor = 0.10
+			}
 		}
+		# 空军建设·第2阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_2 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_defence_factor = 0.05 }
+			modifier = {
+				air_ace_generation_chance_factor = 0.10
+				air_training_xp_gain_factor = 0.10
+				air_accidents_factor = -0.10
+				air_mission_xp_gain_factor = 0.05
+			}
 		}
+		# 空军建设·第3阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_3 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_agility_factor = 0.05 }
+			modifier = {
+				air_attack_factor = 0.10
+				air_defence_factor = 0.10
+				air_agility_factor = 0.10
+				air_maximum_speed_factor = 0.05
+			}
 		}
+		# 空军建设·第4阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_4 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_mission_efficiency = 0.05 }
+			modifier = {
+				air_mission_efficiency = 0.10
+				air_superiority_efficiency = 0.10
+				army_bonus_air_superiority_factor = 0.05
+				air_detection = 0.05
+			}
 		}
+		# 空军建设·第5阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_5 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_cas_present_factor = 0.05 }
+			modifier = {
+				air_cas_efficiency = 0.10
+				air_cas_present_factor = 0.10
+				ground_attack_factor = 0.05
+				air_nav_efficiency = 0.05
+			}
 		}
+		# 空军建设·第6阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_6 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_range_factor = 0.05 }
+			modifier = {
+				air_range_factor = 0.10
+				air_bombing_targetting = 0.05
+				air_strategic_bomber_bombing_factor = 0.10
+				air_night_penalty = -0.10
+				air_weather_penalty = -0.10
+			}
 		}
+		# 空军建设·第7阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_7 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_ace_generation_chance_factor = 0.10 }
+			modifier = {
+				naval_strike_attack_factor = 0.10
+				naval_strike_targetting_factor = 0.10
+				air_nav_efficiency = 0.05
+				air_cas_efficiency = 0.05
+			}
 		}
+		# 空军建设·第8阶段（累计）；各阶段相加为最终空军体系
 		BH3_TS_PRC_air_8 = {
 			picture = generic_air
 			allowed = { always = no }
 			removal_cost = -1
-			modifier = { air_superiority_bonus_in_combat = 0.10 }
+			modifier = {
+				air_attack_factor = 0.20
+				air_defence_factor = 0.20
+				air_agility_factor = 0.15
+				air_maximum_speed_factor = 0.05
+				air_range_factor = 0.05
+				air_mission_efficiency = 0.10
+				air_superiority_efficiency = 0.10
+				air_cas_efficiency = 0.10
+				air_cas_present_factor = 0.15
+				ground_attack_factor = 0.10
+				air_ace_generation_chance_factor = 0.20
+				air_training_xp_gain_factor = 0.10
+				air_accidents_factor = -0.15
+				air_wing_xp_loss_when_killed_factor = -0.20
+				air_night_penalty = -0.10
+				air_weather_penalty = -0.10
+				air_mission_xp_gain_factor = 0.15
+				air_detection = 0.10
+				army_bonus_air_superiority_factor = 0.05
+				air_strategic_bomber_bombing_factor = 0.10
+				air_bombing_targetting = 0.05
+				naval_strike_attack_factor = 0.05
+				naval_strike_targetting_factor = 0.05
+				air_nav_efficiency = 0.05
+			}
 		}
 
 		BH3_TS_PRC_navy_1 = {

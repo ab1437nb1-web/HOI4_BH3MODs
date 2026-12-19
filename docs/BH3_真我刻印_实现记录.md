@@ -28,7 +28,7 @@
 | PRC 核心圈 | 32 项开启前置 + 根国策 + 7 名成员七列排版 + 21 个 70 天专属国策 + 21 个核心圈精神 + 7 个专长精神 |
 | PRC 后期新组 | 东方红后续组 14 项 + 战时组 22 项（按分支线归属成员） |
 | PRC 互斥路线 | 土地政策 / 军队建设 / 教育 |
-| PRC 远征 | 空军 8 段、海军 8 段、和平收回台湾、反法西斯战争 |
+| PRC 远征 | 空军 8 段（第十二轮重做数值）、海军 8 段、原版和平收回台湾、原版反法西斯战争、各 2 制造商/军种顾问/总司令 |
 
 ## 三、PRC 实现要点
 
@@ -100,6 +100,15 @@
 - `PRC_TS_auto_5` 的 `PRC_TS.1` 路线事件前加门控：必须已有 `PRC_Engage_deeply_people_lives_complete` 且无 `PRC_minzumaodun`。这等待原版 `PRC_zhuxian.41` 后出现的 5 个民族政策决议（`PRC_Engage_deeply_people_lives` → ... → `PRC_Respect_freedom_belief`，各 7 天）走完，避免绕过“第一次点土改路线会被取消”。（该段现属刘少奇第 2 段。）
 - 10 个自动链国策的顾问条件奖励统一为强分支：`PRC_wangguanlan_flag`（`PRC_msdztd`、`PRC_pjfptd`、`PRC_whtdzc`、`PRC_jian_zu_jian_xi`）、`PRC_gaogang_flag`（`PRC_gszgyj`、`PRC_xbjxzzc`）、`PRC_pengzhen_flag`（`PRC_lao_dong_yu_zhi_shi`）、`PRC_wangjiaxiang_flag`（`PRC_shzywhjy`）、`PRC_lifuchun_flag`（`PRC_xi_bei_tie_lu_jv`）、`PRC_zhangwentian_flag`（`PRC_pyjsrc`）。在 `completion_reward` 中把该 flag 条件改成 `always = yes`。`PRC_dlswtdrgjy` 的毛泽东领袖条件未改。
 
+### 3.7 远征（第十二轮）
+
+- **去重原版途径**：删除 `PRC_TS_reclaim_taiwan`、`PRC_TS_join_anti_fascist` 两个重复决议及 `PRC_TS_taiwan_unlocked` / `PRC_TS_anti_fascist_unlocked` / `PRC_TS_anti_fascist_joined` / `PRC_TS_taiwan_recovered` 全部引用。台湾使用原版 `PRC_Claiming_against_Japan_taiwan` → `PRC_zhuxian.69/70`；反法西斯战争使用原版 `PRC_fang_yan_shi_jie` → `PRC_ytzbjzz`（`PRC_zhuxian.94`）→ `PRC_sjrmdffxsdz`。
+- **任务 5 完成判定**：`PRC_TS_air_tier > 7`、`PRC_TS_navy_tier > 7`、`controls_state = 524 / 1114`，且 `OR { has_completed_focus = PRC_ytzbjzz; has_completed_focus = PRC_sjrmdffxsdz; has_war_with = GER; has_war_with = ITA }`。`PRC_TS_start_5` 不再设置台湾/反法西斯 unlock flag。
+- **空军数值重做**：`BH3_TS_PRC_air_1..8` 改为按 1941.7 德/英/美/意/苏五国空军的精神数值为参考的 8 阶段累计表（8 个 `add_ideas` 仍叠加）。最终总值：对空探测 +20%、最大速度 +15%、航程 +20%、训练经验 +30%、王牌 +30%、事故 -25%、任务经验 +20%、对空攻击 +30%、防御 +30%、机动 +25%、任务效率 +20%、制空权任务效率 +20%、制空权 +10%、密接支援效率 +25%、地面支援 +25%、对地攻击 +15%、对海任务效率 +15%、对海轰炸 +15%、对海瞄准 +15%、对地轰炸瞄准 +10%、战略轰炸 +20%、受损经验 -20%、夜间/恶劣天气惩罚 -20%。8 阶段数值表与对照见设计稿 §5。
+- **专属制造商（4）**：新增 `common/ideas/PRC_TS_air_navy_designers.txt`，`aircraft_manufacturer` / `naval_manufacturer` 组中各 2 个，带 `designer = yes`、`allowed = { original_tag = PRC }`、`visible/available = has_country_flag` 解锁条件、`research_bonus .15`、`cost=100`：人民航空工业局（`light_aircraft_manufacturer_3`）；东北航空制造厂（`CAS_manufacturer`）；人民海军江南造船所（`battlefleet_designer`）；人民海军大连造船厂（`raiding_fleet_naval_manufacturer`）。
+- **专属军种顾问 / 总司令（8）**：新增 `common/characters/PRC_TS_air_navy_characters.txt`；`air_chief` 2（王弼 `air_chief_reform_2`、刘善本 `air_chief_safety_2`），`navy_chief` 2（张爱萍 `navy_chief_maneuver_2`、林遵 `navy_chief_decisive_battle_2`），`high_command` 4（徐深吉 air/`air_air_superiority_2`、聂凤智 air/`air_close_air_support_2`、邓兆祥 navy/`navy_amphibious_assault_2`、方强 navy/`navy_fleet_logistics_2`）；全部由 `has_country_flag` 控制 visible/available，并只允许 original_tag PRC。
+- **解锁映射**：空军阶段 1→制造商1、2→军种顾问1、3→总司令1、4→制造商2、5→军种顾问2、6→总司令2；海军同构（1→制造商1、2→军种顾问1、3→总司令1、4→制造商2 + 超级舰船科技、5→军种顾问2、6→总司令2）。12 个解锁 flag 在对应的 `PRC_TS_air_finish_N` / `PRC_TS_navy_finish_N` 中 `set_country_flag`；阶段 7–8 只升级空军/海军精神。
+- 中英文各新增 4 个设计师 name+desc（8 条）与 8 个顾问 name（8 条），并删除原台湾/反法西斯 4 条；307 个 key（295−4+16），集合一致。
 ## 四、德国实现摘要
 
 - **铁血**：完成四年计划后开启；条件为 `GER_rearm_progress >= 40`、`GER_debt_burden <= 30`、陆军师 >= 80、军用工厂 >= 40；奖励债务重组、财政储备、重整进度和军备动员阶段晋级，刷新工业分类。
@@ -121,7 +130,8 @@ PRC 文件：
 - `common/decisions/PRC_TS_challenges.txt`、`common/decisions/PRC_TS_westward_decisions.txt`、`common/decisions/categories/PRC_TS_categories.txt`
 - `common/scripted_effects/PRC_TS_effects.txt`、`common/scripted_triggers/PRC_TS_triggers.txt`
 - `common/on_actions/BH3_TS_on_actions.txt`、`events/PRC_TS_events.txt`
-- `common/ideas/PRC_TS_blessings.txt`、`common/ideas/PRC_TS_circle_ideas.txt`
+- `common/ideas/PRC_TS_blessings.txt`、`common/ideas/PRC_TS_circle_ideas.txt`、`common/ideas/PRC_TS_air_navy_designers.txt`
+- `common/characters/PRC_TS_air_navy_characters.txt`
 - `common/technologies/PRC_TS_naval_super.txt`、`common/units/equipment/modules/PRC_TS_super_ships.txt`
 - `interface/PRC_TS_core.gfx`
 - `localisation/simp_chinese/PRC_TS_l_simp_chinese.yml`、`localisation/english/PRC_TS_l_english.yml`
@@ -141,7 +151,7 @@ PRC 文件：
 - 新组 36 项中，`PRC_communist_ideal` 仍纳入周恩来链兜底，`PRC_guo_gong_nei_zhan` 由事件完成、不进自动链，其余 34 项仍在自动链中；`PRC_TS_war_group_active` 被 21 个战时新步骤引用；
 - 10 个顾问条件已统一为强分支；`PRC_TS.1` 已加原版土改事件门槛；
 - 21 个核心圈精神 + 7 个专长精神定义、引用、中英文 key 齐全；30 个核心圈 sprite 均有定义且纹理存在；
-- 中英文 localisation 各 295 个 key（不含文件语言头行；第四轮新增 12 个 westward 决议 key，第六轮新增 7 个专属国策状态/倒计时 key，第七轮新增 1 个普通国策倒计时 key，第十轮新增 2 个决战任务 key，第十一轮新增 1 个速胜祝福 key），集合一致；新增决议 5 个、分类 1 个的 key 均存在。
+- 中英文 localisation 各 307 个 key（不含文件语言头行；第四轮新增 12 个 westward 决议 key，第六轮新增 7 个专属国策状态/倒计时 key，第七轮新增 1 个普通国策倒计时 key，第十轮新增 2 个决战任务 key，第十一轮新增 1 个速胜祝福 key；第十二轮删 4 个旧台湾/反法西斯决议 key、增 16 个制造商/顾问 key），集合一致；新增决议 5 个、分类 1 个的 key 均存在。
 - 第四轮：移除 13 项周政治线和 `PRC_chi_jiu_kang_zhan` 的过滤/锁定；79 个漏项中 73 个新增过滤（79 项内余下 4 个手动根 + 2 个不可达子节点；另 `PRC_chi_jiu_kang_zhan` 原已筛选、一并移除），其中 64 个新增自动目标；5 个门控决议存在且只引用合法 focus。
 - 第五轮：`on_actions/BH3_TS_on_actions.txt` 已改为 `on_daily_PRC` / `on_daily_GER` / `on_monthly_GER`（无裸 `on_daily`，否则每国各执行一次会导致 35/70 天计时被耗尽）；`PRC_TS_stage1_norm_done_1..7` / `PRC_TS_stage2_norm_done_1..7` 各 7 个定义、各 7 个引用；阶段 2/3 计时分支已挂对应 `..._norm_done_N = yes`；`PRC_TS_finish_4` 已从 `limit` 内移出；`PRC_TS_challenges.txt` 5 处 `political_power >` 已改 `has_political_power >`；括号平衡、自动目标 160/162 与筛选器 200 复算一致。
 - 第六轮：21 个专属国策的 `available` 改为动态 `custom_override_tooltip`（7 个中英 key，倒计时用 `[?PRC_TS_stage_timer_N]`）；`PRC_TS_update_shine` 只在当前倒计时专属国策上 `activate_shine_on_focus`。移除 `PRC_sjlymdl`/`PRC_lcjgmdz`/`PRC_gzwmdxx`/`PRC_zdddzf` 的 4 条 `date >` 限制；`prc.txt` 中不再存在 `date > 19xx`；中英 key 各 290、集合一致。
@@ -150,6 +160,7 @@ PRC 文件：
 - 第九轮：`PRC_TS_try_route_events` 定义/调用各 1；`PRC_TS_event_{land,edu,army}_ready` 各 1 定义 2 引用；effect 文件中只余 `PRC_TS_try_route_events` 的 3 条 `country_event`（auto 链中的触发已移除）；`events/PRC_TS_events.txt` 7 个选项均有 `PRC_TS_auto_* = yes`、`PRC_TS_timer_* = 35`、finder 与 shine 刷新各 1 次；三个 `*_event_pending` 均有挂起/次日触发/清 pending 路径；括号平衡，自动目标 160 / 筛选器 200 / key 291 不变。
 - 第十轮：`PRC_TS_task_3` 完成条件已用 `OR = { has_country_flag = PRC_four_year_plan_completed; num_of_military_factories > 400 }`；新增 `PRC_TS_task_4` 决策（`visible` 需 done2=1 done4=0，`available` 需 1941.6 后对 CHI 交战且 idle 或 active_task=3）；3 处 `PRC_TS_task_3_desc`/`PRC_TS_task_4*` 本地化齐全，中英 key 各 293（291+2）；括号平衡、自动目标 160 与筛选器 200 不变。
 - 第十一轮：`PRC_TS_jingying_complete_ready` 1 定义 3 引用（daily 任务3 / start4 / active4 补发）；`PRC_TS_civil_war_won` 1 定义 1 引用；`PRC_TS_grant_task3_reward` 1 定义 3 引用；`PRC_TS_finish_4_fast` 1 定义 1 引用；`BH3_TS_PRC_juezhan_victory_blessing` idea 已定义且 `add_timed_idea days=180`，中英 name/tt 齐全；`PRC_TS_war_group_active` 的 IAR_China_cpc_win 改查 global flag；中英 key 各 295；括号平衡。
+- 第十二轮：删除 2 个重复决议（`PRC_TS_reclaim_taiwan` / `PRC_TS_join_anti_fascist`）及 4 个旧解锁/追踪 flag 引用；`PRC_TS_finish_5` 的 `OR` 已接原版 `PRC_ytzbjzz` / `PRC_sjrmdffxsdz` / GER-ITA 交战，台湾仍以 `controls_state = 524 / 1114` 判定；`BH3_TS_PRC_air_1..8` 24 个不同修正项加总核对（对空攻击 0.30 / 防御 0.30 / 机动 0.25 等）；新增 4 个 designer idea（2 aircraft_manufacturer + 2 naval_manufacturer，均有 designer=yes、allowed original_tag=PRC、flag visible+available、research_bonus .15、traits）；新增 8 个 character advisors（air_chief 2、navy_chief 2、high_command 4，含 2 个 ledger=air 与 2 个 ledger=navy），全部 flag 解锁；12 个 `*_unlocked` flag 在 air/navy finish 1–6 设置；中英 307 key 集合一致；括号平衡，自动目标 160 / 筛选器 200 未动。
 
 尚未进行游戏内实机验证；实机清单见进度看板。
 
@@ -173,5 +184,6 @@ PRC 文件：
 - **2026-12-19（第九轮）**：三个路线事件统一次日触发（daily `PRC_TS_try_route_events` + pending flag），35 天计时不再限制事件；事件选项完成后立即自动推进下一项普通国策并重置 35 天计时、刷新目标与 shine。
 - **2026-12-19（第十轮）**：任务 3“经营”完成条件改为“`PRC_four_year_plan_completed` 或军用工厂 >400”；任务 4 新增 `PRC_TS_task_4` 可见任务决议（开战后可手动点击 `PRC_TS_start_4`，也可抢占经营），保留 daily 自动启动，解决“决战自动解锁不可见”的问题。
 - **2026-12-19（第十一轮）**：任务 4 开始时若经营已完成条件则补发 7 槽与经营祝福（含旧存档 active_task=4 的每日补发）；90 天内击溃 CHI/取得全国胜利也算完成决战，速胜分支改发 180 天 +20% 政治点获取/ +10% 稳定度的限时精神；修正 war_group_active 的胜利 flag 为 global。
+- **2026-12-19（第十二轮）**：远征收尾——删除自建的台湾/反法西斯重复决议，改接原版路线；按五国 1941.7 空军加成重做 8 阶段 PRC 空军数值（累计 24 项）；新增各 2 个空军/海军专属制造商、2 个军种顾问、2 个总司令（共 12 项阶段奖励）。
 - **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动专属国策（当时为三阶段）与核心圈精神；修复免除任命、军队路线事件等断点（整风重试已在第三轮移除）。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。

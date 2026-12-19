@@ -61,8 +61,6 @@ PRC_TS_start_5 = {
 	set_variable = { PRC_TS_active_task = 5 }
 	set_country_flag = PRC_TS_air_unlocked
 	set_country_flag = PRC_TS_navy_unlocked
-	set_country_flag = PRC_TS_taiwan_unlocked
-	set_country_flag = PRC_TS_anti_fascist_unlocked
 	PRC_TS_unlock_pre1941_air_navy = yes
 }
 
@@ -664,7 +662,13 @@ PRC_TS_daily = {
 			check_variable = { PRC_TS_navy_tier > 7 }
 			controls_state = 524
 			controls_state = 1114
-			OR = { has_war_with = GER has_war_with = ITA has_country_flag = PRC_TS_anti_fascist_joined }
+			# 原版途径：完成“与同志并肩作战”/“世界人民的反法西斯斗争”，或已对德意轴心国作战
+			OR = {
+				has_completed_focus = PRC_ytzbjzz
+				has_completed_focus = PRC_sjrmdffxsdz
+				has_war_with = GER
+				has_war_with = ITA
+			}
 		}
 			PRC_TS_finish_5 = yes
 		}
@@ -2796,26 +2800,32 @@ PRC_TS_update_normal_shine = {
 PRC_TS_air_finish_1 = {
 	add_ideas = BH3_TS_PRC_air_1
 	add_to_variable = { PRC_TS_air_tier = 1 }
+	set_country_flag = PRC_TS_air_designer_1_unlocked
 }
 PRC_TS_air_finish_2 = {
 	add_ideas = BH3_TS_PRC_air_2
 	add_to_variable = { PRC_TS_air_tier = 1 }
+	set_country_flag = PRC_TS_air_chief_1_unlocked
 }
 PRC_TS_air_finish_3 = {
 	add_ideas = BH3_TS_PRC_air_3
 	add_to_variable = { PRC_TS_air_tier = 1 }
+	set_country_flag = PRC_TS_air_high_command_1_unlocked
 }
 PRC_TS_air_finish_4 = {
 	add_ideas = BH3_TS_PRC_air_4
 	add_to_variable = { PRC_TS_air_tier = 1 }
+	set_country_flag = PRC_TS_air_designer_2_unlocked
 }
 PRC_TS_air_finish_5 = {
 	add_ideas = BH3_TS_PRC_air_5
 	add_to_variable = { PRC_TS_air_tier = 1 }
+	set_country_flag = PRC_TS_air_chief_2_unlocked
 }
 PRC_TS_air_finish_6 = {
 	add_ideas = BH3_TS_PRC_air_6
 	add_to_variable = { PRC_TS_air_tier = 1 }
+	set_country_flag = PRC_TS_air_high_command_2_unlocked
 }
 PRC_TS_air_finish_7 = {
 	add_ideas = BH3_TS_PRC_air_7
@@ -2829,27 +2839,33 @@ PRC_TS_air_finish_8 = {
 PRC_TS_navy_finish_1 = {
 	add_ideas = BH3_TS_PRC_navy_1
 	add_to_variable = { PRC_TS_navy_tier = 1 }
+	set_country_flag = PRC_TS_navy_designer_1_unlocked
 }
 PRC_TS_navy_finish_2 = {
 	add_ideas = BH3_TS_PRC_navy_2
 	add_to_variable = { PRC_TS_navy_tier = 1 }
+	set_country_flag = PRC_TS_navy_chief_1_unlocked
 }
 PRC_TS_navy_finish_3 = {
 	add_ideas = BH3_TS_PRC_navy_3
 	add_to_variable = { PRC_TS_navy_tier = 1 }
+	set_country_flag = PRC_TS_navy_high_command_1_unlocked
 }
 PRC_TS_navy_finish_4 = {
 	add_ideas = BH3_TS_PRC_navy_4
 	add_to_variable = { PRC_TS_navy_tier = 1 }
 	PRC_TS_unlock_super_navy = yes
+	set_country_flag = PRC_TS_navy_designer_2_unlocked
 }
 PRC_TS_navy_finish_5 = {
 	add_ideas = BH3_TS_PRC_navy_5
 	add_to_variable = { PRC_TS_navy_tier = 1 }
+	set_country_flag = PRC_TS_navy_chief_2_unlocked
 }
 PRC_TS_navy_finish_6 = {
 	add_ideas = BH3_TS_PRC_navy_6
 	add_to_variable = { PRC_TS_navy_tier = 1 }
+	set_country_flag = PRC_TS_navy_high_command_2_unlocked
 }
 PRC_TS_navy_finish_7 = {
 	add_ideas = BH3_TS_PRC_navy_7

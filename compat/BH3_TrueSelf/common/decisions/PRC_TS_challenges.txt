@@ -275,55 +275,6 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 1000 }
 	}
 
-	# ===== 远征：台湾与反法西斯战争 =====
-
-	PRC_TS_reclaim_taiwan = {
-		icon = generic_political_discourse
-		cost = 0
-		visible = {
-			tag = PRC
-			has_country_flag = PRC_TS_taiwan_unlocked
-			JAP = { controls_state = 524 controls_state = 1114 }
-		}
-		available = {
-			NOT = { has_war_with = JAP }
-			has_political_power > 99
-		}
-		fire_only_once = yes
-		days_remove = 7
-		remove_effect = {
-			add_political_power = -100
-			transfer_state = 524
-			transfer_state = 1114
-			JAP = { remove_state_claim = 524 remove_state_claim = 1114 }
-			set_country_flag = PRC_TS_taiwan_recovered
-		}
-		ai_will_do = { factor = 1000 }
-	}
-
-	PRC_TS_join_anti_fascist = {
-		icon = generic_political_discourse
-		cost = 0
-		visible = {
-			tag = PRC
-			has_country_flag = PRC_TS_anti_fascist_unlocked
-			NOT = { has_war_with = GER }
-			NOT = { has_war_with = ITA }
-		}
-		available = {
-			has_political_power > 99
-			OR = { country_exists = GER country_exists = ITA }
-		}
-		fire_only_once = yes
-		complete_effect = {
-			add_political_power = -100
-			set_country_flag = PRC_TS_anti_fascist_joined
-			if = { limit = { country_exists = GER NOT = { has_war_with = GER } } declare_war_on = { target = GER type = annex_everything } }
-			if = { limit = { country_exists = ITA NOT = { has_war_with = ITA } } declare_war_on = { target = ITA type = annex_everything } }
-		}
-		ai_will_do = { factor = 1000 }
-	}
-
 	PRC_TS_dismiss_zhou = {
 		icon = GFX_PRC_ICF_appoint_zhou_enlai
 		cost = 0

@@ -1,0 +1,143 @@
+# 第十一轮远征扩充：PRC 空军/海军专属顾问与总司令（由任务5空军/海军建设阶段解锁）
+characters = {
+
+	# ===== 空军：军种顾问（air_chief）=====
+	PRC_TS_air_chief_1 = {
+		name = PRC_TS_air_chief_1
+		portraits = {
+			army = { small = "GFX_idea_generic_air_asia_1" }
+		}
+		advisor = {
+			cost = 100
+			slot = air_chief
+			idea_token = PRC_TS_air_chief_1
+			allowed = { original_tag = PRC }
+			traits = { air_chief_reform_2 }
+			available = { has_country_flag = PRC_TS_air_chief_1_unlocked }
+			visible = { has_country_flag = PRC_TS_air_chief_1_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	PRC_TS_air_chief_2 = {
+		name = PRC_TS_air_chief_2
+		portraits = {
+			army = { small = "GFX_idea_generic_air_asia_2" }
+		}
+		advisor = {
+			cost = 100
+			slot = air_chief
+			idea_token = PRC_TS_air_chief_2
+			allowed = { original_tag = PRC }
+			traits = { air_chief_safety_2 }
+			available = { has_country_flag = PRC_TS_air_chief_2_unlocked }
+			visible = { has_country_flag = PRC_TS_air_chief_2_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# ===== 空军：总司令（high_command, ledger=air）=====
+	PRC_TS_air_high_command_1 = {
+		name = PRC_TS_air_high_command_1
+		portraits = {
+			army = { small = "GFX_idea_generic_air_asia_3" }
+		}
+		advisor = {
+			cost = 100
+			slot = high_command
+			idea_token = PRC_TS_air_high_command_1
+			ledger = air
+			allowed = { original_tag = PRC }
+			traits = { air_air_superiority_2 }
+			available = { has_country_flag = PRC_TS_air_high_command_1_unlocked }
+			visible = { has_country_flag = PRC_TS_air_high_command_1_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	PRC_TS_air_high_command_2 = {
+		name = PRC_TS_air_high_command_2
+		portraits = {
+			army = { small = "GFX_idea_generic_air_asia_1" }
+		}
+		advisor = {
+			cost = 100
+			slot = high_command
+			idea_token = PRC_TS_air_high_command_2
+			ledger = air
+			allowed = { original_tag = PRC }
+			traits = { air_close_air_support_2 }
+			available = { has_country_flag = PRC_TS_air_high_command_2_unlocked }
+			visible = { has_country_flag = PRC_TS_air_high_command_2_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# ===== 海军：军种顾问（navy_chief）=====
+	PRC_TS_navy_chief_1 = {
+		name = PRC_TS_navy_chief_1
+		portraits = {
+			army = { small = "GFX_idea_generic_navy_asia_1" }
+		}
+		advisor = {
+			cost = 100
+			slot = navy_chief
+			idea_token = PRC_TS_navy_chief_1
+			allowed = { original_tag = PRC }
+			traits = { navy_chief_maneuver_2 }
+			available = { has_country_flag = PRC_TS_navy_chief_1_unlocked }
+			visible = { has_country_flag = PRC_TS_navy_chief_1_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	PRC_TS_navy_chief_2 = {
+		name = PRC_TS_navy_chief_2
+		portraits = {
+			army = { small = "GFX_idea_generic_navy_asia_2" }
+		}
+		advisor = {
+			cost = 100
+			slot = navy_chief
+			idea_token = PRC_TS_navy_chief_2
+			allowed = { original_tag = PRC }
+			traits = { navy_chief_decisive_battle_2 }
+			available = { has_country_flag = PRC_TS_navy_chief_2_unlocked }
+			visible = { has_country_flag = PRC_TS_navy_chief_2_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# ===== 海军：总司令（high_command, ledger=navy）=====
+	PRC_TS_navy_high_command_1 = {
+		name = PRC_TS_navy_high_command_1
+		portraits = {
+			army = { small = "GFX_idea_generic_navy_asia_1" }
+		}
+		advisor = {
+			cost = 100
+			slot = high_command
+			idea_token = PRC_TS_navy_high_command_1
+			ledger = navy
+			allowed = { original_tag = PRC }
+			traits = { navy_amphibious_assault_2 }
+			available = { has_country_flag = PRC_TS_navy_high_command_1_unlocked }
+			visible = { has_country_flag = PRC_TS_navy_high_command_1_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	PRC_TS_navy_high_command_2 = {
+		name = PRC_TS_navy_high_command_2
+		portraits = {
+			army = { small = "GFX_idea_generic_navy_asia_2" }
+		}
+		advisor = {
+			cost = 100
+			slot = high_command
+			idea_token = PRC_TS_navy_high_command_2
+			ledger = navy
+			allowed = { original_tag = PRC }
+			traits = { navy_fleet_logistics_2 }
+			available = { has_country_flag = PRC_TS_navy_high_command_2_unlocked }
+			visible = { has_country_flag = PRC_TS_navy_high_command_2_unlocked }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}
