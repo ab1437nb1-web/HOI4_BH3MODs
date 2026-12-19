@@ -1,8 +1,8 @@
-# 第十二轮修订：远征专属设计团队（MIO）——按德国/美国同型 MIO 的数值体系重做，任务5 空军/海军建设阶段解锁
+# 第十二轮修订：远征专属设计团队（MIO）——采用德国式均衡收益与产能加成（不采用美国高数值+高造价路线）
 # 不使用原版旧式 designer trait，也不修改/解锁原版 PRC 原有 MIO；这 4 个是新增的 PRC 专属团队。
 
 PRC_TS_air_designer_1_organization = {
-	include = IAR_plane_2_organiztion
+	include = IAR_plane_1_organiztion
 	name = PRC_TS_air_designer_1
 	icon = GFX_idea_PRC_peoples_aviation_company_of_china
 	allowed = { tag = PRC }
@@ -18,7 +18,7 @@ PRC_TS_air_designer_2_organization = {
 }
 
 PRC_TS_navy_designer_1_organization = {
-	include = IAR_capital_2_organiztion
+	include = IAR_capital_1_organiztion
 	name = PRC_TS_navy_designer_1
 	icon = GFX_idea_PRC_shipbuilding_industry_bureau
 	allowed = { tag = PRC }
@@ -26,7 +26,7 @@ PRC_TS_navy_designer_1_organization = {
 }
 
 PRC_TS_navy_designer_2_organization = {
-	include = IAR_screen_2_organiztion
+	include = IAR_screen_1_organiztion
 	name = PRC_TS_navy_designer_2
 	icon = GFX_idea_PRC_dalian_shipbuilding_company
 	allowed = { tag = PRC }
