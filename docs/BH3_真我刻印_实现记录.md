@@ -72,10 +72,11 @@
 - **事件类进度统一为次日触发（第九轮；取代第八轮土改专用的 `PRC_TS_try_land_event`）**：daily 末尾 `PRC_TS_try_route_events` 检查三个脚本化触发器 `PRC_TS_event_land_ready` / `PRC_TS_event_edu_ready` / `PRC_TS_event_army_ready`。条件满足当天只设 `PRC_TS_{land,edu,army}_event_pending`；下一次 daily 仍满足才清 pending、设对应 `_event_fired` 并触发 `PRC_TS.1/.3/.2`（条件失效则清 pending）。`PRC_TS_auto_3`/`auto_5` 内原先直接 `set_country_flag`+`country_event` 的事件分支已改为空等待分支（land：`NOT land_event_fired` 等；edu：`NOT route_edu_*`；army：八项齐全且无路线最终 focus 完成），35 天计时不再触发事件。
 - **事件完成后立即推进下一项**：`PRC_TS.1`/`.3`/`.2` 的 7 个选项在设置路线 flag 并完成该路线首个国策后，立即调用 `PRC_TS_auto_5`（`.1/.3`）或 `PRC_TS_auto_3`（`.2`）再完成下一项普通国策，并把该成员 `PRC_TS_timer_*` 重置为 35 天；随后调用对应 `PRC_TS_find_normal_target_*` 与 `PRC_TS_update_normal_shine` 刷新当前目标提示。
 - **路线门控**：`PRC_kzsmyd` / `PRC_jflkdz`（auto5 + finder5 各 2 条）仍要求 land 路线 flag；`PRC_TS_auto_3` / finder3 的“八项齐全”分支改为等待“尚未完成任一 army 路线最终 focus”，防止未选线时推进 `PRC_xdhrmgmjd` 或战时组。
-- 任务 3“经营”：`PRC_TS_task_3` 的 `available` 要 `num_of_civilian_factories > 249`；`PRC_TS_daily` 在 `PRC_TS_active_task = 3`、`PRC_four_year_plan_completed` 且 `num_of_military_factories > 400` 时结束任务。
+- 任务 3“经营”：`PRC_TS_task_3` 的 `available` 要 `num_of_civilian_factories > 249`；`PRC_TS_daily` 在 `PRC_TS_active_task = 3` 且 `OR = { has_country_flag = PRC_four_year_plan_completed; num_of_military_factories > 400 }` 时结束任务（第十轮：由“且”改为“或”）。
 - `PRC_zyzzjkdhy` / `PRC_zheng_feng_yun_dong` 仍分别作为任务 1 / 2 的完成目标；原任务 2 的 `PRC_mzddld` 不再作为任务目标。
 - 工业链：`PRC_pqslgcs`、`PRC_pxjsgr` 纳入邓小平自动链（并加筛选/锁定）；`PRC_wcgyhgz` 自动完成要求 `PRC_four_year_plan_completed`；`PRC_ggxmzzyjj` 与 `PRC_beizhanbeihuang` 等待 `PRC_wcgyhgz`，避免提前完成触发原版四年计划的 `cancel_trigger`。原版四年计划第 3 阶段还需陈云第 2 段的 `PRC_gfjswyh`，第 4 阶段需 `PRC_xbjxzzc`、`PRC_gong_ye_xian_dai_hua`；自动推进“经营”需邓小平、陈云均被任命。
 - “决战”在任务 2“整风”完成（`PRC_TS_done_2 = 1`）、`date > 1941.6.1` 且对 CHI 交战时自动开始，**不以任务 3“经营”为前置**（四年计划在内战期间会被锁定，避免错过战争窗口）；若此时 `PRC_TS_active_task = 3`（经营进行中），允许切换为任务 4，`done_3` 保持 0，战后再启动；任务 5 的自动开始同样允许从 active_task 3 抢占；90 天坚守计数和策反地方部队条件都使用 `PRC_TS_holds_3_key_states`。
+- **决战可见化（第十轮）**：此前任务 4/5 没有任务决议，自动把 `PRC_TS_active_task` 切到 4 后玩家界面没有任何“决战”条目，只有 90 天完成后的策反决议，表现为“自动解锁没实现”。新增 `PRC_TS_task_4` 决议（整风完成后可见）：满足 `date > 1941.6.1`、`has_war_with = CHI` 且 `OR = { PRC_TS_idle; active_task = 3 }` 时可点击，`complete_effect = PRC_TS_start_4`；`PRC_TS_daily` 的原自动启动保留（抢占经营同样保留）。开战后的 daily 自动切 4，或玩家点击该决议，均会进入任务 4。
 
 ### 3.4 东方红后续组（14 项）
 
@@ -145,6 +146,7 @@ PRC 文件：
 - 第七轮：`PRC_TS_find_normal_target_1..7` 定义/调用各 7、`PRC_TS_update_normal_shine` 每日调用；160 个自动目标均已包入普通国策倒计时 `available` 分支，共 162 条（2 个共享节点各 2 条）；`PRC_TS_normal_countdown_tt` 中英齐全；finders 的 `set_variable` 共 169（162 个目标赋值 + 7 个清零）且不含事件/flag 副作用；中英 key 各 291。
 - 第八轮（存档确认）：`PRC_TS_timer_5=1700`（剩 17 天）、`PRC_TS_stage_timer_5=7000`、stage2 已完成、`PRC_Engage...complete=1`、`PRC_minzumaodun=0`、`land_event_fired=0`，证明旧逻辑需等 stage2 完成后的 35 天计时。
 - 第九轮：`PRC_TS_try_route_events` 定义/调用各 1；`PRC_TS_event_{land,edu,army}_ready` 各 1 定义 2 引用；effect 文件中只余 `PRC_TS_try_route_events` 的 3 条 `country_event`（auto 链中的触发已移除）；`events/PRC_TS_events.txt` 7 个选项均有 `PRC_TS_auto_* = yes`、`PRC_TS_timer_* = 35`、finder 与 shine 刷新各 1 次；三个 `*_event_pending` 均有挂起/次日触发/清 pending 路径；括号平衡，自动目标 160 / 筛选器 200 / key 291 不变。
+- 第十轮：`PRC_TS_task_3` 完成条件已用 `OR = { has_country_flag = PRC_four_year_plan_completed; num_of_military_factories > 400 }`；新增 `PRC_TS_task_4` 决策（`visible` 需 done2=1 done4=0，`available` 需 1941.6 后对 CHI 交战且 idle 或 active_task=3）；3 处 `PRC_TS_task_3_desc`/`PRC_TS_task_4*` 本地化齐全，中英 key 各 293（291+2）；括号平衡、自动目标 160 与筛选器 200 不变。
 
 尚未进行游戏内实机验证；实机清单见进度看板。
 
@@ -166,5 +168,6 @@ PRC 文件：
 - **2026-12-19（第七轮）**：同样给正在进行的普通国策加剩余天数提示与 shine：新增只读的 `PRC_TS_find_normal_target_1..7` 预选当前目标，160 个自动目标 `available` 显示 `剩余 X/35 天`；`PRC_TS_update_normal_shine` 维护普通国策高亮。
 - **2026-12-19（第八轮）**：修复刘少奇土改事件延迟触发；并给 `PRC_kzsmyd`/`PRC_jflkdz` 补土地路线 flag 门控。
 - **2026-12-19（第九轮）**：三个路线事件统一次日触发（daily `PRC_TS_try_route_events` + pending flag），35 天计时不再限制事件；事件选项完成后立即自动推进下一项普通国策并重置 35 天计时、刷新目标与 shine。
+- **2026-12-19（第十轮）**：任务 3“经营”完成条件改为“`PRC_four_year_plan_completed` 或军用工厂 >400”；任务 4 新增 `PRC_TS_task_4` 可见任务决议（开战后可手动点击 `PRC_TS_start_4`，也可抢占经营），保留 daily 自动启动，解决“决战自动解锁不可见”的问题。
 - **2026-12-14**：按截图重排 32 项开启前置；核心圈七列排版、21 个 70 天自动专属国策（当时为三阶段）与核心圈精神；修复免除任命、军队路线事件等断点（整风重试已在第三轮移除）。
 - **2026-12-12**：德国 5 任务、PRC 5 任务与核心圈首版。

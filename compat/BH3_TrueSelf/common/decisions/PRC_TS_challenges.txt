@@ -47,6 +47,31 @@ PRC_TS_challenge_group = {
 		ai_will_do = { factor = 1000 }
 	}
 
+
+	# ===== 决战：自动开始（daily） + 手动兜底 =====
+	PRC_TS_task_4 = {
+		icon = GFX_PRC_ICF_zhuxi_yuanze
+		cost = 0
+		visible = {
+			tag = PRC
+			has_country_flag = PRC_TS_available
+			check_variable = { PRC_TS_done_2 = 1 }
+			check_variable = { PRC_TS_done_4 = 0 }
+		}
+		available = {
+			check_variable = { PRC_TS_done_2 = 1 }
+			check_variable = { PRC_TS_done_4 = 0 }
+			date > 1941.6.1
+			has_war_with = CHI
+			OR = {
+				PRC_TS_idle = yes
+				check_variable = { PRC_TS_active_task = 3 }
+			}
+		}
+		complete_effect = { PRC_TS_start_4 = yes }
+		ai_will_do = { factor = 1000 }
+	}
+
 	# ===== 核心圈成员安排 =====
 	# ===== 决战：策反 =====
 
