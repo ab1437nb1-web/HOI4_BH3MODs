@@ -1,6 +1,6 @@
-# 【真我】刻印：PRC 国家任务设计 v16
+# 【真我】刻印：PRC 国家任务设计 v17
 
-最后更新：2026-12-19（第四轮：补全链覆盖、周恩来改接情报/外交/扩张、西部战略决议门控；第五轮：修复 on_daily 计时加速，阶段改为严格串行；第六轮：专属国策点击/倒计时提示、shine 高亮、整风去日期限制；第七轮：普通国策也显示剩余天数与 shine）
+最后更新：2026-12-19（第四轮：补全链覆盖、周恩来改接情报/外交/扩张、西部战略决议门控；第五轮：修复 on_daily 计时加速，阶段改为严格串行；第六轮：专属国策点击/倒计时提示、shine 高亮、整风去日期限制；第七轮：普通国策也显示剩余天数与 shine；第八轮：土改路线事件在条件满足时立即触发并补路线门控）
 状态：当前生效设计，代码已同步；待实机验证。进度见 [BH3_真我刻印_进度.md](BH3_真我刻印_进度.md)，实现细节见 [BH3_真我刻印_实现记录.md](BH3_真我刻印_实现记录.md)。
 命名规范：任务统一为“XX”的挑战；祝福统一为“XX”的祝福
 
@@ -190,6 +190,8 @@
 - 原版 `PRC_gfzftdggf`（西北人民政府土地改革法）完成后 5 天，`PRC_zhuxian.41` 设置 `PRC_minzumaodun`；`PRC_msdztd`、`PRC_whtdzc`、`PRC_pjfptd` 等土改路线国策的 `available` 随即变为 false，**第一次点上的土改路线会被取消**。
 - 之后需要进入 `PRC_policy_towards_nationalities` 决议分类，依次完成 5 个各 7 天的决议（`PRC_Engage_deeply_people_lives` → `PRC_Establish_grassroots_units` → `PRC_Attracting_disadvantaged_ethnic_groups` → `PRC_divorce_religion_from_government` → `PRC_Respect_freedom_belief`），最后一个决议清除 `PRC_minzumaodun`。
 - 兼容层 `PRC_TS.1` 路线选择事件只在 `PRC_Engage_deeply_people_lives_complete` 已设置且 `PRC_minzumaodun` 已清除后才触发；在此之前刘少奇第 2 段的土改线自动暂停，不绕过原版事件。
+- **立即触发**：daily 末尾的 `PRC_TS_try_land_event` 在 `PRC_TS_circle_liu_shaoqi_stage_2` 已完成、成员仍被任命且上述民族问题条件满足时，立即设置 `PRC_TS_land_event_fired` 并触发 `PRC_TS.1`；不再等下一轮 35 天普通链计时。`PRC_TS_auto_5` 内原事件分支保留作兜底。
+- **防绕过**：`PRC_kzsmyd` 与 `PRC_jflkdz` 两个公共后续节点在 `PRC_TS_auto_5` 和 `PRC_TS_find_normal_target_5` 中都加了“已选土地路线（revolution 或 moderate）flag”门控；事件已弹但玩家尚未选线时不会提前完成这两个国策，选线后正常继续。
 
 ### 5.6 政治顾问效果统一
 

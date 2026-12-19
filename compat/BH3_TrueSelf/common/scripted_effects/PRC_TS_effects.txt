@@ -466,8 +466,8 @@ PRC_TS_auto_5 = {
 			else_if = { limit = { has_country_flag = PRC_TS_route_land_revolution NOT = { has_completed_focus = PRC_pjfptd } } complete_national_focus = PRC_pjfptd }
 			else_if = { limit = { has_country_flag = PRC_TS_route_land_moderate NOT = { has_completed_focus = PRC_whtdzc } } complete_national_focus = PRC_whtdzc }
 			else_if = { limit = { has_country_flag = PRC_TS_route_land_moderate NOT = { has_completed_focus = PRC_jian_zu_jian_xi } } complete_national_focus = PRC_jian_zu_jian_xi }
-			else_if = { limit = { NOT = { has_completed_focus = PRC_kzsmyd } } complete_national_focus = PRC_kzsmyd }
-			else_if = { limit = { NOT = { has_completed_focus = PRC_jflkdz } } complete_national_focus = PRC_jflkdz }
+			else_if = { limit = { OR = { has_country_flag = PRC_TS_route_land_revolution has_country_flag = PRC_TS_route_land_moderate } NOT = { has_completed_focus = PRC_kzsmyd } } complete_national_focus = PRC_kzsmyd }
+			else_if = { limit = { OR = { has_country_flag = PRC_TS_route_land_revolution has_country_flag = PRC_TS_route_land_moderate } NOT = { has_completed_focus = PRC_jflkdz } } complete_national_focus = PRC_jflkdz }
 			else_if = { limit = { OR = { has_completed_focus = PRC_pjfptd has_completed_focus = PRC_jian_zu_jian_xi } }
 				if = { limit = { NOT = { has_country_flag = PRC_TS_route_edu_mass } NOT = { has_country_flag = PRC_TS_route_edu_regular } }
 					if = { limit = { NOT = { has_country_flag = PRC_TS_edu_event_fired } }
@@ -928,6 +928,7 @@ PRC_TS_daily = {
 	}
 
 
+	PRC_TS_try_land_event = yes
 	PRC_TS_find_normal_target_1 = yes
 	PRC_TS_find_normal_target_2 = yes
 	PRC_TS_find_normal_target_3 = yes
@@ -939,6 +940,22 @@ PRC_TS_daily = {
 	PRC_TS_update_normal_shine = yes
 }
 
+# 土改路线事件：第2专属 + 民族问题完成时立即触发，不再等下一轮35天普通国策计时。
+PRC_TS_try_land_event = {
+	if = {
+		limit = {
+			check_variable = { PRC_TS_member_assigned_5 = 1 }
+			has_completed_focus = PRC_TS_circle_liu_shaoqi_stage_2
+			has_country_flag = PRC_Engage_deeply_people_lives_complete
+			NOT = { has_country_flag = PRC_minzumaodun }
+			NOT = { has_country_flag = PRC_TS_route_land_revolution }
+			NOT = { has_country_flag = PRC_TS_route_land_moderate }
+			NOT = { has_country_flag = PRC_TS_land_event_fired }
+		}
+		set_country_flag = PRC_TS_land_event_fired
+		country_event = { id = PRC_TS.1 days = 0 }
+	}
+}
 # 普通国策当前目标：复制自动链条件，仅选出“下一项会被完成的国策”，不真正完成。事件/flag 等副作用已从副本中剔除。
 PRC_TS_find_normal_target_1 = {
 	set_variable = { PRC_TS_normal_target_1 = 0 }
@@ -1232,8 +1249,8 @@ PRC_TS_find_normal_target_5 = {
 			else_if = { limit = { has_country_flag = PRC_TS_route_land_revolution NOT = { has_completed_focus = PRC_pjfptd } } set_variable = { PRC_TS_normal_target_5 = 93 } }
 			else_if = { limit = { has_country_flag = PRC_TS_route_land_moderate NOT = { has_completed_focus = PRC_whtdzc } } set_variable = { PRC_TS_normal_target_5 = 94 } }
 			else_if = { limit = { has_country_flag = PRC_TS_route_land_moderate NOT = { has_completed_focus = PRC_jian_zu_jian_xi } } set_variable = { PRC_TS_normal_target_5 = 95 } }
-			else_if = { limit = { NOT = { has_completed_focus = PRC_kzsmyd } } set_variable = { PRC_TS_normal_target_5 = 96 } }
-			else_if = { limit = { NOT = { has_completed_focus = PRC_jflkdz } } set_variable = { PRC_TS_normal_target_5 = 97 } }
+			else_if = { limit = { OR = { has_country_flag = PRC_TS_route_land_revolution has_country_flag = PRC_TS_route_land_moderate } NOT = { has_completed_focus = PRC_kzsmyd } } set_variable = { PRC_TS_normal_target_5 = 96 } }
+			else_if = { limit = { OR = { has_country_flag = PRC_TS_route_land_revolution has_country_flag = PRC_TS_route_land_moderate } NOT = { has_completed_focus = PRC_jflkdz } } set_variable = { PRC_TS_normal_target_5 = 97 } }
 			else_if = { limit = { OR = { has_completed_focus = PRC_pjfptd has_completed_focus = PRC_jian_zu_jian_xi } }
 				if = { limit = { NOT = { has_country_flag = PRC_TS_route_edu_mass } NOT = { has_country_flag = PRC_TS_route_edu_regular } }
 					if = { limit = { NOT = { has_country_flag = PRC_TS_edu_event_fired } }
